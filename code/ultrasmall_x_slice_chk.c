@@ -150,10 +150,11 @@ static void verify_local_x1(void) {
     printf("=== [1] Exact Local Obstruction Verification for Fixed x = 1 ===\n");
     for (int r = 3; r <= 10; r++) {
         int mod = 1 << r;
+        size_t umod = (size_t)(1U << r);
         int mod24 = 24 * mod;
-        uint8_t *y2_hit = (uint8_t *)calloc((size_t)mod, 1);
-        uint8_t *s2_hit = (uint8_t *)calloc((size_t)mod, 1);
-        uint8_t *img    = (uint8_t *)calloc((size_t)mod, 1);
+        uint8_t *y2_hit = (uint8_t *)calloc(umod, 1);
+        uint8_t *s2_hit = (uint8_t *)calloc(umod, 1);
+        uint8_t *img    = (uint8_t *)calloc(umod, 1);
         if (!y2_hit || !s2_hit || !img) {
             fprintf(stderr, "Allocation failure\n");
             exit(1);
@@ -211,10 +212,12 @@ static void verify_local_x1(void) {
     int odd_mods[2] = {81, 125};
     for (int mi = 0; mi < 2; mi++) {
         int mod = odd_mods[mi];
+        if (mod < 1 || mod > 1024) exit(1);
+        size_t umod = (size_t)mod;
         int mod24 = 24 * mod;
-        uint8_t *y2_hit = (uint8_t *)calloc((size_t)mod, 1);
-        uint8_t *s2_hit = (uint8_t *)calloc((size_t)mod, 1);
-        uint8_t *img    = (uint8_t *)calloc((size_t)mod, 1);
+        uint8_t *y2_hit = (uint8_t *)calloc(umod, 1);
+        uint8_t *s2_hit = (uint8_t *)calloc(umod, 1);
+        uint8_t *img    = (uint8_t *)calloc(umod, 1);
         for (int b = 5; b < 5 + mod24; b += 2) {
             if (b % 3 == 0) continue;
             int64_t y = (((int64_t)b * b - 1) / 24) % mod;
@@ -382,8 +385,10 @@ static void verify_presieve_and_correlations(void) {
         int r = pp_test[ti][1];
         int pr = 1;
         for (int i = 0; i < r; i++) pr *= p;
-        double *ctab = (double *)malloc((size_t)pr * sizeof(double));
-        double *stab = (double *)malloc((size_t)pr * sizeof(double));
+        if (pr < 1 || pr > 65536) exit(1);
+        size_t upr = (size_t)pr;
+        double *ctab = (double *)malloc(upr * sizeof(double));
+        double *stab = (double *)malloc(upr * sizeof(double));
         double two_pi_pr = 2.0 * 3.14159265358979323846 / pr;
         for (int j = 0; j < pr; j++) {
             ctab[j] = cos(two_pi_pr * j);
@@ -451,12 +456,14 @@ static void verify_presieve_and_correlations(void) {
                     double formula_A = (double)sign * (double)(cur_N - prev_N) / (double)pr;
 
                     /* Direct exponential sum with b = 5 + 720*r0 (gcd(720,p)=1) */
+                    if (pr < 1 || pr > 65536) exit(1);
+                    size_t upr = (size_t)pr;
                     int inv24 = 0;
                     for (int x = 1; x < pr; x++) if ((24 * x) % pr == 1) { inv24 = x; break; }
-                    double *ctab = (double *)malloc((size_t)pr * sizeof(double));
+                    double *ctab = (double *)malloc(upr * sizeof(double));
                     double two_pi_pr = 2.0 * 3.14159265358979323846 / pr;
                     for (int j = 0; j < pr; j++) ctab[j] = cos(two_pi_pr * j);
-                    int *res_diff = (int *)malloc((size_t)pr * sizeof(int));
+                    int *res_diff = (int *)malloc(upr * sizeof(int));
                     for (int r0 = 0; r0 < pr; r0++) {
                         int64_t b = 5 + 720LL * r0;
                         int64_t diff = b * b - (int64_t)a0 * a0;

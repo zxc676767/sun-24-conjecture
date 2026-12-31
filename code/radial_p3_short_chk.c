@@ -125,18 +125,20 @@ static int verify_module1_dual_fourier(void) {
 
     for (int pi = 0; pi < np; pi++) {
         int p = primes[pi];
+        if (p < 2 || p > 64) return 1;
+        size_t up = (size_t)p;
         int inv576 = mod_inv(576, p);
         double sqp = sqrt((double)p);
-        double *cs = (double *)malloc((size_t)p * sizeof(double));
-        double *sn = (double *)malloc((size_t)p * sizeof(double));
+        double *cs = (double *)malloc(up * sizeof(double));
+        double *sn = (double *)malloc(up * sizeof(double));
         for (int k = 0; k < p; k++) {
             cs[k] = cos(2.0 * M_PI * k / p);
             sn[k] = sin(2.0 * M_PI * k / p);
         }
 
         /* Precompute K_p(u; n) for all u in F_p^2 and n in F_p */
-        double *Ktab = (double *)calloc((size_t)(p * p * p), sizeof(double));
-        int *qtab = (int *)malloc((size_t)(p * p) * sizeof(int));
+        double *Ktab = (double *)calloc(up * up * up, sizeof(double));
+        int *qtab = (int *)malloc(up * up * sizeof(int));
         for (int x = 0; x < p; x++) {
             for (int y = 0; y < p; y++) {
                 int qv = Q_mod(x, y, p);
@@ -188,7 +190,7 @@ static int verify_module1_dual_fourier(void) {
         }
 
         /* 1B. Exhaustive check over ALL u1 <= u2 in F_p^2 \ {0} and ALL a in F_p^x via DFT */
-        int *inU = (int *)malloc((size_t)(p * p) * sizeof(int));
+        int *inU = (int *)malloc(up * up * sizeof(int));
         for (int u = 1; u < p * p; u++) {
             int ux = u / p, uy = u % p;
             inU[u] = (Q_mod((p - uy) % p, ux, p) != 0);
@@ -235,14 +237,15 @@ static int verify_module1_dual_fourier(void) {
     /* 1C. Two-modulus PK3 CRT factorization at m1=5, m2=7, q=11 (R = 385) & incomplete sum */
     int m1 = 5, m2 = 7, q = 11, R = m1 * m2 * q;
     int d1 = m1 * q, d2 = m2 * q;
-    int *qt_d1 = (int *)malloc((size_t)(d1 * d1) * sizeof(int));
-    int *qt_d2 = (int *)malloc((size_t)(d2 * d2) * sizeof(int));
+    size_t ud1 = 55, ud2 = 77;
+    int *qt_d1 = (int *)malloc(ud1 * ud1 * sizeof(int));
+    int *qt_d2 = (int *)malloc(ud2 * ud2 * sizeof(int));
     for (int x = 0; x < d1; x++) for (int y = 0; y < d1; y++) qt_d1[x * d1 + y] = Q_mod(x, y, d1);
     for (int x = 0; x < d2; x++) for (int y = 0; y < d2; y++) qt_d2[x * d2 + y] = Q_mod(x, y, d2);
 
     int h1x = 1, h1y = 2, h2x = 2, h2y = 1;
-    double *Kd1 = (double *)calloc((size_t)d1, sizeof(double));
-    double *Kd2 = (double *)calloc((size_t)d2, sizeof(double));
+    double *Kd1 = (double *)calloc(ud1, sizeof(double));
+    double *Kd2 = (double *)calloc(ud2, sizeof(double));
     int inv576_d1 = mod_inv(576, d1), inv576_d2 = mod_inv(576, d2);
     for (int x = 0; x < d1; x++)
         for (int y = 0; y < d1; y++) {
