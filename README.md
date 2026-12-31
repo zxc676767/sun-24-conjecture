@@ -5,7 +5,7 @@
 [![C99 Verification Suite](https://img.shields.io/badge/C%20Verifiers-31%20programs%20(-Werror)-success)](code/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-This repository contains the complete `amsart` LaTeX manuscript ([`main.tex`](main.tex), **4,598 lines**), a **zero-`sorry`, zero-custom-axiom, zero-`native_decide` Lean 4 + Mathlib4 (`v4.37.1`)** formalization (**6,490 lines** across 7 modules, root aggregator, and standalone zero-import core-Lean file [`FormalProofs.lean`](FormalProofs.lean), **229 proved theorems & lemmas**, **94 compile-time `#guard_msgs in #print axioms` checks**, **0 warnings**), and the complete **31-program standard C verification suite** ([`code/`](code/), compiling with zero warnings under `gcc -O2 -Wall -Wextra -Werror -lm`) for the paper:
+This repository contains the complete `amsart` LaTeX manuscript ([`main.tex`](main.tex), **4,599 lines**, **68 pages**), a **zero-`sorry`, zero-custom-axiom, zero-`native_decide` Lean 4 + Mathlib4 (`v4.37.1`)** formalization (**6,490 lines** across 7 modules, root aggregator, and standalone zero-import core-Lean file [`FormalProofs.lean`](FormalProofs.lean), **229 proved theorems & lemmas**, **94 compile-time `#guard_msgs in #print axioms` checks**, **0 warnings**), and the complete **31-program standard C verification suite** ([`code/`](code/), compiling with zero warnings under `gcc -O2 -Wall -Wextra -Werror -lm`) for the paper:
 
 > **On Sun's $24$-conjecture for restricted sums of four squares: local solvability, almost all integers, a Chen-type theorem, and the critical divisor problem**
 
@@ -48,7 +48,7 @@ Every theorem in [`lean/`](lean/) and [`FormalProofs.lean`](FormalProofs.lean) i
 
 | File / Module | Lines | Theorems / Lemmas | Formalized Mathematical Content |
 | :--- | ---: | ---: | :--- |
-| [`main.tex`](main.tex) | 4,598 | 79 labeled items | Complete `amsart` LaTeX manuscript (Sections 1–12 & 61-item bibliography) |
+| [`main.tex`](main.tex) | 4,599 | 79 labeled items | Complete 68-page `amsart` LaTeX manuscript (Sections 1–12 & 61-item bibliography) |
 | [`lean/Sun24Conjecture.lean`](lean/Sun24Conjecture.lean) | 9 | — | Root library import aggregating all 7 formalization and audit modules |
 | [`lean/Sun24Conjecture/BasicAndScaling.lean`](lean/Sun24Conjecture/BasicAndScaling.lean) | 719 | 37 | Quartic norm form $Q(a,b)$ over `GaussianInt` ($N(1+24i)=577$ prime), admissible bijections, two-way $16$-scaling (`isSun24Rep_mul_sixteen_iff`, `isSun24PosRep_mul_sixteen_iff`), self-iterated shift $16$-divisibility (`sixteen_dvd_sShift_iff`), $t^4$-scaling, and quaternionic reformulation (`Prop. 3.9(iv)`) |
 | [`lean/Sun24Conjecture/FiveSquaresAndTwin.lean`](lean/Sun24Conjecture/FiveSquaresAndTwin.lean) | 1,390 | 38 | $\mathbb{Z}_p$ local solvability (`Theorem 3.1`), non-congruence-determinacy of $\Sigma_2$, infinite global Hasse-principle failure family for the untwisted twin (`Set.Infinite {n \| ¬ IsTwinRep n}` across $16^k \cdot \{23,44,71,79,184,519,599,4024\}$), 6-square theorem, $\mathcal{E}_5^+$ exclusions, $[0,1000]$ kernel equivalences, and Legendre 3-square reductions (`Theorem 3.3`) |
@@ -95,6 +95,7 @@ See [`code/README.md`](code/README.md) for the theorem-by-theorem index of all *
 ### 4. Compiling the LaTeX Manuscript
 
 ```bash
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
