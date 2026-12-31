@@ -1,6 +1,7 @@
 module
 
 public import Sun24Conjecture.BasicAndScaling
+public import Sun24Conjecture.LegendreThreeSquares
 public import Sun24Conjecture.FiveSquaresAndTwin
 public import Sun24Conjecture.Why24AndJacobian
 public import Sun24Conjecture.LocalClassAndCertificates
@@ -17,7 +18,7 @@ Compilation fails if any audited theorem depends on `sorryAx`, `Lean.ofReduceBoo
 `Lean.trustCompiler`, or any custom `axiom` outside Lean 4's three standard foundational axioms
 `[propext, Classical.choice, Quot.sound]`.
 
-All **85** audited theorems across all six mathematical modules depend exclusively on subsets of
+All **98** audited theorems across all seven mathematical modules depend exclusively on subsets of
 `{propext, Classical.choice, Quot.sound}`.
 -/
 
@@ -148,6 +149,60 @@ All **85** audited theorems across all six mathematical modules depend exclusive
 /-- info: 'Sun24Conjecture.thm_onecond_of_legendre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Sun24Conjecture.thm_onecond_of_legendre
+
+/-! ## 2B. `LegendreThreeSquares` & Unconditional Five-Square / 2-Ray Theorems -/
+
+/-- info: 'Sun24Conjecture.not_isSumThreeSquares_of_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.not_isSumThreeSquares_of_obstruction
+
+/-- info: 'Sun24Conjecture.legendre_three_squares_prop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.legendre_three_squares_prop
+
+/-- info: 'Sun24Conjecture.isSumThreeSquares_iff_not_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.isSumThreeSquares_iff_not_obstruction
+
+/-- info: 'Sun24Conjecture.legendre_three_squares_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.legendre_three_squares_iff
+
+/-- info: 'Sun24Conjecture.thm_five_i_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_five_i_unconditional
+
+/-- info: 'Sun24Conjecture.isSun24FiveRep_all_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.isSun24FiveRep_all_unconditional
+
+/-- info: 'Sun24Conjecture.thm_five_ii_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_five_ii_unconditional
+
+/-- info: 'Sun24Conjecture.thm_onecond_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_onecond_unconditional
+
+/-- info: 'Sun24Conjecture.sShift_ray_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sShift_ray_two_pos
+
+/-- info: 'Sun24Conjecture.sShift_ray_five_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sShift_ray_five_pos
+
+/-- info: 'Sun24Conjecture.two_ray_pos_locally_solvable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.two_ray_pos_locally_solvable
+
+/-- info: 'Sun24Conjecture.two_ray_pos_locally_solvable_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.two_ray_pos_locally_solvable_all
+
+/-- info: 'Sun24Conjecture.two_ray_nonneg_locally_solvable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.two_ray_nonneg_locally_solvable
 
 /-! ## 3. `Why24AndJacobian`: Sharp Shift Thresholds and Explicit `ℚ`-Isogeny Morphisms -/
 

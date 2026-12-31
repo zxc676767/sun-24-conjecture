@@ -4,6 +4,7 @@ public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.FieldTheory.Finite.Basic
 public import Sun24Conjecture.BasicAndScaling
+public import Sun24Conjecture.LegendreThreeSquares
 
 @[expose] public section
 
@@ -35,23 +36,7 @@ This module formalizes §3.1 (Theorems 3.1, 3.3, 3.4; Theorem 1.2(ii)–(iv)) an
 
 namespace Sun24Conjecture
 
-/-! ## Definitions for Three-, Five-, and Six-Square Variants -/
-
-/-- `m` is a sum of three non-negative squares `z^2 + w^2 + v^2`. -/
-def IsSumThreeSquares (m : ℕ) : Prop :=
-  ∃ z w v : ℕ, z ^ 2 + w ^ 2 + v ^ 2 = m
-
-/-- `m` is a sum of three strictly positive squares `z^2 + w^2 + v^2` (`z, w, v ≥ 1`). -/
-def IsSumThreePosSquares (m : ℕ) : Prop :=
-  ∃ z w v : ℕ, 1 ≤ z ∧ 1 ≤ w ∧ 1 ≤ v ∧ z ^ 2 + w ^ 2 + v ^ 2 = m
-
-/-- The 2-adic Legendre obstruction `m = 4^a (8 b + 7)`. -/
-def IsLegendreObstruction (m : ℕ) : Prop :=
-  ∃ a b : ℕ, m = 4 ^ a * (8 * b + 7)
-
-/-- Legendre's three-square sufficiency property: every `m ≠ 4^a(8b + 7)` is a sum of 3 squares. -/
-def LegendreThreeSquareProp : Prop :=
-  ∀ m : ℕ, ¬ IsLegendreObstruction m → IsSumThreeSquares m
+/-! ## Definitions for Five- and Six-Square Variants -/
 
 /-- Five-square Sun 24-representation (`Theorem 3.3(i)`). -/
 def IsSun24FiveRep (n : ℕ) : Prop :=
@@ -711,67 +696,6 @@ private lemma sq_mod_eight_cases (u : ℕ) :
     have hu : u = 4 * (u / 4) + 3 := by omega
     rw [hu]; ring_nf; omega
 
-private lemma sq_mod_four_cases (u : ℕ) : u ^ 2 % 4 = 0 ∨ u ^ 2 % 4 = 1 := by
-  have h : u % 2 = 0 ∨ u % 2 = 1 := by omega
-  rcases h with h0 | h1
-  · left
-    have hu : u = 2 * (u / 2) := by omega
-    rw [hu]; ring_nf; omega
-  · right
-    have hu : u = 2 * (u / 2) + 1 := by omega
-    rw [hu]; ring_nf; omega
-
-/-- **Unconditional 2-adic three-square obstruction**: no integer of the form `4^a (8 b + 7)`
-is a sum of three squares. -/
-theorem not_isSumThreeSquares_of_obstruction {m : ℕ} (h : IsLegendreObstruction m) :
-    ¬ IsSumThreeSquares m := by
-  rcases h with ⟨a, b, rfl⟩
-  induction a with
-  | zero =>
-      rintro ⟨z, w, v, hsum⟩
-      have hz := sq_mod_eight_cases z
-      have hw := sq_mod_eight_cases w
-      have hv := sq_mod_eight_cases v
-      omega
-  | succ a ih =>
-      rintro ⟨z, w, v, hsum⟩
-      set t := 4 ^ a * (8 * b + 7)
-      have hsum4 : z ^ 2 + w ^ 2 + v ^ 2 = 4 * t := by
-        rw [hsum, pow_succ']
-        ring
-      have h4 : (z ^ 2 + w ^ 2 + v ^ 2) % 4 = 0 := by omega
-      have hze : z % 2 = 0 := by
-        by_contra ho
-        have hz1 : z = 2 * (z / 2) + 1 := by omega
-        have h1 : z ^ 2 % 4 = 1 := by rw [hz1]; ring_nf; omega
-        have hw4 := sq_mod_four_cases w
-        have hv4 := sq_mod_four_cases v
-        omega
-      have hwe : w % 2 = 0 := by
-        by_contra ho
-        have hw1 : w = 2 * (w / 2) + 1 := by omega
-        have h1 : w ^ 2 % 4 = 1 := by rw [hw1]; ring_nf; omega
-        have hz4 := sq_mod_four_cases z
-        have hv4 := sq_mod_four_cases v
-        omega
-      have hve : v % 2 = 0 := by
-        by_contra ho
-        have hv1 : v = 2 * (v / 2) + 1 := by omega
-        have h1 : v ^ 2 % 4 = 1 := by rw [hv1]; ring_nf; omega
-        have hz4 := sq_mod_four_cases z
-        have hw4 := sq_mod_four_cases w
-        omega
-      set z1 := z / 2
-      set w1 := w / 2
-      set v1 := v / 2
-      have hz2 : z = 2 * z1 := by omega
-      have hw2 : w = 2 * w1 := by omega
-      have hv2 : v = 2 * v1 := by omega
-      refine ih ⟨z1, w1, v1, ?_⟩
-      rw [hz2, hw2, hv2] at hsum4
-      linarith [show (2 * z1) ^ 2 + (2 * w1) ^ 2 + (2 * v1) ^ 2 =
-        4 * (z1 ^ 2 + w1 ^ 2 + v1 ^ 2) by ring]
-
 /-- Any 3-square representation of `m ≡ 3` or `6 (mod 8)` has all three terms strictly positive,
 and scaling by `2^k` extends this to `4^k m` (`Theorem 3.3(ii)`). -/
 theorem sum_three_pos_of_four_pow_mul_mod_eight {m0 : ℕ} (k : ℕ)
@@ -1386,5 +1310,254 @@ theorem thm_onecond_of_legendre (hLeg : LegendreThreeSquareProp) (n : ℕ) :
             ring
         · obtain ⟨y, z, w, hsum⟩ := hLeg n hB
           exact ⟨0, y, z, w, Or.inl rfl, fun _ => Or.inl rfl, ⟨0, rfl⟩, by omega⟩
+
+/-! ## Unconditional All-`n` Five-Square & Single-Condition Theorems (Theorems 3.3 & 3.4) -/
+
+/-- **Theorem 1.2(iii) / Theorem 3.3(i) (`thm:five`(i), Unconditional All-`n` Five-Square Theorem)**:
+Every `n ∈ ℕ` is `x^2 + y^2 + z^2 + w^2 + v^2` with `x` and `x + 24 y` squares and
+`(x, y) ∈ {(0, 0), (1, 0), (1, 1)}` (`0` hypotheses). -/
+theorem thm_five_i_unconditional (n : ℕ) : IsSun24FiveRepRestricted n :=
+  thm_five_i_of_legendre legendre_three_squares_prop n
+
+/-- **Corollary of Theorem 3.3(i) (`0` hypotheses)**: every `n ∈ ℕ` has a 5-square Sun-24 representation. -/
+theorem isSun24FiveRep_all_unconditional (n : ℕ) : IsSun24FiveRep n :=
+  isSun24FiveRep_of_restricted (thm_five_i_unconditional n)
+
+/-- **Theorem 3.3(ii) (`thm:five`(ii), Unconditional Strictly Positive Five-Square Classification)**:
+For **all** `n ∈ ℕ`, `IsSun24FivePosRep n ↔ n ∉ E5_plus` (`0` hypotheses). -/
+theorem thm_five_ii_unconditional (n : ℕ) : IsSun24FivePosRep n ↔ n ∉ E5_plus :=
+  thm_five_ii_of_legendre legendre_three_squares_prop n
+
+/-- **Theorem 1.2(iv) / Theorem 3.4 (`thm:onecond`, Unconditional Single-Condition Theorem)**:
+Every `n ∈ ℕ` is `x^2 + y^2 + z^2 + w^2` with `x ∈ {0} ∪ {4^j : j ≥ 0}` (and `x ∈ {0, 1}` when
+`16 ∤ n`) (`0` hypotheses). -/
+theorem thm_onecond_unconditional (n : ℕ) : IsOneCondRep n :=
+  thm_onecond_of_legendre legendre_three_squares_prop n
+
+/-! ## Minimal 2-Ray Local Solvability (`{2, 5}` Strictly Positive & `{1, 2}` Non-Negative) -/
+
+/-- Ray `(t, t)` (`s(1, 1) = 1`): `Admissible t t` and `sShift t t = t^4`. -/
+theorem sShift_ray_one (t : ℕ) : Admissible t t ∧ sShift t t = t ^ 4 := by
+  refine ⟨⟨le_rfl, ⟨0, by simp⟩⟩, ?_⟩
+  simp [sShift]
+
+/-- Ray `(t, 5 t)` (`s(1, 5) = 2`): for `t ≥ 1`, `PosAdmissible t (5 * t)` (`x = t^2 ≥ 1`,
+`y = t^2 ≥ 1`) and `sShift t (5 * t) = 2 * t^4`. -/
+theorem sShift_ray_two_pos {t : ℕ} (ht : 1 ≤ t) :
+    PosAdmissible t (5 * t) ∧ sShift t (5 * t) = 2 * t ^ 4 := by
+  have hsub : (5 * t) ^ 2 - t ^ 2 = 24 * t ^ 2 := by
+    zify [show t ^ 2 ≤ (5 * t) ^ 2 by nlinarith]
+    ring
+  refine ⟨⟨ht, by omega, ⟨t ^ 2, hsub⟩⟩, ?_⟩
+  unfold sShift
+  rw [hsub, Nat.mul_div_right (t ^ 2) (by decide : 0 < 24)]
+  ring
+
+/-- Ray `(t, 7 t)` (`s(1, 7) = 5`): for `t ≥ 1`, `PosAdmissible t (7 * t)` (`x = t^2 ≥ 1`,
+`y = 2 t^2 ≥ 1`) and `sShift t (7 * t) = 5 * t^4`. -/
+theorem sShift_ray_five_pos {t : ℕ} (ht : 1 ≤ t) :
+    PosAdmissible t (7 * t) ∧ sShift t (7 * t) = 5 * t ^ 4 := by
+  have hsub : (7 * t) ^ 2 - t ^ 2 = 24 * (2 * t ^ 2) := by
+    zify [show t ^ 2 ≤ (7 * t) ^ 2 by nlinarith]
+    ring
+  refine ⟨⟨ht, by omega, ⟨2 * t ^ 2, hsub⟩⟩, ?_⟩
+  unfold sShift
+  rw [hsub, Nat.mul_div_right (2 * t ^ 2) (by decide : 0 < 24)]
+  ring
+
+private lemma odd_prime_ray_two_solvable {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (r n : ℕ) :
+    ∃ t z w : ℕ, 1 ≤ t ∧
+      ((p : ℤ) ^ (r + 1)) ∣ (((2 * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) - (n : ℤ)) := by
+  have hp3 : 3 ≤ p := by
+    have := hp.two_le
+    omega
+  by_cases hpn : p ∣ n
+  · set N : ℕ := n + 2 * p ^ (r + 1)
+    have hpow1 : 1 ≤ p ^ (r + 1) := Nat.one_le_pow (r + 1) p hp.pos
+    have hN2 : 2 ≤ N := by unfold N; omega
+    have hnot_p : ¬ p ∣ (N - 2) := by
+      intro hd
+      have hN_eq : (N - 2) + 2 = N := by omega
+      have hpN : p ∣ N :=
+        dvd_add hpn (dvd_mul_of_dvd_right (dvd_pow_self p (Nat.succ_ne_zero r)) 2)
+      rw [← hN_eq] at hpN
+      have hp_two : p ∣ 2 := (Nat.dvd_add_right hd).mp hpN
+      have : p ≤ 2 := Nat.le_of_dvd (by decide) hp_two
+      omega
+    obtain ⟨z, w, q, hq⟩ := odd_prime_pow_unit_sum_two_sq hp hp2 (r + 1) (N - 2) hnot_p
+    refine ⟨1, z, w, le_rfl, ⟨q + 2, ?_⟩⟩
+    have hN_cast : ((N - 2 : ℕ) : ℤ) = (n : ℤ) + 2 * (p : ℤ) ^ (r + 1) - 2 := by
+      rw [Nat.cast_sub hN2]
+      unfold N
+      push_cast
+      ring
+    rw [hN_cast] at hq
+    push_cast at hq ⊢
+    linarith
+  · set N : ℕ := n + 2 * p ^ 4 * p ^ (r + 1)
+    have hpow1 : 1 ≤ p ^ (r + 1) := Nat.one_le_pow (r + 1) p hp.pos
+    have hle : 2 * p ^ 4 ≤ N := by
+      have hmul : 2 * p ^ 4 ≤ 2 * p ^ 4 * p ^ (r + 1) :=
+        Nat.le_mul_of_pos_right _ (by omega)
+      unfold N; omega
+    have hnot_p : ¬ p ∣ (N - 2 * p ^ 4) := by
+      intro hd
+      have hN_eq : (N - 2 * p ^ 4) + 2 * p ^ 4 = N := by omega
+      have hp2p4 : p ∣ 2 * p ^ 4 := ⟨2 * p ^ 3, by ring⟩
+      have hpN : p ∣ N := hN_eq ▸ dvd_add hd hp2p4
+      have hp_shift : p ∣ 2 * p ^ 4 * p ^ (r + 1) := ⟨2 * p ^ 3 * p ^ (r + 1), by ring⟩
+      exact hpn ((Nat.dvd_add_left hp_shift).mp hpN)
+    obtain ⟨z, w, q, hq⟩ := odd_prime_pow_unit_sum_two_sq hp hp2 (r + 1) (N - 2 * p ^ 4) hnot_p
+    refine ⟨p, z, w, hp.pos, ⟨q + 2 * (p : ℤ) ^ 4, ?_⟩⟩
+    have hN_cast : ((N - 2 * p ^ 4 : ℕ) : ℤ) =
+        (n : ℤ) + 2 * (p : ℤ) ^ 4 * (p : ℤ) ^ (r + 1) - 2 * (p : ℤ) ^ 4 := by
+      rw [Nat.cast_sub hle]
+      unfold N
+      push_cast
+      ring
+    rw [hN_cast] at hq
+    push_cast at hq ⊢
+    linarith
+
+/-- **Minimal Strictly Positive 2-Ray Local Solvability (`C_2^+ = {2, 5} = {s(1,5), s(1,7)}`)**:
+For every prime `p`, every exponent `r ≥ 0`, and every `n ∈ ℕ` with `16 ∤ n`, there exist
+`c ∈ {2, 5}`, `t ≥ 1`, and `z, w ∈ ℕ` such that `c t^4 + z^2 + w^2 ≡ n (mod p^r)`. -/
+theorem two_ray_pos_locally_solvable (p r n : ℕ) (hp : p.Prime) (hn16 : ¬ 16 ∣ n) :
+    ∃ c ∈ ({2, 5} : Finset ℕ), ∃ t z w : ℕ,
+      1 ≤ t ∧ (c * t ^ 4 + z ^ 2 + w ^ 2) % (p ^ r) = n % (p ^ r) := by
+  rcases r with _ | r
+  · exact ⟨2, by decide, 1, 0, 0, le_rfl, by simp [Nat.mod_one]⟩
+  have : NeZero (p ^ (r + 1)) := ⟨pow_ne_zero (r + 1) hp.ne_zero⟩
+  suffices hdiv : ∃ c ∈ ({2, 5} : Finset ℕ), ∃ t z w : ℕ,
+      1 ≤ t ∧ ((p : ℤ) ^ (r + 1)) ∣ (((c * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) - (n : ℤ)) by
+    rcases hdiv with ⟨c, hc, t, z, w, ht1, hd⟩
+    refine ⟨c, hc, t, z, w, ht1, (ZMod.natCast_eq_natCast_iff' _ _ (p ^ (r + 1))).mp ?_⟩
+    have hd_cast : (((p ^ (r + 1) : ℕ) : ℤ)) ∣
+        (((c * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) - (n : ℤ)) := by simpa using hd
+    have hz := ((ZMod.intCast_eq_intCast_iff_dvd_sub (n : ℤ)
+      ((c * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) (p ^ (r + 1))).mpr hd_cast).symm
+    simpa using hz
+  by_cases hp2 : p = 2
+  · subst hp2
+    set N : ℕ := n + 256 * 2 ^ (r + 1)
+    have hN_ge : 256 ≤ N := by
+      unfold N; linarith [Nat.one_le_two_pow (n := r + 1)]
+    have hN_cong : (2 : ℤ) ^ (r + 1) ∣ ((N : ℤ) - (n : ℤ)) :=
+      ⟨256, by unfold N; push_cast; ring⟩
+    have hN16 : ¬ 16 ∣ N := fun h => hn16 (by unfold N at h; omega)
+    have hcases :
+        N % 4 = 1 ∨ N % 4 = 3 ∨ N % 4 = 2 ∨
+        N % 8 = 4 ∨ N % 32 = 8 ∨ N % 32 = 24 := by omega
+    have hpick : ∃ c ∈ ({2, 5} : Finset ℕ), ∃ t e u : ℕ,
+        1 ≤ t ∧ (e = 0 ∨ e = 1 ∨ e = 3) ∧
+        c * t ^ 4 + 2 ^ e * u = N ∧ u % 4 = 1 := by
+      rcases hcases with c1 | c3 | c2 | c4 | c8 | c24
+      · exact ⟨2, by decide, 2, 0, N - 32, by decide, Or.inl rfl, by omega, by omega⟩
+      · exact ⟨2, by decide, 1, 0, N - 2, le_rfl, Or.inl rfl, by omega, by omega⟩
+      · exact ⟨5, by decide, 1, 0, N - 5, le_rfl, Or.inl rfl, by omega, by omega⟩
+      · exact ⟨2, by decide, 1, 1, (N - 2) / 2, le_rfl, Or.inr (Or.inl rfl), by omega, by omega⟩
+      · exact ⟨2, by decide, 2, 3, (N - 32) / 8, by decide, Or.inr (Or.inr rfl), by omega, by omega⟩
+      · exact ⟨5, by decide, 2, 3, (N - 80) / 8, by decide, Or.inr (Or.inr rfl), by omega, by omega⟩
+    rcases hpick with ⟨c, hc, t, e, u, ht1, he_cases, hNu, hu4⟩
+    obtain ⟨z, w, hzw⟩ := two_pow_scale_sum_two_sq he_cases hNu hN_cong hu4
+    exact ⟨c, hc, t, z, w, ht1, hzw⟩
+  · obtain ⟨t, z, w, ht1, hdiv⟩ := odd_prime_ray_two_solvable hp hp2 r n
+    exact ⟨2, by decide, t, z, w, ht1, hdiv⟩
+
+/-- **All-`n` Strictly Positive 2-Ray Local Solvability (`{s(t, 5 t), s(t, 7 t)}`)**:
+Via `16^k`-scaling `t ↦ 2^k t` (and `t = p^r` at `n = 0`), for **every** `n ∈ ℕ`, every prime `p`,
+and every `r ≥ 0`, there exists a strictly positive admissible pair `(a, b)` on one of the two
+rays `b = 5 a` (`s = 2 a^4`) or `b = 7 a` (`s = 5 a^4`) and `z, w ∈ ℕ` with
+`s(a, b) + z^2 + w^2 ≡ n (mod p^r)`. -/
+theorem two_ray_pos_locally_solvable_all (p r n : ℕ) (hp : p.Prime) :
+    ∃ a b z w : ℕ,
+      PosAdmissible a b ∧ (b = 5 * a ∨ b = 7 * a) ∧
+      (sShift a b + z ^ 2 + w ^ 2) % (p ^ r) = n % (p ^ r) := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    by_cases hn0 : n = 0
+    · subst hn0
+      set t := p ^ r
+      have ht1 : 1 ≤ t := Nat.one_le_pow r p hp.pos
+      obtain ⟨hadm, hs⟩ := sShift_ray_two_pos ht1
+      refine ⟨t, 5 * t, 0, 0, hadm, Or.inl rfl, ?_⟩
+      rw [hs]
+      have hdvd : t ∣ 2 * t ^ 4 := ⟨2 * t ^ 3, by ring⟩
+      simpa using Nat.mod_eq_zero_of_dvd hdvd
+    · by_cases h16 : 16 ∣ n
+      · rcases h16 with ⟨m, rfl⟩
+        obtain ⟨a, b, z, w, hadm, hray, hmod⟩ := ih m (by omega)
+        rcases hray with rfl | rfl
+        · have ha1 : 1 ≤ 2 * a := by rcases hadm with ⟨ha, _, _⟩; omega
+          obtain ⟨hadm2, hs2⟩ := sShift_ray_two_pos ha1
+          obtain ⟨_, hs1⟩ := sShift_ray_two_pos hadm.1
+          refine ⟨2 * a, 5 * (2 * a), 4 * z, 4 * w, hadm2, Or.inl rfl, ?_⟩
+          have hscale : sShift (2 * a) (5 * (2 * a)) + (4 * z) ^ 2 + (4 * w) ^ 2 =
+              16 * (sShift a (5 * a) + z ^ 2 + w ^ 2) := by
+            rw [hs2, hs1]; ring
+          rw [hscale, Nat.mul_mod, hmod, ← Nat.mul_mod]
+        · have ha1 : 1 ≤ 2 * a := by rcases hadm with ⟨ha, _, _⟩; omega
+          obtain ⟨hadm2, hs2⟩ := sShift_ray_five_pos ha1
+          obtain ⟨_, hs1⟩ := sShift_ray_five_pos hadm.1
+          refine ⟨2 * a, 7 * (2 * a), 4 * z, 4 * w, hadm2, Or.inr rfl, ?_⟩
+          have hscale : sShift (2 * a) (7 * (2 * a)) + (4 * z) ^ 2 + (4 * w) ^ 2 =
+              16 * (sShift a (7 * a) + z ^ 2 + w ^ 2) := by
+            rw [hs2, hs1]; ring
+          rw [hscale, Nat.mul_mod, hmod, ← Nat.mul_mod]
+      · obtain ⟨c, hc, t, z, w, ht1, hmod⟩ := two_ray_pos_locally_solvable p r n hp h16
+        have hc_cases : c = 2 ∨ c = 5 := by
+          simpa using hc
+        rcases hc_cases with rfl | rfl
+        · obtain ⟨hadm, hs⟩ := sShift_ray_two_pos ht1
+          refine ⟨t, 5 * t, z, w, hadm, Or.inl rfl, ?_⟩
+          rwa [hs]
+        · obtain ⟨hadm, hs⟩ := sShift_ray_five_pos ht1
+          refine ⟨t, 7 * t, z, w, hadm, Or.inr rfl, ?_⟩
+          rwa [hs]
+
+/-- **Minimal Non-Negative 2-Ray Local Solvability (`C_2 = {1, 2} = {s(1,1), s(1,5)}`)**:
+For every prime `p`, every exponent `r ≥ 0`, and every `n ∈ ℕ` with `16 ∤ n`, there exist
+`c ∈ {1, 2}`, `t ≥ 1`, and `z, w ∈ ℕ` such that `c t^4 + z^2 + w^2 ≡ n (mod p^r)`. -/
+theorem two_ray_nonneg_locally_solvable (p r n : ℕ) (hp : p.Prime) (hn16 : ¬ 16 ∣ n) :
+    ∃ c ∈ ({1, 2} : Finset ℕ), ∃ t z w : ℕ,
+      1 ≤ t ∧ (c * t ^ 4 + z ^ 2 + w ^ 2) % (p ^ r) = n % (p ^ r) := by
+  rcases r with _ | r
+  · exact ⟨1, by decide, 1, 0, 0, le_rfl, by simp [Nat.mod_one]⟩
+  have : NeZero (p ^ (r + 1)) := ⟨pow_ne_zero (r + 1) hp.ne_zero⟩
+  suffices hdiv : ∃ c ∈ ({1, 2} : Finset ℕ), ∃ t z w : ℕ,
+      1 ≤ t ∧ ((p : ℤ) ^ (r + 1)) ∣ (((c * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) - (n : ℤ)) by
+    rcases hdiv with ⟨c, hc, t, z, w, ht1, hd⟩
+    refine ⟨c, hc, t, z, w, ht1, (ZMod.natCast_eq_natCast_iff' _ _ (p ^ (r + 1))).mp ?_⟩
+    have hd_cast : (((p ^ (r + 1) : ℕ) : ℤ)) ∣
+        (((c * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) - (n : ℤ)) := by simpa using hd
+    have hz := ((ZMod.intCast_eq_intCast_iff_dvd_sub (n : ℤ)
+      ((c * t ^ 4 + z ^ 2 + w ^ 2 : ℕ) : ℤ) (p ^ (r + 1))).mpr hd_cast).symm
+    simpa using hz
+  by_cases hp2 : p = 2
+  · subst hp2
+    set N : ℕ := n + 256 * 2 ^ (r + 1)
+    have hN_ge : 256 ≤ N := by
+      unfold N; linarith [Nat.one_le_two_pow (n := r + 1)]
+    have hN_cong : (2 : ℤ) ^ (r + 1) ∣ ((N : ℤ) - (n : ℤ)) :=
+      ⟨256, by unfold N; push_cast; ring⟩
+    have hN16 : ¬ 16 ∣ N := fun h => hn16 (by unfold N at h; omega)
+    have hcases :
+        N % 4 = 1 ∨ N % 4 = 3 ∨ N % 4 = 2 ∨
+        N % 8 = 4 ∨ N % 32 = 8 ∨ N % 32 = 24 := by omega
+    have hpick : ∃ c ∈ ({1, 2} : Finset ℕ), ∃ t e u : ℕ,
+        1 ≤ t ∧ (e = 0 ∨ e = 1 ∨ e = 3) ∧
+        c * t ^ 4 + 2 ^ e * u = N ∧ u % 4 = 1 := by
+      rcases hcases with c1 | c3 | c2 | c4 | c8 | c24
+      · exact ⟨2, by decide, 2, 0, N - 32, by decide, Or.inl rfl, by omega, by omega⟩
+      · exact ⟨2, by decide, 1, 0, N - 2, le_rfl, Or.inl rfl, by omega, by omega⟩
+      · exact ⟨1, by decide, 1, 0, N - 1, le_rfl, Or.inl rfl, by omega, by omega⟩
+      · exact ⟨2, by decide, 1, 1, (N - 2) / 2, le_rfl, Or.inr (Or.inl rfl), by omega, by omega⟩
+      · exact ⟨2, by decide, 2, 3, (N - 32) / 8, by decide, Or.inr (Or.inr rfl), by omega, by omega⟩
+      · exact ⟨1, by decide, 2, 3, (N - 16) / 8, by decide, Or.inr (Or.inr rfl), by omega, by omega⟩
+    rcases hpick with ⟨c, hc, t, e, u, ht1, he_cases, hNu, hu4⟩
+    obtain ⟨z, w, hzw⟩ := two_pow_scale_sum_two_sq he_cases hNu hN_cong hu4
+    exact ⟨c, hc, t, z, w, ht1, hzw⟩
+  · obtain ⟨t, z, w, ht1, hdiv⟩ := odd_prime_ray_two_solvable hp hp2 r n
+    exact ⟨2, by decide, t, z, w, ht1, hdiv⟩
 
 end Sun24Conjecture

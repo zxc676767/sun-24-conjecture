@@ -1,6 +1,7 @@
 module
 
 public import Sun24Conjecture.BasicAndScaling
+public import Sun24Conjecture.LegendreThreeSquares
 public import Sun24Conjecture.FiveSquaresAndTwin
 public import Sun24Conjecture.Why24AndJacobian
 public import Sun24Conjecture.LocalClassAndCertificates
