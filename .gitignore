@@ -1,0 +1,20 @@
+# Lean 4 / Lake build artifacts
+.lake/
+lean/.lake/
+
+# Compiled verification binaries
+*.exe
+*.pdb
+*.o
+*.out_bin
+
+# LaTeX auxiliary build files (keep main.pdf if present)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
