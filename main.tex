@@ -88,16 +88,27 @@ locus, and an $A_2$-fold resultant for $3$-full moduli prove that the conjecture
 (even with strictly positive $x,y,z,w\in\Z_{>0}$ and multiplicity $\gg\sqrt n/\log\log n$
 when $16\nmid n$) holds for all $n\le N$ outside an exceptional set of size
 $O_\varepsilon(N^{3/5+\varepsilon})$ (while even the minimal strictly positive two-ray
-subfamily $n=ct^4+z^2+w^2$, $c\in\{2,5\}=\{s(1,5),s(1,7)\}$, has no local obstruction and
-holds outside $O_\varepsilon(N^{3/4+\varepsilon})$ exceptions, with the single ray
-$p=2t^4+z^2+w^2$ representing almost all primes). Consequently the conjecture holds for almost
-all primes, short intervals of length $N^{3/5+\delta}$ (both integers and primes), and
+subfamily $n=ct^4+z^2+w^2$, $c\in\{2,5\}=\{s(1,5),s(1,7)\}$, and the bounded first-square
+slice $x\in\{1,4\}$ on $16\nmid n$ hold outside $O_\varepsilon(N^{3/4+\varepsilon})$ exceptions,
+with the single ray $p=2t^4+z^2+w^2$ representing almost all primes and continuous ultra-small-$x$
+compression $1\le x\le n^{2\vartheta}$ lowering the exceptional set strictly below $N^{3/4}$ to
+$O_{\vartheta,\varepsilon}(N^{\Theta(\vartheta)+\varepsilon})$,
+$\Theta(\vartheta)=\min(\frac34-\frac\vartheta3,\frac{19-28\vartheta}{20})\in[\frac35,\frac34)$,
+for every $\vartheta\in(0,\frac14]$). Consequently the conjecture holds for almost
+all primes, short intervals of length $N^{3/5+\delta}$ (both integers and primes, while strictly
+positive $P_3$ representations $n-s(a,b)=2^e u$ hold for almost all $n\in[N,N+H]$ below $N^{1/3}$:
+with $\omega(u)\le3$, $\Omega(u_{\mathrm{sf}})\le3$ for $H\ge N^{\frac{7}{2(3-\delta_3)}-1+\delta_0}$,
+$\frac{7}{2(3-\delta_3)}-1=0.19628\ldots<\frac15$, and with $\Omega(u)\le3$ and all prime factors
+$\ge n^{1/10}$ for $H\ge N^{5/16+\delta_0}$), and
 progressions of moduli $q\le N^{2/5-\delta}$ (as well as almost all Piatetski-Shapiro integers
 $\lfloor m^c\rfloor$ for $1<c<\frac53$, values of positive definite binary quadratic forms,
 $u^2+v^k$ and shifted Sun values $s(a',b')+v^k$ for $2\le k\le9$, and $au^3+bv^3$, and a positive proportion
 of squares $m^2$ with $1\le m\le M$ in every progression $m\equiv r_0\pmod Q$ with uniform
 gaps $O(M^{5/16})$, $\gg_{\varepsilon,\eta}M(\log M)^{-59/16-\eta}$ squarefree $P_3$-squares
-$q^2$ with $\Omega(q)\le3$ and prime factors $\ge M^{1/4-\varepsilon}$, and
+$q^2$ with $\Omega(q)\le3$ and prime factors $\ge M^{1/4-\varepsilon}$,
+$\gg_{a_1,t_1}M^{1/2}/\log M$ squarefree $P_2$-squares $q^2$ with $\Omega(q)\le2$ across
+$\gg M^{1/4}/\sqrt{\log M}$ pairwise disjoint quadratic branches---with exact $\mathrm{O}_7$ and
+boundary $\mathrm{SO}_6$ geometric monodromy for the rank-$7$ primitive square-target sheaf---and
 $\gg M(\log M)^{-7/4}$ squares by an elementary truncated-divisor shift), while every
 sufficiently large integer $N$
 admits strictly positive restricted representations $N=p+x^2+y^2+z^2+w^2$ with
@@ -437,21 +448,26 @@ short-interval $P_2$ theorems of Iwaniec--Laborde and Wu \cite{IL81,Wu10}, Chen'
 Theorem~\ref{thm:cond}, Theorems~\ref{thm:sq-density} (using Burgess's cube-free character-sum
 bound and Montgomery's large-sieve zero-density estimate \cite{IK04} together with Henriot's
 discriminant-uniform Nair--Tenenbaum bound \cite{NT98,Henriot}), \ref{thm:sq-P3-short},
-\ref{thm:2ray-almostall} (with Corollary~\ref{cor:2ray-primes}), and~\ref{thm:PK3-n-avg},
+\ref{thm:sq-P2} (using Iwaniec's and Lemke Oliver's quadratic $P_2$ theorems
+\cite{Iwaniec78,LO12}), \ref{thm:sq-o7-monodromy} (using \cite{Wales70,Lindsey71,Steinberg68}),
+\ref{thm:2ray-almostall} (with Corollary~\ref{cor:2ray-primes}), \ref{thm:x14-almostall},
+\ref{thm:ultrasmall-x} (with Corollary~\ref{cor:ultrasmall-sparse}), \ref{thm:PK3-n-avg}, and
+\ref{thm:short-int-P3},
 Propositions~\ref{prop:jac-mod} (using Wiles /
 Breuil--Conrad--Diamond--Taylor modularity \cite{BCDT01}), \ref{prop:tensor-rank},
 \ref{prop:P4-LP-rigidity},
 \ref{prop:sparse-targets} (using \cite{Landau08,BG06,Hooley67}), \ref{prop:holder-landreau}
 (extending Landreau \cite{Landreau89}), \ref{prop:sq-kloosterman}, \ref{prop:sq-h1-sheaf},
-\ref{prop:sun-iterated}, \ref{prop:2ray-local},
+\ref{prop:sun-iterated}, \ref{prop:2ray-local}, \ref{prop:fixedx-local},
 \ref{prop:Rstar}, \ref{prop:Rstar-double}, \ref{prop:Rstar-global}, \ref{prop:BII-red},
 \ref{prop:Rstar-rho}, \ref{prop:amp-cons},
 \ref{prop:padic-det} (using \cite{BP89}), \ref{prop:HRstar}, \ref{prop:K3-reciprocity},
 \ref{prop:K3-barrier}, \ref{prop:comp-K3}, \ref{prop:fiber-rigidity}, \ref{prop:vdc-barrier},
-\ref{prop:comp-vdc-barrier}, \ref{prop:prog-K3-P3}, \ref{prop:wf-P3-exact}, and
-\ref{prop:switched-K3-amp},
+\ref{prop:comp-vdc-barrier}, \ref{prop:prog-K3-P3}, \ref{prop:wf-P3-exact},
+\ref{prop:switched-K3-amp}, and~\ref{prop:aniso-plucker-radial},
 and Lemmas~\ref{lem:padic-1d},
-\ref{lem:Npr-all}, \ref{lem:2ray-sing}, \ref{lem:2ray-osc}, \ref{lem:simplex-halfsieve}, and
+\ref{lem:Npr-all}, \ref{lem:2ray-sing}, \ref{lem:2ray-osc}, \ref{lem:aniso-osc},
+\ref{lem:simplex-halfsieve}, and
 \ref{lem:binquad} have complete proofs here, modulo the standard forms
 of Iwaniec's half-dimensional, linear, and Greaves's weighted linear sieves
 \cite{Iw76,FI,Greaves86}.
@@ -3079,6 +3095,122 @@ $0<y^2-R_2\ll M^{5/16}$; since $x,y,w$ are odd, $m:=(x^2+y^2+w^2+1)/2\in\Z$ sati
 $0<m-M=(y^2-R_2+1)/2\ll M^{5/16}$ and $x^2+y^2+(m-1)^2+w^2=m^2$.
 \end{proof}
 
+\begin{theorem}[Unconditional squarefree $P_2$-squares, zero-fixed-divisor quadratic family, and multi-branch disjointness]\label{thm:sq-P2}
+For $(a_1,t_1)\in\Z_{>0}^2$, put $c_0(a_1,t_1):=8(a_1^4+t_1^2(a_1+6t_1)^2)+1\equiv1\pmod8$ and
+\[
+g_{a_1,t_1}(u):=2u^2+2u+c_0(a_1,t_1)\qquad(u\in\Z_{\ge0}).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Exact square representation and local primitivity.)}
+For every $(a_1,t_1)\in\Z_{>0}^2$ and every $u\in\Z_{\ge0}$, putting $a=2a_1$,
+$b=2a_1+24t_1$, $x=a^2=4a_1^2\ge4$, $y=(b^2-a^2)/24=4t_1(a_1+6t_1)\ge28$
+\textup{(}so $x$ and $x+24y=b^2$ are strictly positive squares\textup{)},
+$z=g_{a_1,t_1}(u)-1\ge400$, and $w=2u+1\ge1$ yields the exact identity
+\[
+g_{a_1,t_1}(u)^2=s(2a_1,2a_1+24t_1)+\big(g_{a_1,t_1}(u)-1\big)^2+(2u+1)^2
+=x^2+y^2+z^2+w^2,
+\]
+so $R^+(g_{a_1,t_1}(u)^2)\ge1$. Moreover, $g_{a_1,t_1}(u)\equiv1\pmod4$,
+$\mathrm{disc}(g_{a_1,t_1})=4-8c_0(a_1,t_1)<0$ \textup{(}so $g_{a_1,t_1}$ is irreducible in
+$\Q[u]$\textup{)}, and $\gcd(g_{a_1,t_1}(0),g_{a_1,t_1}(1))=\gcd(c_0(a_1,t_1),4)=1$, so
+$g_{a_1,t_1}$ has no fixed prime divisor. When $(a_1,t_1)\equiv(1731,3462)\pmod{8655}$, the
+pre-sieved sub-branch $\widetilde g_{a_1,t_1}(v):=g_{a_1,t_1}(9520+17310v)$ is irreducible in
+$\Q[v]$, has no fixed prime divisor, and satisfies
+$\gcd(\widetilde g_{a_1,t_1}(v),30\cdot577)=1$ and
+$\widetilde g_{a_1,t_1}(v)\equiv2\pmod3$ for all $v\in\Z$.
+\item \emph{(Unconditional squarefree $P_2$-squares and multi-branch disjointness.)}
+For every $(a_1,t_1)\in\Z_{>0}^2$ \textup{(}and on each pre-sieved sub-branch with
+$\gcd(q,30\cdot577)=1$\textup{)}, there exist constants $c(a_1,t_1)>0$ and
+$\alpha_2=\alpha_2(a_1,t_1)>0$ such that for all sufficiently large $M$,
+\begin{align*}
+&\#\big\{1\le q\le M:\mu^2(q)=1,\ \Omega(q)\le2,\ q\equiv1\pmod4,\
+p\mid q\Rightarrow p\ge q^{\alpha_2},\ R^+(q^2)>0\big\}\\
+&\qquad\ge c(a_1,t_1)\,\frac{M^{1/2}}{\log M}.
+\end{align*}
+Furthermore, put $U:=\tfrac12 M^{1/2}$ and $\mathcal I_M:=[\tfrac12 U,U]\cap\Z$: the value sets
+$\{g_{a_1,t_1}(u):u\in\mathcal I_M\}\subset(\tfrac18 M,M]$ across all distinct shift constants
+$c_0(a_1,t_1)\le U$ \textup{(}numbering $\gg M^{1/4}/\sqrt{\log M}$ for
+$1\le a_1,t_1\le\tfrac13 M^{1/8}$\textup{)} are strictly pairwise disjoint; in particular, any
+$K$ pairs $(a_1^{(j)},t_1^{(j)})\in\Z_{>0}^2$ ($1\le j\le K$) with distinct values of
+$c_0(a_1^{(j)},t_1^{(j)})$ produce $K$ pairwise disjoint sets of squarefree $P_2$-squares
+$q^2\le M^2$ for all $M\ge 4\max_j c_0(a_1^{(j)},t_1^{(j)})^2$.
+\item \emph{(Conditional prime-square corollary.)}
+Under Bunyakovsky's conjecture \textup{(}single-polynomial Schinzel Hypothesis~H\textup{)} for
+$g_{1,1}(u)=2u^2+2u+401$, there are $\gg M^{1/2}/\log M$ primes $p\le M$ satisfying
+$R^+(p^2)>0$ \textup{(}\texttt{p2\_sq\_o7\_monodromy\_chk.c}\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $2c_0(a_1,t_1)-2=16(a_1^4+t_1^2(a_1+6t_1)^2)=s(2a_1,2a_1+24t_1)$, expanding
+$g^2-(g-1)^2=2g-1=(2u+1)^2+2c_0-2$ gives the four-square identity. Because $2u(u+1)\equiv0\pmod4$
+and $c_0\equiv1\pmod8$, $g_{a_1,t_1}(u)\equiv1\pmod4$ is always odd,
+$g_{a_1,t_1}(1)-g_{a_1,t_1}(0)=4$ forces $\gcd(g_{a_1,t_1}(0),g_{a_1,t_1}(1))=1$, and
+$\mathrm{disc}(g_{a_1,t_1})=-4-64(a_1^4+t_1^2(a_1+6t_1)^2)<0$ gives irreducibility over $\Q$.
+For $(a_1,t_1)\equiv(1731,3462)\pmod{8655}$ and $u=9520+17310v$ ($w=2u+1\equiv19041\pmod{34620}$),
+Theorem~\ref{thm:sq-P3-short}(i) gives $\gcd(\widetilde g_{a_1,t_1}(v),30\cdot577)=1$ and
+$2\widetilde g_{a_1,t_1}(v)=s(2a_1,2a_1+24t_1)+w^2+1\equiv1\pmod3$
+($\widetilde g_{a_1,t_1}(v)\equiv2\pmod3$), while for every prime $p\nmid 30\cdot577$ the map
+$v\mapsto 9520+17310v$ permutes $\F_p$ and $\deg_{\F_p}(g_{a_1,t_1})=2<7\le p$ prevents $p$ from
+dividing all values of $\widetilde g_{a_1,t_1}$.
+
+(ii) By the quadratic $P_2$ theorem of Iwaniec \cite[Theorem~1]{Iwaniec78} and Lemke Oliver
+\cite[Theorem~1.1]{LO12}, applied to $g=g_{a_1,t_1}$ (or $g=\widetilde g_{a_1,t_1}$) on
+$u\in\mathcal I_M$ ($v\in[\frac1{34620}U,\frac1{17310}U]\cap\Z$), there are
+$\ge c_1(g)M^{1/2}/\log M$ ($c_1(g)>0$) integers in the interval with $\Omega(g)\le2$. If
+$\Omega(g_{a_1,t_1}(u))\le2$ and $\mu^2(g_{a_1,t_1}(u))=0$, then $g_{a_1,t_1}(u)=y^2$ satisfies
+$(2u+1)^2-2y^2=-(2c_0-1)$ in $\Z[\sqrt2]$ (unit $3+2\sqrt2>1$ of norm $+1$), which has at most
+$O_{c_0}(\log M)$ solutions $u\le U$ (and zero solutions on $g_{1,1}$, where $9\mid 801$ forces
+$3\mid y$ and $\Omega(y^2)\ge4$ for $y>3$, as well as zero solutions on $\widetilde g_{a_1,t_1}$
+since $\widetilde g_{a_1,t_1}(v)\equiv2\pmod3$). If $\Omega(g(u))\le2$ and a prime
+$p<U^\eta$ ($0<\eta<\frac13$) divides $g(u)$, then either $g(u)=p$ ($O(U^{\eta/2})$ terms) or
+$g(u)/p$ is prime: for each root $u_0\bmod p$ of $g(u_0)\equiv0\pmod p$ ($\le2$ roots),
+$h_p(k):=g(u_0+pk)/p$ is a quadratic polynomial of the same discriminant
+$\mathrm{disc}(h_p)=\mathrm{disc}(g)$, so the $\kappa=1$ linear upper-bound sieve
+\cite[Theorem~11.12]{FI} bounds $\#\{k\in[\frac{U}{2p},\frac{U}{p}]:h_p(k)\text{ prime}\}
+\le C_1(g)U/(p\log U)$ uniformly in $p<U^{1/3}$; choosing $\eta=c_1(g)/(8C_1(g))$ and summing
+over $p<U^\eta$ by Mertens's theorem removes $\le\frac12 c_1(g)M^{1/2}/\log M$ values and leaves
+$\ge c(a_1,t_1)M^{1/2}/\log M$ distinct squarefree $P_2$ values $q\in(\frac18 M,M]$ (since $g$
+is strictly increasing on $\Z_{\ge0}$) with $p\mid q\Rightarrow p\ge U^\eta\gg q^{\eta/2}$.
+
+For multi-branch disjointness, if $1\le c_0,c'_0\le U$ and $u_1,u_2\in\mathcal I_M$ satisfy
+$2u_1^2+2u_1+c_0=2u_2^2+2u_2+c'_0$, then $u_1\ne u_2$ would imply
+$|c'_0-c_0|=2|u_1-u_2|(u_1+u_2+1)\ge 2(U+1)>U$, impossible; thus $u_1=u_2$ and $c_0=c'_0$. On
+$1\le a_1,t_1\le\tfrac13 M^{1/8}$ ($\asymp M^{1/4}$ pairs), $c_0(a_1,t_1)\le U$ and
+$\sum_{c\le U}r_2(c)^2\ll U\log U$ yield $\gg M^{1/4}/\sqrt{\log M}$ distinct shift constants.
+Part~(iii) is immediate from~(i) at $(a_1,t_1)=(1,1)$.
+\end{proof}
+
+\begin{remark}[Structural barrier to uniform bilinear level $\theta>\tfrac12$ across the 3D shift box]\label{rem:p2-sq-3d-barrier}
+Pushing the unconditional count of squarefree $P_2$-squares from $\gg M^{1/2}/\log M$ to
+$\gg M/(\log M)^C$ on the three-variable shift family $2q=w^2+\tilde s(a_1,t_1)+1$
+($a_1,t_1\sim M^{1/4}$, $w\sim M^{1/2}$, $A:=\tilde s(a_1,t_1)+1\asymp M$) would require a
+bilinear level of distribution $d=mn\sim D=M^{1/2+\delta_0}$ ($\delta_0>0$), which is blocked in
+both summation orders at $D=M^{1/2}$:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Lagrange--Gauss reduction collapse at $A\asymp M$.} In Iwaniec's parametrization of
+roots $x^2+A\equiv0\pmod m$ ($m\sim M_1$, $|x|<m/2$, $\gcd(m,2A)=1$) \cite[Lemma~2]{Iwaniec78},
+each pair $(m,x)$ defines the primitive form $F_{(m,x)}(U,V)=mU^2+2xUV+\frac{x^2+A}{m}V^2$ of
+discriminant $-4A$. When $A=O(1)$, reducing $F_{(m,x)}$ writes $m=ar^2+2brs+cs^2$ with
+$|r|,|s|\asymp M_1^{1/2}$ and turns $\overline m_n$ into Kloosterman sums modulo $sn$. By
+contrast, when $A\asymp M$, every $m<\sqrt A\asymp M^{1/2}$ already satisfies
+$|2x|<m<(x^2+A)/m$, so $F_{(m,x)}$ is \emph{already Lagrange--Gauss reduced}: its
+$\mathrm{SL}_2(\Z)$-reduction is trivial ($(r,s)=(1,0)$, $s=0$, $a=m$), annihilating the
+Kloosterman modulus $s$ as each $(m,x)$ occupies a distinct ideal class among the
+$h(-4A)\asymp M^{1/2}$ classes.
+\item \emph{$2$-D $(a_1,t_1)$-Poisson and critical weight-$2$ cofactor dispersion.} Summing
+$(a_1,t_1)\sim M^{1/4}$ first incurs $2$-D Poisson error $O(M^{1/2}k)$ hitting $M$ at
+$k=M^{1/2}$ (Theorem~\ref{thm:sq-P3-short}(i)), while at non-zero $w$-frequencies
+$1\le|h|\lesssim D/M^{1/2}$ the Del Pezzo surface $\Omega^2+\tilde s(a_1,t_1)+1\equiv0\pmod{mn}$
+has $(D/M^{1/4})^2(D/M^{1/2})=D^3/M$ dual frequencies contributing $O(M^{1/2}D)$. Switching to
+the cofactor $2mnr=w^2+\tilde s(a_1,t_1)+1$ ($r\sim M/D=M^{1/2-\delta_0}$) after Cauchy--Schwarz
+in $m\sim M_1$ leads to the six-variable quartic hypersurface
+$(n_2 r_2)(w_1^2+\tilde s(a_1,t_1)+1)=(n_1 r_1)(w_2^2+\tilde s(a'_1,t'_1)+1)$ of critical
+reciprocal-degree sum $\frac12+\frac12+4\cdot\frac14=2$ and $\delta$-method modulus
+$M/M_1^{1/2}\ge M^{3/4-\delta_0/2}\gg M^{1/2}$.
+\end{enumerate}
+\end{remark}
+
 \begin{proposition}[Double-modulus Sali\'e refinement, $H_c^2$ Poisson cancellation, and self-dual saddle for $n=m^2$]\label{prop:sq-kloosterman}
 Fix $\phi_2\in C_c^\infty((\frac12,1))$ with $\phi_2\ge0$ and $\int\phi_2>0$, put $N=M^2$, and
 set $K_{\mathrm{sq}}(\gamma):=\sum_{m\in\Z}\phi_2(m/M)\e(-\gamma m^2)$ and
@@ -3377,6 +3509,235 @@ $\eta_q-\frac52\le-\frac32$) to $O_\varepsilon(Q^{4-\eta_q+\varepsilon})$. Balan
 $Q_1^{3/2}M+Q_1^2 M+Q_1^{4-\eta_q}$ against~(2) yields the stated global variance bounds, and
 Chebyshev's inequality against $(M/\log\log M)^2$ completes the proof.
 \end{proof}
+
+\begin{theorem}[Exact $\mathrm{O}_7$ and boundary $\mathrm{SO}_6$ geometric monodromy, sharp $G_2$-specialization polynomial, and $r$-Fourier $\mathrm{O}_7\leftrightarrow\mathrm{Sp}_{12}$ duality]\label{thm:sq-o7-monodromy}
+Keep the notation of Propositions~\ref{prop:sq-kloosterman} and~\ref{prop:sq-h1-sheaf}, and
+define the primitive homogeneous polynomials in $\Z[k_1,k_2]$:
+\begin{align*}
+F_{G_2}(k_1,k_2)&:=36k_1^8-577k_1^6 k_2^2-707402k_1^4 k_2^4-577^2 k_1^2 k_2^6
++36\cdot577^2 k_2^8,\\
+F_{\mathrm{O}_7}(k_1,k_2)&:=k_1 k_2(k_1^4-577k_2^4)\,Q(-k_2,k_1)\,F_{G_2}(k_1,k_2)
+\quad(\deg F_{\mathrm{O}_7}=18).
+\end{align*}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Exact polar-branch Heron identity.)}
+Let $p\nmid 6\cdot577$ and $\mathbf k=(k_1,k_2)\in\overline{\F}_p^2$ with $Q(-k_2,k_1)\ne0$.
+Then neither $\mathbf k\cdot\mathbf a_0$ nor $Q(a_0,b_0)$ vanishes at any root
+$[a_0^{(j)}:b_0^{(j)}]\in\mathbb P^1(\overline{\F}_p)$ ($j=1,2,3$) of the polar cubic
+$C_{\mathbf k}(a_0,b_0)=0$, so the branch values
+$w_j=\pm(\mathbf k\cdot\mathbf a_0^{(j)})^2/\sqrt{Q(\mathbf a_0^{(j)})}$ lie in
+$\overline{\F}_p^\times$. Their squares $X_j:=w_j^2$ ($j=1,2,3$) are the roots of the explicit
+resultant cubic
+$R_{\mathbf k}(X):=\mathrm{Res}_{(a_0,b_0)}(C_{\mathbf k}(a_0,b_0),\allowbreak\,XQ(a_0,b_0)-(k_1 a_0+k_2 b_0)^4)
+=\allowbreak B_3 X^3-B_2 X^2+B_1 X-B_0=0$, where \textup{(}with $u=k_1^2$, $v=k_2^2$\textup{)}
+\begin{align*}
+B_3&=576^2\cdot577\,(u^2-2uv+577v^2),\qquad
+B_0=(u^2-2uv+577v^2)^4,\\
+B_2&=576\big(1730u^4+3464u^3 v+1982572u^2 v^2+3464\cdot577uv^3+1730\cdot577^2 v^4\big),\\
+B_1&=1729u^6-6u^5 v-5985777u^4 v^2+17936620u^3 v^3-5985777\cdot577u^2 v^4\\
+&\qquad-6\cdot577^2 uv^5+1729\cdot577^3 v^6,
+\end{align*}
+and satisfy the denominator-free identity
+\begin{equation}\label{eq:heron-fg2}
+\prod_{\epsilon_2,\epsilon_3\in\{\pm1\}}\big(w_1+\epsilon_2 w_2+\epsilon_3 w_3\big)
+=-\frac{433}{5184\cdot577^2}\,F_{G_2}(k_1,k_2),
+\end{equation}
+with $F_{G_2}(1,0)=36$ and $F_{G_2}(1,1)=10\,944\,572\ne0$.
+\item \emph{(Exact $\mathrm{O}_7$ monodromy and vertical trace moments.)}
+For every prime $p\notin\{2,3,11,59,433,577\}$, every $r\in\Z$ with $p\nmid r$, and every
+$\mathbf h\in\Z^2$ with $\mathbf k\equiv\overline{q_0}\mathbf h\pmod p$ satisfying
+$F_{\mathrm{O}_7}(k_1,k_2)\not\equiv0\pmod p$, one has
+\[
+G_{\mathrm{geom}}\big(\mathcal H_{\mathbf k,r}/\mathbb G_{m,q^*}\big)
+=\mathrm{O}_7(\overline{\Q}_\ell)
+\qquad\big(G_{\mathrm{geom}}^\circ=\mathrm{SO}_7,\ [G_{\mathrm{geom}}:G_{\mathrm{geom}}^\circ]=2\big).
+\]
+Setting $t_p(\mathbf h;q^*,r):=-\epsilon_p p^{-1/2}\Psi_p^{\mathrm{prim}}(\mathbf h;q^*,r)\in\mathbb R$
+\textup{(}the Frobenius trace of the Gauss-normalized twist $\mathcal H_{\mathbf k,r}^\natural$
+with $G_{\mathrm{geom}}(\mathcal H_{\mathbf k,r}^\natural)=G_{\mathrm{arith}}(\mathcal H_{\mathbf k,r}^\natural)=\mathrm{O}_7$\textup{)},
+for every integer $m\ge1$,
+\[
+\frac{1}{p-1}\sum_{q^*\in\F_p^\times}t_p(\mathbf h;q^*,r)^m
+=M_m(\mathrm{O}_7)+O_m(p^{-1/2}),
+\]
+where $M_{2k-1}(\mathrm{O}_7)=0$ ($k\ge1$) and $M_{2k}(\mathrm{O}_7)=(2k-1)!!$ for $1\le k\le7$
+\textup{(}$(1,3,15,105,945,\allowbreak\,10395,135135)$\textup{)}.
+\item \emph{(Rank-$6$ boundary $\mathrm{SO}_6$ monodromy.)}
+For every prime $p\ge7$ with $p\notin\{11,59,433,577\}$, every $p\nmid r$, and every
+$\mathbf k\in\F_p^2\setminus\{\mathbf 0\}$ with $Q(-k_2,k_1)\equiv0\pmod p$
+\textup{(}$d_{\mathbf k}=3$, $\mathrm{rk}(\mathcal H_{\mathbf k,r})=6$\textup{)}, one has
+$G_{\mathrm{geom}}(\mathcal H_{\mathbf k,r}/\mathbb G_{m,q^*})=\mathrm{SO}_6(\overline{\Q}_\ell)$.
+\item \emph{(Exact $1$-D $r$-Fourier duality $\mathrm{O}_7\leftrightarrow\mathrm{Sp}_{12}$ and $|r|\lesssim Q^2/M\leftrightarrow M$ reciprocity.)}
+For every prime $p\nmid q_0$, $\mathbf k\equiv\overline{q_0}\mathbf h\not\equiv\mathbf 0\pmod p$,
+$q^*\in\F_p^\times$, and $\xi\in\F_p$,
+\begin{align*}
+&\sum_{r\in\F_p^\times}\Psi_p^{\mathrm{prim}}(\mathbf h;q^*,r)\,\e_p(-\xi r)\\
+&\quad=\overline{\epsilon_p}\left(\frac{q^*}{p}\right)\sqrt p
+\begin{cases}
+\widehat N_p\big(k_1,k_2;\,(q^*\xi)^2\big)-\Big(\dfrac{Q(-k_2,k_1)}{p}\Big)
++\mathbf 1_{Q(-k_2,k_1)\equiv0} & (\xi\ne0),\\[8pt]
+\widehat N_p(k_1,k_2;\,0)-a_p(E)-\Big(\dfrac{Q(-k_2,k_1)}{p}\Big)
+-(p-1)\mathbf 1_{Q(-k_2,k_1)\equiv0} & (\xi=0),
+\end{cases}
+\end{align*}
+where $a_p(E):=p+1-\#E(\F_p)$ ($|a_p(E)|\le 2\sqrt p$). In particular, under $1$-D Poisson
+summation in $r\bmod{p_1 p_2}$ for distinct primes $p_1,p_2\sim Q$ ($p_j\nmid q_0$), the
+reciprocally coupled $\mathrm{O}_7\times\mathrm{O}_7$ sum over $|r|\lesssim R_*=Q^2/M$ transforms
+into a dual sum over $|s|\lesssim p_1 p_2/R_*\asymp M$ whose $s\ne0$ kernel evaluates at
+$(q_1^*\xi_1)^2=(p_2\cdot s\overline{p_2}_{p_1})^2\equiv s^2\pmod{p_1}$ and
+$(q_2^*\xi_2)^2\equiv s^2\pmod{p_2}$ back to decoupled $\mathrm{Sp}_{12}$ norm-form traces
+$\widehat N_{p_1}(\mathbf k_1;s^2)\widehat N_{p_2}(\mathbf k_2;s^2)$
+\textup{(}\texttt{p2\_sq\_o7\_monodromy\_chk.c}\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct substitution gives $C_{\mathbf k}(-k_2,k_1)=-Q(-k_2,k_1)\ne0$, while Euler's relation
+$a_0\partial_a Q+b_0\partial_b Q=4Q$ and $k_2\partial_a Q-k_1\partial_b Q=4C_{\mathbf k}$ have
+determinant $-(k_1 a_0+k_2 b_0)$, so separability of $Q$ ($p\nmid 6\cdot577$) prevents
+$Q(a_0,b_0)$ from vanishing on $\{C_{\mathbf k}=0\}$. Expanding the $7\times7$ homogeneous
+Sylvester determinant of $C_{\mathbf k}$ and $XQ-(k_1 a_0+k_2 b_0)^4$ yields $R_{\mathbf k}(X)$;
+by Heron's identity,
+$\prod_{\epsilon_2,\epsilon_3\in\{\pm1\}}(w_1+\epsilon_2 w_2+\epsilon_3 w_3)
+=(X_1+X_2+X_3)^2-4(X_1 X_2+X_1 X_3+X_2 X_3)=(B_2^2-4B_3 B_1)/B_3^2$, and polynomial
+multiplication in $\Z[u,v]$ verifies
+$B_2^2-4B_3 B_1=-576^2\cdot 64\cdot 433\,(u^2-2uv+577v^2)^2 F_{G_2}(k_1,k_2)$, cancelling
+$(u^2-2uv+577v^2)^2$ in $B_3^2$ to give \eqref{eq:heron-fg2}.
+
+(ii) By Proposition~\ref{prop:sq-h1-sheaf}(i)(c), $\mathcal H_{\mathbf k,r}$ is geometrically
+irreducible of rank $7$ on $\mathbb G_{m,q^*}$ with $G:=G_{\mathrm{geom}}(\mathcal H_{\mathbf k,r})
+\le\mathrm{O}_7(\overline{\Q}_\ell)$. By Laumon's local Fourier transform
+\cite[Th\'eor\`eme~2.4.3(i),(ii)]{Laumon87},
+$(\mathcal H_{\mathbf k,r})|_{P_\infty}\cong\allowbreak\mathbf 1\oplus\allowbreak\bigoplus_{j=1}^3(\chi_{w_j}\oplus\chi_{-w_j})$,
+where $\chi_x:=\mathcal L_{\psi(6r^{-1}x q^*)}|_{P_\infty}$ embeds $(\overline{\F}_p,+)\hookrightarrow
+\mathrm{Hom}(P_\infty,\overline{\Q}_\ell^\times)$; by~(i), $w_1,w_2,w_3\in\overline{\F}_p^\times$,
+so $\chi_{\pm w_j}\ne\mathbf 1$ and $A:=\mathrm{im}(P_\infty\to G)\cong(\Z/p\Z)^m$ with
+$m=\dim_{\F_p}\mathrm{Span}_{\F_p}(w_1,w_2,w_3)\in\{1,2,3\}$.
+
+\emph{Step~1 (Primitivity).} If $G$ acted imprimitively on $V_7$, prime rank $7$ would give
+$\mathcal H_{\mathbf k,r}\cong\pi_*\mathcal M$ for a connected degree-$7$ \'etale cover
+$\pi:X\to\mathbb G_{m,\overline{\F}_p}$ and rank-$1$ sheaf $\mathcal M$. Since
+$(\mathcal H_{\mathbf k,r})|_{I_0}\cong\mathbf 1^{\oplus 4}\oplus\chi_2^{\oplus 3}$ is tame of
+exponent $2$, $\pi$ has ramification indices $\le2$ over $0$ ($\le3$ two-cycles in $S_7$,
+different degree $d_0\le3$). Over $\infty$, $\pi$ is tame if $p>7$; if $p\in\{5,7\}$ and a
+branch $Q_1\mid\infty$ had $e(Q_1/\infty)=p$ (wild jump $j\ge1$, $p\nmid j$,
+$d_{Q_1/\infty}=(p-1)(j+1)$), then $\mathrm{Swan}_\infty(\mathrm{Ind}_{I_{Q_1}}^{I_\infty}\mathcal M)
+=(p-1)j+s_{Q_1}\le 6$ with $I_\infty$-slopes in $\{0,1\}\subset\Z$
+(Proposition~\ref{prop:sq-h1-sheaf}(i)(b)) would require $p\mid((p-1)j+s_{Q_1})$, impossible at
+$p=7$ (forcing $(p-1)j+s_{Q_1}\ge7>6$) and forcing $j=s_{Q_1}=1$ at $p=5$
+($d_{Q_1/\infty}=8$, leaving $2$ sheets of total $\mathrm{Swan}=1$ and slopes $\{0,1\}$, hence
+$2$ unramified branches $Q_2,Q_3$ with $d_{Q_2}=d_{Q_3}=0$), which violates Riemann--Hurwitz on
+$\overline X\to\mathbb P^1$ ($2g(\overline X)-2=-14+d_0+d_\infty\le -14+3+8=-3<-2$). Thus $\pi$
+is everywhere tame, hence $[7]:t\mapsto t^7$, impossible as $\mathbf 1^{\oplus 4}\oplus\chi_2^{\oplus 3}$
+is not invariant under twisting by an order-$7$ character of $I_0$. Hence $G$ acts primitively
+on $V_7$.
+
+\emph{Step~2 ($\dim G^\circ\ge1$).} Suppose $G$ is finite. Since $\mathrm{O}_7=\mathrm{SO}_7\times\{\pm I_7\}$
+and $Z(\mathrm{SO}_7)=\{I_7\}$, projecting $\pi_{\mathrm{SO}_7}(g)=\det(g)g$ embeds $A$ ($p$ odd)
+into a finite primitive subgroup $\widetilde G=\pi_{\mathrm{SO}_7}(G)\le\mathrm{SO}_7(\overline{\Q}_\ell)
+\subset\mathrm{SL}_7(\overline{\Q}_\ell)$ with $Z(\widetilde G)=\{I_7\}$. Any $7$-Sylow subgroup
+$P_7\le\widetilde G$ is abelian (otherwise $P_7$ would act irreducibly on $V_7$ and $Z(P_7)\ne1$
+would place order-$7$ scalars in $\mathrm{O}_7$). By Wales's classification
+\cite{Wales70}, $\widetilde G$ is an extension of $S\in\{\mathrm{PSL}_2(13),\allowbreak\,
+\mathrm{PSL}_2(8),\allowbreak\,A_8,\allowbreak\,\mathrm{PSL}_2(7),\allowbreak\,
+\mathrm{PSU}_3(3),\allowbreak\,\mathrm{Sp}_6(2)\}$ within $\mathrm{Aut}(S)\cap\mathrm{SO}_7$.
+This immediately excludes all primes $p>7$ except $p=13$. At $p=5$, $5\parallel|\mathrm{Sp}_6(2)|$
+forces $m=1$, and every order-$5$ element of $\mathrm{Sp}_6(2)$ is conjugate to a $5$-cycle of
+$A_8\subset\mathrm{Sp}_6(2)$ with eigenvalue $1$ of multiplicity $3>1$, contradicting
+$\chi_{\pm w_j}\ne\mathbf 1$. At $p=13$ ($\widetilde G=\mathrm{PSL}_2(13)$, $m=1$), any
+generator $g\in A\cong\Z/13\Z$ defines an $\F_{13}$-isomorphism
+$\Lambda_g:\mathrm{Span}_{\F_{13}}(w_1,w_2,w_3)\xrightarrow{\sim}\F_{13}$ and has trace
+$\frac{1\pm\sqrt{13}}{2}$, hence $\{\pm\Lambda_g(w_j)\}=\{\pm1,\pm3,\pm4\}$ ($1+3-4=0$) or
+$\{\pm2,\pm5,\pm6\}$ ($2+5+6\equiv0\pmod{13}$); at $p=7$ ($7\parallel|\widetilde G|$, $m=1$),
+linear independence of $\{\zeta_7^j+\zeta_7^{-j}\}_{j=1}^3$ over $\Q$ (and over
+$\Q(\cos\frac{2\pi}{9})$ for $\mathrm{PSL}_2(8)$) forces $\mathrm{Tr}(g)=0$ and
+$\{\pm\Lambda_g(w_j)\}=\{\pm1,\pm2,\pm3\}$ ($1+2-3=0$). In both cases
+$\Lambda_g(w_1\pm w_2\pm w_3)=0$, so $w_1\pm w_2\pm w_3=0$, contradicting
+$433\,F_{G_2}(k_1,k_2)\not\equiv0\pmod p$ by \eqref{eq:heron-fg2}. Thus $\dim G^\circ\ge1$.
+
+\emph{Step~3 (Exclusion of $\mathrm{SO}_3$ and $G_2$).} By Clifford's theorem, primitivity of
+$G$, prime rank $7$, and finiteness of scalars $\{\pm I_7\}\subset\mathrm{O}_7$, $G^\circ$ acts
+irreducibly on $V_7$, hence is simple with $G^\circ\in\{\mathrm{SO}_3\,(\mathrm{Sym}^6),\,G_2,\,
+\mathrm{SO}_7\}$ \cite[Theorem~1.4]{Katz90}. Suppose $H:=G^\circ\in\{\mathrm{SO}_3,G_2\}$. Since
+$\mathrm{Out}(H)=\{1\}$, Schur's lemma gives $N_{\mathrm{O}_7}(H)=H\times\{\pm I_7\}$, so
+$A\le H$ ($p$ odd). Every finite abelian $p$-subgroup $A\le H$ ($p\ge5$) lies in a maximal torus
+$T\subset H$: for $H=\mathrm{PGL}_2$, lifts $\tilde x,\tilde y\in\mathrm{SL}_2$ have
+$[\tilde x,\tilde y]\in\{\pm I_2\}$ and $[\tilde x^2,\tilde y^2]=I_2$; for simply connected
+$H=G_2$ and $g_1\in A\setminus\{1\}$, $C_1:=Z_{G_2}(g_1)$ is connected reductive of rank $2$
+\cite[Theorem~8.1]{Steinberg68} with $g_1\in Z(C_1)$ of order $p\ge5$ (ruling out semisimple rank
+$2$ subsystems $A_2$ and $A_1\times\widetilde A_1$ of center orders $3$ and $2$), so $C_1$ is a
+torus or $C_1/Z(C_1)^\circ\cong\mathrm{PGL}_2$, reducing to $\mathrm{PGL}_2$. On $V_7$, the $T$-weights
+of both $\mathrm{SO}_3$ ($\{0,\pm2\theta,\pm4\theta,\pm6\theta\}$) and $G_2$ (short roots) have
+the form $\{0,\pm\beta_1,\pm\beta_2,\pm(\beta_1+\beta_2)\}$; restricting to $A\le T$ and matching
+$\{\mathbf 1,\chi_{\pm w_1},\chi_{\pm w_2},\chi_{\pm w_3}\}$ ($\chi_{\pm w_j}\ne\mathbf 1$) gives
+$\chi_{w_1+\epsilon_2 w_2+\epsilon_3 w_3}=\mathbf 1$ and $w_1+\epsilon_2 w_2+\epsilon_3 w_3=0$,
+contradicting \eqref{eq:heron-fg2}. Thus $G^\circ=\mathrm{SO}_7$; since
+$\det(\mathcal H_{\mathbf k,r}|_{I_0})=\chi_2^3=\chi_2\ne\mathbf 1$, $G=\mathrm{O}_7$.
+
+For the moments, Proposition~\ref{prop:sq-h1-sheaf}(i)(a) gives $t_p(\mathbf h;q^*,r)\in\mathbb R$,
+so $\mathcal H_{\mathbf k,r}^\natural$ is pure of weight $0$ with pairing multiplier $+1$, hence
+$G_{\mathrm{geom}}=G_{\mathrm{arith}}=\mathrm{O}_7$. Since $\det(\mathcal H_{\mathbf k,r}^\natural)$
+is $\pm\mathcal L_{\chi_2(q^*)}$ (nontrivial on $\F_p^\times$), $\mathrm{Frob}_{q^*}$ hits both
+cosets of $\mathrm{SO}_7$ equally; Deligne's equidistribution theorem \cite[Th\'eor\`eme~3.3.1]{Deligne80}
+(with bounded $\dim H_c^1(\mathbb G_m,\mathcal F_\lambda)\le 6\cdot 7^m$ via $\mathrm{Swan}_0=0$,
+$\mathrm{Swan}_\infty\le 6\cdot 7^{m-1}$) and Weyl's orthogonal invariant theorem ($k\le 7$,
+\cite{DS}) yield the moments.
+
+(iii) Let $p\ge7$ ($p\notin\{11,59,433,577\}$) and $Q(-k_2,k_1)\equiv0\pmod p$ ($\mathbf k\ne\mathbf 0$,
+$d_{\mathbf k}=3$, rank $6$). By Proposition~\ref{prop:sq-h1-sheaf}(i)(c), $\mathcal G_{\mathbf k}|_{\mathbb G_m}$
+is geometrically irreducible of rank $2$, so $\mathcal F_{\mathbf k,r}^{\mathrm{prim}}[1]$ is a
+simple perverse sheaf on $\mathbb A_w^1$ and its Fourier transform $\mathcal H_{\mathbf k,r}$ is
+geometrically irreducible on $\mathbb G_{m,q^*}$ \cite[Corollaire~1.3.2.4]{Laumon87}. Under
+$\iota(w)=-w$, the deck square $(z\mapsto\sqrt{-1}\,z)^2=(z\mapsto-z)$ gives pairing sign $-1$
+on $\mathcal L_{\chi_2(24rw)}$ and $+1$ on $\mathcal G_{\mathbf k}$; combined with antisymmetry
+($-1$) of cup product on $H_c^1\times H_c^1$, $\mathcal H_{\mathbf k,r}$ is orthogonal
+($G\le\mathrm{O}_6$). Since $\det|_{I_0}=\chi_2^2=\mathbf 1$ and $\det|_{P_\infty}=\mathbf 1$
+($2\nmid p$), $\det(\mathcal H_{\mathbf k,r})$ is unramified on $\mathbb P^1_{\overline{\F}_p}$,
+giving $G\le\mathrm{SO}_6$. Note $Q(-k_2,k_1)\equiv0\pmod p$ requires $p\equiv1\pmod4$
+(Lemma~\ref{lem:smooth}), so $p\ge13$. Any imprimitive decomposition $V_6=\bigoplus_{i=1}^m W_i$
+($m\in\{2,3,6\}<p$) is fixed by $P_\infty$, hence induced from $[m]:t\mapsto t^m$, which is ruled
+out by $(\mathcal H_{\mathbf k,r})|_{I_0}\cong\mathbf 1^{\oplus 4}\oplus\chi_2^{\oplus 2}$
+($4\ne2$). By Lindsey's classification of finite quasiprimitive degree-$6$ groups \cite{Lindsey71},
+every finite primitive subgroup of $\mathrm{SO}_6(\overline{\Q}_\ell)$ has order coprime to every
+prime $p\ge13$ (as $\mathrm{PSL}_2(13)$ has minimal degree $7>6$ and degree-$6$ irreps of
+$\mathrm{SL}_2(13)$ are symplectic), so $\dim G^\circ\ge1$. By Clifford's theorem,
+$V_6|_{G^\circ}\cong W^{\oplus k}$: $k=6$ is finite scalar; $k=3$ ($\dim W=2$, $G^\circ=\mathrm{SL}_2$)
+admits no non-degenerate $\mathrm{SL}_2$-invariant symmetric form on $W_2\otimes\overline{\Q}_\ell^3$
+(as $\det A=0$ for skew-symmetric $3\times3$ matrices); and $k=2$ ($\dim W=3$, $G^\circ=\mathrm{SO}_3$)
+places $G\le N_{\mathrm{O}_6}(\mathrm{SO}_3\otimes I_2)=\mathrm{SO}_3\times\mathrm{O}_2$, making
+$G/(G\cap(\mathrm{SO}_3\times I_2))\le\mathrm{O}_2$ finite dihedral and $V_6$ imprimitive. Thus
+$k=1$, and since $\mathfrak{so}_6\cong\mathfrak{sl}_4$ is the unique semisimple Lie algebra with
+an irreducible $6$-dimensional orthogonal representation ($\mathrm{Sym}^5\mathfrak{sl}_2$,
+$\mathfrak{sp}_6$, and $\mathfrak{sl}_2\otimes\mathfrak{so}_3$ are symplectic, while
+$\mathrm{Sym}^2\mathfrak{sl}_3$ and $\mathfrak{sl}_6$ are non-self-dual), $G^\circ=G=\mathrm{SO}_6$.
+
+(iv) Put $V_p(\mathbf k,c):=\sum_{Y^2=Q(\mathbf a)}\e_p(\mathbf k\cdot\mathbf a+cY)$ on $\F_p^3$.
+Partitioning $\{Y^2=Q(\mathbf a)\}$ into $(\mathbf 0,0)$ ($+1$), $\{Y=0,\mathbf a\ne\mathbf 0\}$
+($p\mathbf 1_{Q(-k_2,k_1)\equiv0}-\#\mathcal Z_Q(\F_p)$), and $\F_p^\times$-orbits over
+$E^\circ(\F_p)$ gives the exact evaluations
+$V_p(\mathbf k,0)=a_p(E)+p(\frac{Q(-k_2,k_1)}{p})$ and, for every $r\in\F_p^\times$,
+$V_p(\mathbf k,\overline{24q^*}r)=a_p(E)+p\mathbf 1_{Q(-k_2,k_1)\equiv0}+\epsilon_p(\frac{q^*}{p})\sqrt p\,
+\Psi_p^{\mathrm{prim}}(\mathbf h;q^*,r)$. Summing the latter against $\e_p(-\xi r)$ over
+$r\in\F_p^\times$ evaluates the left-hand side via $\sum_{r\in\F_p}\e_p((\overline{24q^*}Y-\xi)r)
+=p\mathbf 1_{Y\equiv 24q^*\xi(p)}$ and $(24q^*\xi)^2=576(q^*\xi)^2$ to
+$p\widehat N_p(k_1,k_2;(q^*\xi)^2)-V_p(\mathbf k,0)$, and dividing by
+$\epsilon_p(\frac{q^*}{p})\sqrt p$ yields both cases ($\xi\ne0$ and $\xi=0$) identically. The
+$1$-D Poisson reciprocity modulo $p_1 p_2$ follows by CRT ($\frac{sr}{p_1 p_2}\equiv
+\frac{s\overline{p_2}_{p_1}r_1}{p_1}+\frac{s\overline{p_1}_{p_2}r_2}{p_2}\pmod1$).
+\end{proof}
+
+\begin{remark}[Sharp $G_2$-specialization on $F_{G_2}(k_1,k_2)\equiv0\pmod p$ and at the CM prime $p=433$]\label{rem:g2-sharp}
+Identity~\eqref{eq:heron-fg2} explains why $p=433$ ($c_4(E)=433\equiv0$, $j(E)\equiv0\pmod{433}$,
+$\mathrm{Aut}_0(E)\cong\mu_6$) and the roots of $F_{G_2}(k_1,k_2)\equiv0\pmod p$ must be excluded
+in Theorem~\ref{thm:sq-o7-monodromy}(ii): when $w_1\pm w_2\pm w_3=0$, the alternating $3$-form
+stabilizer $G_2\subset\mathrm{SO}_7$ decomposes $V_7^{\otimes 2}=\mathbf 1\oplus\mathbf 7\oplus
+\mathbf{14}\oplus\mathbf{27}$ and $V_7^{\otimes 3}=\mathbf 1\oplus\mathbf 7^{\oplus 4}\oplus
+\mathbf{14}^{\oplus 2}\oplus\mathbf{27}^{\oplus 3}\oplus\mathbf{64}^{\oplus 2}\oplus\mathbf{77}$,
+raising $(M_2,M_4,M_6)$ from $(1,3,15)$ ($\mathrm{O}_7$) to $(1,4,35)$
+($G_2\times\{\pm I_7\}$; empirically at $p=4007$, $(1.01,3.04,14.9)$ at $\mathbf k=(1,1)$ jumps
+to $(1.02,4.24,40.2)$ at the root $\mathbf k=(968,1)$ of $F_{G_2}\equiv0$, and $(1.10,4.86,41.6)$
+at $p=433$, \texttt{p2\_sq\_o7\_monodromy\_chk.c}).
+\end{remark}
 
 \begin{proposition}[Self-iterated Sun shifts and shifted Sun values]\label{prop:sun-iterated}
 \begin{enumerate}[label=(\roman*)]
@@ -4015,6 +4376,507 @@ $\frac34$ requires fourth-moment phase cancellation
 $\sum_{n\in\cA_N(n_0)}|R_{\mathrm{box},w}^+(n)-M(n)|^4\ll N^{7/4-\eta}$ without absolute values
 on $\mathfrak m$).
 \end{remark}
+
+\subsection{Bounded first squares \texorpdfstring{$x\in\{1,4\}$}{x in \{1,4\}} and continuous anisotropic ultra-small-\texorpdfstring{$x$}{x} compression}\label{subsec:ultrasmall-x}
+
+The three $\theta_2=\tfrac34$ barriers of Remark~\ref{rem:2ray-barrier} raise two natural
+questions: first, whether one can freeze the first square $x=a^2$ to a \emph{bounded} constant set
+(eliminating ray scaling $x=t^2a_0^2$ altogether) while maintaining local solvability and the
+$O_\varepsilon(N^{3/4+\varepsilon})$ exceptional-set bound; and second, how the unconditional
+exceptional-set exponent transitions as the cap $1\le x\le n^{2\vartheta}$ ($\vartheta\in(0,\tfrac14]$)
+opens from a bounded slice toward the full isotropic K3 box $x\le n^{1/2}$ ($\vartheta=\tfrac14$,
+exponent $\tfrac35$). We resolve both questions completely.
+
+\begin{proposition}[Unbounded-depth $2$-adic classification of $x=1$, mod-$2400$ pre-sieving for $x\in\{1,4\}$, and Hasse failures]\label{prop:fixedx-local}
+Define
+\begin{align*}
+\mathcal L_{x=1}&:=\Z_{>0}\setminus\big\{1+4^k(8\ell+7):k,\ell\in\Z_{\ge0}\big\}\\
+&\phantom{:}=\Big\{n\in\Z_{>0}:n=1\ \text{or}\ \frac{n-1}{4^{v_4(n-1)}}\not\equiv7\pmod8\Big\}
+\end{align*}
+(natural density $\tfrac56$ in $\Z_{>0}$, and relative density $\tfrac89$ inside
+$\{n\in\Z_{>0}:16\nmid n\}$).
+\begin{enumerate}[label=(\roman*)]
+\item For $n\in\Z_{>0}$, the congruence
+$1+\big(\frac{b^2-1}{24}\big)^2+z^2+w^2\equiv n\pmod{p^r}$ admits an integer solution $(b,z,w)$
+with $b\ge5$ and $\gcd(b,6)=1$ for every prime $p$ and every $r\ge1$ if and only if
+$n\in\mathcal L_{x=1}$ (for each $k\ge1$, the $16$-free progression
+$n\equiv 1+7\cdot 4^k\pmod{8\cdot 4^k}$ is solvable modulo $2^{2k+2}$ and fails first modulo
+$2^{2k+3}$).
+\item For $a_0=2$ ($x=4$), $24\mid b^2-4$ holds if and only if $b=2b_1$ with $\gcd(b_1,6)=1$, in
+which case $s(2,2b_1)=16\,s(1,b_1)$. For every residue class $n_0\bmod2400$ with $16\nmid n_0$
+($2\,250$ classes, depending only on $n_0\bmod480$), there exist $a_0\in\{1,2\}$,
+$b_0\in\{5,\dots,728\}$ with $24\mid b_0^2-a_0^2$, and $e\in\{0,1,3\}$ such that for every
+$n\equiv n_0\pmod{2400}$ and every $u\in\Z$, setting $b=b_0+720u$ gives $24\mid b^2-a_0^2$ and
+\[
+n-s(a_0,b)=2^e v(u)\quad(v(u)\equiv1\pmod4),\qquad
+3\nmid\big(n-s(a_0,b)\big),\qquad 5\nmid\big(n-s(a_0,b)\big).
+\]
+Consequently, for every $n\in\Z_{>0}$ with $16\nmid n$ there exists $a_0\in\{1,2\}$
+($x\in\{1,4\}$) such that $s(a_0,b)+z^2+w^2\equiv n\pmod{p^r}$ is solvable with $b>a_0$,
+$24\mid b^2-a_0^2$ for all prime powers $p^r$.
+\item \emph{(Infinite Hasse-principle failure families.)} For every $k\ge2$ and every integer
+$1\le u\le\tfrac14\cdot 4^k$ with $u\equiv3$ or $6\pmod8$, the integer $n_{k,u}:=1+4^k u$
+satisfies $16\nmid n_{k,u}$ and $n_{k,u}\in\mathcal L_{x=1}$, yet $n_{k,u}=1+y^2+z^2+w^2$
+($1+24y=b^2$) has no integer solution even with $y,z,w\in\Z_{\ge0}$ ($\gg\sqrt N$ Hasse failures
+up to $N$). Likewise, for every prime $p\equiv15\pmod{128}$, $n_p:=p^2+16\equiv17\pmod{32}$
+($16\nmid n_p$) is locally solvable everywhere with $x\in\{1,4\}$, yet has no integer solution
+$n_p=x^2+y^2+z^2+w^2$ ($x\in\{1,4\}$, $x+24y=b^2$) with $y\in\Z_{>0}$ and $z,w\in\Z_{\ge0}$
+($\gg\sqrt N/\log N$ strictly positive Hasse failures up to $N$;
+\texttt{ultrasmall\_x\_slice\_chk.c}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $n=1+4^k(8\ell+7)$ ($k,\ell\ge0$), any congruence solution modulo $2^{2k+3}$ gives
+$y^2+z^2+w^2\equiv 4^k(8\ell+7)\pmod{2^{2k+3}}$ ($y=(b^2-1)/24\in\Z$); descending $k$ times
+modulo~$4$ forces $2^k\mid y,z,w$ and $(y/2^k)^2+(z/2^k)^2+(w/2^k)^2\equiv7\pmod8$, impossible
+(whereas $4^k(8\ell+7)\equiv 4^k\cdot3=(2^k)^2+(2^k)^2+(2^k)^2\pmod{2^{2k+2}}$ lifts via
+Hensel on $1+24\cdot 2^k\equiv1\pmod8$ for $k\ge1$). Conversely, let $n\in\mathcal L_{x=1}$. At
+$p\ge5$, $s(1,5)=2\not\equiv5=s(1,7)\pmod p$, so $b\in\{5,7\}$ makes $p\nmid(n-s(1,b))$. At
+$p=3$, $s(1,5)=2\equiv2\pmod3$ and $s(1,17)=145\equiv1\pmod3$, so $b\in\{5,17\}$ makes
+$3\nmid(n-s(1,b))$. At $p=2$, if $n=1$, taking $b\equiv1\pmod3$ and
+$b\equiv1+3\cdot 2^{r+3}\pmod{2^{r+4}}$ ($b\ge5$) makes $2^r\mid y$, solved by $z=w=0$. If
+$n\ge2$, write $n-1=4^k u$ with $k\ge0$ and $u\bmod8\in\{1,2,3,5,6\}$, and set $t_0=0$ when
+$u\equiv1,5\pmod8$ and $t_0=1$ when $u\equiv2,3,6\pmod8$. Put $R=\max(r,2k+6)$. Since
+$1+24(2^k t_0)\equiv1\pmod8$, Hensel's lemma at $p=2$ and CRT modulo~$3$ produce $b\ge5$ with
+$\gcd(b,6)=1$ and $b^2\equiv1+24(2^k t_0)\pmod{2^{R+3}}$, so $y=(b^2-1)/24\equiv 2^k t_0\pmod{2^R}$
+and $n-1-y^2\equiv 4^k(u-t_0^2)\pmod{2^{2k+6}}$ has the form $2^e v$ with $e\in\{2k,2k+1\}$ and
+$v\equiv1\pmod4$, a sum of two squares modulo~$2^R$. The density of
+$\Z_{>0}\setminus\mathcal L_{x=1}$ is $\sum_{k=0}^\infty(8\cdot 4^k)^{-1}=\frac16$, of which
+$\frac{1}{16}$ lies in $16\Z_{>0}$ (inside $k=0$), leaving $\frac16-\frac{1}{16}=\frac{5}{48}
+=\frac19\cdot\frac{15}{16}$ on $16\nmid n$.
+
+(ii) Writing $b$ even as $b=2b_1$, $24\mid 4(b_1^2-1)\iff 6\mid(b_1^2-1)\iff\gcd(b_1,6)=1$, in
+which case $y=4(b_1^2-1)/24=4y_1$ and $s(2,2b_1)=16(1+y_1^2)=16\,s(1,b_1)$. Assign
+$(a_0,\beta_8,e)$ from $n_0\bmod32$ ($16\nmid n_0$) by $(2,1,0)$ on $n_0\equiv1\pmod4$,
+$(1,3,0)$ on $n_0\equiv3\pmod4$, $(1,1,0)$ on $n_0\equiv2\pmod4$, $(1,3,1)$ on
+$n_0\equiv4\pmod8$, $(2,3,3)$ on $n_0\equiv8\pmod{32}$, and $(2,1,3)$ on
+$n_0\equiv24\pmod{32}$. Set $\beta_9=8$ if $n_0\equiv2\pmod3$ and $5$ otherwise; set
+$\beta_5=2$ if $n_0\equiv1\pmod5$ and $1$ otherwise. When $a_0=1$, choose $b_0\in\{5,\dots,724\}$
+with $b_0\equiv\beta_8\pmod{16}$, $b_0\equiv\beta_9\pmod9$, $b_0\equiv\beta_5\pmod5$
+($720=16\cdot9\cdot5$); when $a_0=2$, choose $b_{1,0}\in\{5,\dots,364\}$ with
+$b_{1,0}\equiv\beta_8\pmod8$, $b_{1,0}\equiv\beta_9\pmod9$, $b_{1,0}\equiv\beta_5\pmod5$
+($360=8\cdot9\cdot5$) and set $b_0=2b_{1,0}\in\{10,\dots,728\}$. For $b=b_0+720u$,
+$y(u)=y_0+60b_0u+21600u^2$ preserves $y(u)\bmod4$ (and $y_1(u)\bmod2$ when $a_0=2$),
+$y(u)\bmod3$ (note that period $720$, divisible by $9$, is essential since $24=8\cdot3$ divides
+by $3$), and $y(u)\bmod5$. Since $16\equiv1\pmod{15}$, one checks directly that
+$s(a_0,b)\equiv1\pmod3$ when $\beta_9=8$ ($b_1\equiv17\pmod{18}\Rightarrow 3\mid y_1$),
+$s(a_0,b)\equiv2\pmod3$ when $\beta_9=5$, $s(a_0,b)\equiv0\pmod5$ when $\beta_5=2$,
+$s(a_0,b)\equiv1\pmod5$ when $\beta_5=1$, and $n-s(a_0,b)=2^e v(u)$ with $v(u)\equiv1\pmod4$ in
+all six $2$-adic cases. At $p\ge7$, $\{s(a_0,5a_0),s(a_0,7a_0)\}=\{2a_0^4,5a_0^4\}$ are
+distinct mod~$p$, ensuring local solvability everywhere.
+
+(iii) For $n_{k,u}=1+4^k u$ ($k\ge2$, $u\equiv3,6\pmod8$, $1\le u\le\frac14\cdot 4^k$), any
+solution $y^2+z^2+w^2=4^k u$ in $\Z_{\ge0}^3$ forces $2^k\mid y,z,w$, and $y=0$ is impossible
+since $u\equiv3,6\pmod8$ cannot be a sum of two squares. Thus $y\ge1$ and $2^k\mid y$, so
+$2^{k+3}\mid(b^2-1)=(b-1)(b+1)$ ($b>1$ odd), forcing $2^{k+2}\mid(b\pm1)$, hence
+$b\ge 2^{k+2}-1$, $y=(b^2-1)/24\ge(2^{2k+1}-2^k)/3>2^{2k-1}$, and
+$1+y^2>1+\frac14\cdot16^k\ge n_{k,u}$. Taking $4^k\asymp\sqrt N$ yields $\gg\sqrt N$ failures.
+For prime $p=128m+15$, $n_p-1=p^2+15=16(8(128m^2+30m+1)+7)\notin\mathcal L_{x=1}$ rules out
+$x=1$ modulo~$128$, while $x=4$ with $y=4y_1\ge4$ leaves $z^2+w^2=p^2-y^2=(p-y)(p+y)$ ($4\le y<p$,
+as $2\nmid p$), where $\gcd(p-y,p+y)=1$ and $p-y\equiv3\pmod4$ force an odd-exponent prime
+divisor $q\equiv3\pmod4$, contradicting Fermat's two-square theorem; Dirichlet's theorem supplies
+$\gg\sqrt N/\log N$ such primes with $p^2+16\le N$.
+\end{proof}
+
+\begin{theorem}[Two-sided $O_\varepsilon(N^{3/4+\varepsilon})$ almost-all theorem for $x\in\{1,4\}$ and $x=1$]\label{thm:x14-almostall}
+For every $\varepsilon>0$:
+\begin{enumerate}[label=(\roman*)]
+\item Across all $1\le n\le N$ with $16\nmid n$, the number of exceptions having no strictly
+positive Sun $24$-representation $n=x^2+y^2+z^2+w^2$ ($x,y,z,w\in\Z_{>0}$, $x$ and $x+24y$
+squares) with $x\in\{1,4\}$, denoted $\mathcal E_{x\in\{1,4\}}^+(N)$, satisfies
+\[
+\frac{\sqrt N}{\log N}\ll\#\mathcal E_{x\in\{1,4\}}^+(N)\ll_\varepsilon N^{3/4+\varepsilon},
+\]
+and all non-exceptional $16\nmid n\le N$ admit
+$\gg n^{1/4}(\log(n+2))^{-3}(\log\log(n+3))^{-2}$ such representations. By $16^k$-scaling, all
+positive integers $n\le N$ (including multiples of $16$) outside $O_\varepsilon(N^{3/4+\varepsilon})$
+exceptions admit strictly positive Sun $24$-representations with
+$x\in\{4^{v_{16}(n)},4^{v_{16}(n)+1}\}$.
+\item For fixed $x=1$ alone, on every bounded-depth $2$-adic stratum
+$\mathcal L_{x=1}^{(K)}:=\{n\in\mathcal L_{x=1}:v_4(n-1)\le K\}$ ($K\ge0$; in particular on all
+$n\equiv2,3\pmod4$ and $n\equiv4\pmod8$ at $K=0$), all $n\in\mathcal L_{x=1}^{(K)}\cap[1,N]$
+outside $O_{K,\varepsilon}(N^{3/4+\varepsilon})$ exceptions admit strictly positive Sun
+$24$-representations with $x=1$, while across the full untruncated set $\mathcal L_{x=1}$,
+\begin{align*}
+\sqrt N&\ll\#\Big\{n\in\mathcal L_{x=1}\cap[1,N]:\nexists(b,z,w)\in\Z_{>0}^3,\ b\ge5,\ \gcd(b,6)=1,\\
+&\qquad\qquad 1+\Big(\frac{b^2-1}{24}\Big)^2+z^2+w^2=n\Big\}\ll_\varepsilon N^{5/6+\varepsilon}
+\end{align*}
+(\texttt{ultrasmall\_x\_slice\_chk.c}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The lower bound follows from Proposition~\ref{prop:fixedx-local}(iii). For the upper bound,
+fix $n_0\bmod2400$ with $16\nmid n_0$, let $(a_0,b_0,e)$ be given by
+Proposition~\ref{prop:fixedx-local}(ii), put $L:=(576N)^{1/4}$ and $P(u):=s(a_0,b_0+720u)\in\Z[u]$
+(leading term $21600^2 u^4$), and for $w_0\in C_c^\infty((1/4,1/2))$ ($\kappa_w=\int w_0>0$) set
+$S_{P,w}(\alpha):=\sum_{u\in\Z}w_0(\frac{b_0+720u}{L})\e(\alpha P(u))$. For large $N$, every
+$u$ in the support satisfies $b=b_0+720u\in(L/4,L/2)$ ($b>a_0$, $y=(b^2-a_0^2)/24\ge1$) and
+$P(u)<\tfrac{1}{15}N$, so on $\cA_N(n_0)=\{n\in(N/2,N]:n\equiv n_0\pmod{2400}\}$ the integral
+$R_{P,w}^+(n):=\int_0^1 S_{P,w}(\alpha)\theta_+(\alpha)^2\e(-n\alpha)\,d\alpha\ge0$ counts only
+strictly positive representations with $x=a_0^2\in\{1,4\}$. Define $g_{\mathrm{box}}(u,q)$ and
+$A_{\mathrm{box}}(n;q)$ as before Lemma~\ref{lem:2ray-sing} with $P(r)$ in place of
+$c(t_0+120r)^4$, and keep $Q_1=\tfrac12 N^{1/2}$, $Q_0=4N^{1/2}$.
+
+We verify the three structural adaptations from the homogeneous monomial $ct^4$ to the
+inhomogeneous quartic $P(u)$. First, changing variables $z=(b_0+720u)/L\in(1/4,1/2)$ writes
+$P(u)=N(z^4-2\epsilon_N z^2+577\epsilon_N^2)$ with $\epsilon_N=a_0^2/L^2=O(N^{-1/2})$; for large
+$N$, $\frac{d}{dz}(z^4-2\epsilon_N z^2)\in[\frac{1}{17},\frac12]$ and
+$\frac{d^2}{dz^2}(z^4-2\epsilon_N z^2)\ge\frac12$ on $[1/4,1/2]$, so Lemma~\ref{lem:2ray-osc}(i)
+holds verbatim (with cutoff $R_1(q,\beta)=720\cdot 576^{-1/4}q(|\beta|N^{3/4}+N^{-1/4+\delta})$)
+and $\int_{-\infty}^\infty I_{P,w}(\beta)I_{\theta_+}(\beta)^2\e(-n\beta)\,d\beta
+=\frac{\pi\kappa_w}{120\sqrt6}N^{1/4}$ identically on $\cA_N(n_0)$. Second, at $h=0$, for every
+prime $p\ge7$ ($\gcd(720a_0,p)=1$), $b\mapsto b^4-2a_0^2b^2$ has only the three non-degenerate
+Morse critical points $0,\pm a_0\bmod p$, so $1$-D Hensel stationary phase gives
+$|g_{\mathrm{box}}(u,p^r)|\le 3p^{r/2}$ for all $r\ge1$ (and $\le C_p p^{3r/4}$ at
+$p\in\{2,3,5\}$), preserving $M_{2,g}(q)\le C_{\mathrm{bad}}^2 9^{\omega(q)}q_{\ge2}^{1/2}$. For
+mod-$q$ Parseval on $\mathcal I_b=(L/4,L/2)\cap\Z$, fix $b_1\in\mathcal I_b$ ($\le L$ choices)
+and set $C=(b_1^2-a_0^2)^2\in\Z_{>0}$; at each prime power $p^r\parallel q$, solving
+$X^2\equiv C\pmod{p^r}$ puts $X=b_2^2-a_0^2$ into $\le4$ classes mod~$p^{\lceil r/2\rceil}$
+($2^{\max(1,\lceil r/2\rceil-1)}$ if $p=2$), and solving $b_2^2\equiv a_0^2+X\pmod{p^{\lceil r/2\rceil}}$
+puts $b_2$ into $\le4$ classes mod~$p^{\lceil r/4\rceil}$ (note $\lceil r/4\rceil=1=r$ at $r=1$
+and $1=r/2$ at $r=2$). By CRT across $q=q_{\mathrm{sf}}q_2q_{\ge3}^*$ ($q_{\ge3}^*=q_{\mathrm{bad}}q_3$,
+$q_{\mathrm{bad}}=\prod_{p\in\{2,3,5\}}p^{v_p(q)}$), $b_2$ falls into $\ll_\delta q^\delta$
+classes modulo $D(q)\ge\frac{1}{16}q_{\mathrm{sf}}q_2^{1/2}\prod_{p^r\parallel q_{\ge3}^*}p^{\lceil r/4\rceil}$,
+giving $\sum_{u\bmod q}|S_{P,w}(u/q+\beta)|^2\ll_\delta q^\delta(q_2^{1/2}
+(\prod_{p^r\parallel q_{\ge3}^*}p^{r-\lceil r/4\rceil})N^{1/2}+qN^{1/4})$. Since every $3$-full
+$q_3\le Y$ appears in $\prod_{p\le Y^{1/3}}(1+\sum_{r=3}^\infty p^{-\lceil r/4\rceil})
+=\prod_{p\le Y^{1/3}}(1+\frac2p+\frac{4}{p(p-1)})\ll(\log 2Y)^2$, repeating Steps~1--2 of
+Theorem~\ref{thm:2ray-almostall} yields~\eqref{eq:2ray-var} with $\delta_{30}=\frac{32}{15}$
+($\nu_5=0$).
+
+Third, for $A_{\mathrm{box}}(n;p^r)=\varepsilon_p^r p^{-r}(N_{p^r}^{(a_0)}(n)-N_{p^{r-1}}^{(a_0)}(n))$
+at $p\ge7$, where $N_{p^k}^{(a_0)}(n)=\#\{b\bmod p^k:(b^2-a_0^2)^2\equiv 576(n-a_0^4)\pmod{p^k}\}$,
+put $m_1=n-a_0^4$ and $m_2=576n-577a_0^4$ ($m_1,m_2>0$ for $N>100$, and
+$\gcd(m_1,m_2)\mid a_0^4\mid16$, so $p\ge7$ divides at most one of $m_1,m_2$):
+\begin{itemize}[leftmargin=2em]
+\item If $p\nmid m_1m_2$, every root of $Q(a_0,b)\equiv576n\pmod p$ has $4b(b^2-a_0^2)\not\equiv0$,
+so $A_{\mathrm{box}}(n;p^r)=0$ for $r\ge2$ and $|A_{\mathrm{box}}(n;p)|\le 3/p$ ($M_2(p)<9p^{-2}$).
+\item If $p\mid m_1$ ($v_1:=v_p(m_1)\ge1$, $576m_1=p^{v_1}u_1$), $b\equiv\pm a_0\pmod p$ gives
+$A_{\mathrm{box}}(n;p)=\varepsilon_p/p$, and Hensel-identifying the two branches $b\equiv\pm a_0$
+with $X=b^2-a_0^2\in p\Z_p/p^r\Z_p$ solving $X^2\equiv p^{v_1}u_1\pmod{p^r}$ gives, for $r\ge2$:
+$A_{\mathrm{box}}(n;p^{2k})=\frac{2(p-1)}{p^{k+1}}$ ($2\le 2k\le v_1$),
+$-\frac{2}{p^{k+1}}$ ($r=v_1+1=2k$), $\frac{2\varepsilon_p(u_1/p)}{p^{k+1}}$ ($r=v_1+1=2k+1$),
+and $0$ otherwise.
+\item If $p\mid m_2$ ($v_2:=v_p(m_2)\ge1$, $-\overline{2a_0^2}m_2=p^{v_2}u_2$), the
+$1+(\frac2p)$ simple roots of $b^2\equiv 2a_0^2\pmod p$ lift constantly, giving
+$A_{\mathrm{box}}(n;p)=\varepsilon_p(1+(\frac2p))/p$, while the single Morse branch $b\equiv0\pmod p$
+gives half the $r\ge2$ values of the $p\mid m_1$ case (with $v_2,u_2$).
+\end{itemize}
+Consequently $M_2(p^{2k})\le 5p^{1-4k}\le 5p^{-(2k+1)}$ and $M_2(p^{2k+1})\le 5p^{-4k-2}$
+($k\ge1$), while across all three cases and all $p\ge7$,
+$\sum_{r=1}^\infty|f_n(p^r)|p^{r/16}\le 7^{-15/16}+\frac{12}{7}\frac{7^{-7/8}}{1-7^{-7/8}}
++\frac27 7^{-13/16}<0.603<\frac34$ and $\sum_{r=1}^\infty|f_n(p^r)|\le\frac3p$ ($p\nmid m_1m_2$)
+or $<\frac4p$ ($p\mid m_1m_2$). Thus $1+\sum_{r\ge1}|g_n(p^r)|p^{r/16}<4$ for all $p\ge7$, and
+$|\mathcal M(n;M_1)|\le\prod_{7\le p\le M_1}(1+\frac{3}{p-3})\prod_{p\mid m_1m_2,\,p\ge7}
+\frac{1+4/(p-4)}{1+3/(p-3)}\ll(\log M_1)^3(\log\log N)^2$. Step~3 of
+Theorem~\ref{thm:2ray-almostall} at $M_1=N^{1/4}$ now applies without change, proving~(i).
+
+(ii) The $\sqrt N$ lower bound on $\mathcal L_{x=1}$ is Proposition~\ref{prop:fixedx-local}(iii).
+For each $k\ge0$, the integers $n\in\mathcal L_{x=1}$ with $v_4(n-1)=k$ fall into $375$ residue
+classes modulo $75\cdot 8\cdot 4^k$ ($n-1=4^k u$ with $u\bmod8\in\{1,2,3,5,6\}$, coupled with
+$b\equiv b_{0,k}\pmod{720\cdot 2^k}$ from Proposition~\ref{prop:fixedx-local}(i)--(ii), giving
+fixed $2$-adic valuation $e_k\in\{2k,2k+1\}$). On each class at depth $k$ with
+$2^k\le N^{1/12}$, the main term scales by $2^{-k}$ and the minor- and major-arc variances scale
+by at most $2^{-k}$ (dividing by $(2^{-k}N^{1/4})^2$ multiplies the Chebyshev bound per class,
+and hence across all $375$ classes, by $2^k$), yielding $O_\varepsilon(2^k N^{3/4+\varepsilon/2})$
+exceptions at depth $k$. This gives $O_{K,\varepsilon}(N^{3/4+\varepsilon})$ on
+$\mathcal L_{x=1}^{(K)}$, while summing $\sum_{2^k\le N^{1/12}}2^k N^{3/4+\varepsilon/2}\ll
+N^{5/6+\varepsilon/2}$ and bounding $v_4(n-1)>K_N$ ($4^{K_N}\asymp N^{1/6}$) trivially by
+$N/4^{K_N}\ll N^{5/6}$ proves $O_\varepsilon(N^{5/6+\varepsilon})$ on $\mathcal L_{x=1}$.
+\end{proof}
+
+We now turn to continuous ultra-small-$x$ compression across $\vartheta\in(0,\tfrac14]$. Fix
+$\vartheta\in(0,\tfrac14)$, a large dyadic scale $N$ with $\rho:=N^{\vartheta-1/4}\le\tfrac{1}{60}$
+and $L_a:=N^\vartheta\ge 64q_0$ ($L_b:=N^{1/4}$), and a class $n_0\bmod(32\cdot3\cdot577)$ with
+$16\nmid n_0$ and $\mathbf x_0\bmod q_0$ from Lemma~\ref{lem:class}. With $w_0\in C_c^\infty((0,1))$
+($0\le w_0\le1$, $\int_0^1 w_0=\tfrac12$), define
+\begin{gather*}
+W_{N,\vartheta}(y_1,y_2):=w_a(y_1)w_b(y_2),\\
+w_a(y_1):=w_0\!\left(\frac{x_{0,1}+q_0y_1-L_a/4}{L_a/8}\right),\qquad
+w_b(y_2):=w_0\!\left(\frac{x_{0,2}+q_0y_2-5L_b/8}{7L_b/8}\right),
+\end{gather*}
+$S_{W,\vartheta}(\alpha):=\sum_{\mathbf y\in\Z^2}W_{N,\vartheta}(\mathbf y)\e(\alpha P(\mathbf y))$,
+and $J_\vartheta(\beta,\boldsymbol\xi):=\iint_{\mathbb R^2}W_{N,\vartheta}(\mathbf y)
+\e(\beta P(\mathbf y)-\boldsymbol\xi\cdot\mathbf y)\,d\mathbf y$ ($I_{W,\vartheta}(\beta)=J_\vartheta(\beta,\mathbf 0)$).
+Every $\mathbf y\in\mathrm{supp}(W_{N,\vartheta})\cap\Z^2$ has
+$x=a^2\in(\frac{1}{16}N^{2\vartheta},\frac{9}{64}N^{2\vartheta})\subset[1,n^{2\vartheta}]$ (as
+$\frac{9}{64}<2^{-1/2}\le 2^{-2\vartheta}$ for $n\in(N/2,N]$), $y>(96)^{-1}\sqrt N>0$, and
+$P(\mathbf y)<\frac{1}{30}N$.
+
+\begin{lemma}[Anisotropic oscillatory integral, genus-$3$ fiber correlations, and squarefree $2r$-th moment]\label{lem:aniso-osc}
+Let $\vartheta\in(0,\tfrac14)$ and $\rho=N^{\vartheta-1/4}\le\tfrac{1}{60}$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $h_1\in\Z$ and $K\ge1$,
+$|J_\vartheta(\beta,(h_1/q,0))|\ll_K N^{1/4+\vartheta}(1+|\beta|N)^{-K}$ uniformly in
+$(\beta,q)$, and $|J_\vartheta(\beta,(h_1/q,0))|\ll_{K,\delta}N^{-K}$ whenever
+$|h_1|>R_{1,0}(q):=C_1 qN^{-\vartheta+\delta}$ ($\delta>0$). For all $\mathbf h=(h_1,h_2)\in\Z^2$,
+$|J_\vartheta(\beta,\mathbf h/q)|\ll_{K,\delta}N^{-K}$ whenever
+$|h_2|>R_2(q,\beta):=C_2q(|\beta|N^{3/4}+N^{-1/4+\delta})$ or
+$|h_1|>R_1(q,\beta):=C_1q(|\beta|N^{1/2+\vartheta}+N^{-\vartheta+\delta})$, and uniformly on
+$\mathbb R^3$,
+\[
+\big|J_\vartheta(\beta,\boldsymbol\xi)\big|
+\ll\frac{N^{1/4+\vartheta}}{(1+|\beta|N)^{1/2}\big(1+|\beta|N^{1/2+2\vartheta}\big)^{1/2}}.
+\]
+\item For $y_1\in\Z$ ($a=x_{0,1}+q_0y_1>0$), $q\ge1$, $(u,q)=1$, and $h_2\in\Z$, put
+$\widehat g_{y_1}(u,h_2;q):=\sum_{r_2\bmod q}\e_q(uP(y_1,r_2)+h_2r_2)$,
+$g_{y_1}(u,q):=\widehat g_{y_1}(u,0;q)$,
+$\mathcal C_q^{\mathrm{1D}}(a_1,h_2;a_2,h_2'):=\sum_{(u,q)=1}\widehat g_{y_1}(u,h_2;q)\overline{\widehat g_{y_1'}(u,h_2';q)}$,
+$\mathcal K_q(a_1,a_2):=\mathcal C_q^{\mathrm{1D}}(a_1,0;a_2,0)$, and
+$G_{\mathrm{hor}}(a_1,a_2):=(a_1^4-a_2^4)(576a_1^4-577a_2^4)(577a_1^4-576a_2^4)$. Then
+$|\mathcal C_q^{\mathrm{1D}}|$ is multiplicative in $q$; for every prime $p\nmid q_0$,
+$|\mathcal K_p(a_1,a_2)|\le 9p^{3/2}$ and $|\mathcal C_p^{\mathrm{1D}}(a_1,h_2;a_2,h_2')|\le 12p^{3/2}$
+whenever $p\nmid G_{\mathrm{hor}}(a_1,a_2)$ and $(h_2,h_2')\not\equiv(0,0)\pmod p$ (note
+$G_{\mathrm{hor}}(a_1,a_2)\ne0$ for $0<a_1\ne a_2$), while at $a_1=a_2=a$ ($p\nmid q_0a$),
+$|\mathcal C_p^{\mathrm{1D}}(a,h_2;a,h_2')|\le 12p^{3/2}$ whenever $p\nmid(h_2^2-h_2'^2)$; and for
+every prime $p\nmid q_0a$, $r\ge1$, and $h_2\in\Z$,
+\[
+\sum_{(u,p)=1}\big|\widehat g_{y_1}(u,h_2;p^r)\big|^2\le 20(r+1)p^{2r}
+\]
+(with $|\widehat g_{y_1}(u,h_2;p^r)|\le C_p p^{3r/4}$ for all $p$ and $r\ge1$, and $\le 3p^{r/2}$
+when $p\nmid q_0$ and $r\in\{1,2\}$).
+\item Let $r\ge1$ be fixed, $M\ge1$, $\mathcal Q_M\subset(M,2M]$ a set of squarefree integers,
+$|c_{u,q}|\le C_0$ ($q\in\mathcal Q_M$, $(u,q)=1$), $X\ge1$, and $m_0\in\Z$. Then
+\[
+\sum_{m=m_0+1}^{m_0+X}\left|\sum_{q\in\mathcal Q_M}\sum_{(u,q)=1}c_{u,q}\e\!\left(-\frac{mu}{q}\right)\right|^{2r}
+\ll_r\big(X+(2M)^{2r}\big)C_0^{2r}M^{2r}(\log 2M)^{2^{2r}}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Changing variables $z_1=(x_{0,1}+q_0y_1)/L_a\in(1/4,3/8)$ and
+$z_2=(x_{0,2}+q_0y_2)/L_b\in(5/8,3/2)$ writes
+$|J_\vartheta(\beta,\boldsymbol\xi)|=q_0^{-2}N^{1/4+\vartheta}|\mathcal I_\rho(\lambda,\boldsymbol\eta)|$
+with $\lambda=\beta N$, $\eta_1=\frac{L_a}{q_0}\xi_1$, $\eta_2=\frac{L_b}{q_0}\xi_2$, and phase
+$\Phi(\mathbf z)=\lambda\widetilde Q_\rho(\mathbf z)-\boldsymbol\eta\cdot\mathbf z$, where
+$\widetilde Q_\rho(z_1,z_2)=(z_2^4-2\rho^2z_1^2z_2^2+577\rho^4z_1^4)/576$. Since
+$\partial_{z_2}\widetilde Q_\rho=z_2(z_2^2-\rho^2z_1^2)/144\in[\frac{5}{4608},\frac{27}{1152}]$
+and $|\partial_{z_1}\widetilde Q_\rho|=\rho^2 z_1|577\rho^2z_1^2-z_2^2|/144\le\rho^2$,
+integrating by parts in $z_2$ gives $(1+|\lambda|)^{-K}$ when $\eta_2=0$ (and $N^{-K}$ when
+$|h_2|>R_2(q,\beta)$), while integrating by parts in $z_1$ gives $N^{-K}$ when
+$|h_1|>R_1(q,\beta)$ (and hence for all $\beta\in\mathbb R$ when $\eta_2=0$ and
+$|h_1|>R_{1,0}(q)$, combining $|\beta|>N^{-1+\delta}$ with $|\beta|\le N^{-1+\delta}$, where
+$|\beta|N^{1/2+\vartheta}\le N^{\delta-1/4}<N^{-\vartheta+\delta}$). Next,
+$\partial_{z_2z_2}\widetilde Q_\rho=(3z_2^2-\rho^2z_1^2)/144\ge\frac{11}{1536}$ gives
+$|\mathcal I_\rho|\ll(1+|\lambda|)^{-1/2}$ by van der Corput in $z_2$, proving the display for
+$|\lambda|\le\rho^{-2}=N^{1/2-2\vartheta}$. For $|\lambda|>\rho^{-2}$, put
+$\mu_2=\eta_2/\lambda$; if $\mu_2\notin\partial_{z_2}\widetilde Q_\rho([1/4,3/8]\times[0.55,1.75])$,
+two integrations by parts in $z_2$ give $|\mathcal I_\rho|\ll|\lambda|^{-2}<|\lambda|^{-1}\rho^{-1}$.
+Otherwise, for every $z_1\in[1/4,3/8]$ the unique positive root $\zeta(z_1)\in(0.50,1.90)$ of
+$\partial_{z_2}\widetilde Q_\rho(z_1,\zeta)=\mu_2$ satisfies $\zeta'(z_1)=O(\rho^2)$, and $1$-D
+stationary phase in $z_2$ gives $\int w_0(\frac87(z_2-\frac58))\e(\lambda(\widetilde Q_\rho-\mu_2z_2))\,dz_2
+=e^{\pm i\pi/4}|\lambda|^{-1/2}A(z_1)\allowbreak\e(\lambda(\widetilde Q_\rho(z_1,\zeta(z_1))-\mu_2\zeta(z_1)))
++O(|\lambda|^{-3/2})$ with $|A|+|A'|\ll1$. Since $|\lambda|^{-3/2}<|\lambda|^{-1}\rho^{-1}$ and
+the reduced $z_1$-phase $\Psi(z_1)$ has
+$\Psi''(z_1)=\lambda(\det\mathrm{Hess}\,\widetilde Q_\rho/\partial_{z_2z_2}\widetilde Q_\rho)|_{z_2=\zeta(z_1)}$
+with $-\det\mathrm{Hess}\,\widetilde Q_\rho=\frac{48\rho^2\zeta^4}{576^2}(1-1730\rho^2z_1^2/\zeta^2
++577\rho^4z_1^4/\zeta^4)\ge c_3\rho^2>0$ ($\rho\le\frac{1}{60}$), van der Corput in $z_1$ yields
+$|\mathcal I_\rho|\ll|\lambda|^{-1/2}(|\lambda|\rho^2)^{-1/2}=|\lambda|^{-1}\rho^{-1}$.
+
+(ii) Multiplicativity follows from CRT and Galois invariance of $|\mathcal C_{p^r}^{\mathrm{1D}}|$
+under unit rescaling of $u$. Let $p\nmid q_0$. Extending $u\in\F_p^\times$ to $\F_p$ gives
+$\mathcal K_p(a_1,a_2)=p(\#\mathcal E_{a_1,a_2}(\F_p)-p)$ and, when $(h_2,h_2')\not\equiv(0,0)\pmod p$,
+$|\mathcal C_p^{\mathrm{1D}}(a_1,h_2;a_2,h_2')|=p|\sum_{(b_1,b_2)\in\mathcal E_{a_1,a_2}(\F_p)}\e_p(k_2b_1-k_2'b_2)|$
+($k_2\equiv\overline{q_0}h_2$), where $\mathcal E_{a_1,a_2}\subset\mathbb A^2_{\F_p}$ has
+projective closure $\overline{\mathcal E}_{a_1,a_2}:(b_1^2-a_1^2c^2)^2-(b_2^2-a_2^2c^2)^2
++576(a_1^4-a_2^4)c^4=0$. Its points on $c=0$ are the $4$ simple points $[1:\zeta:0]$ ($\zeta^4=1$),
+while setting $\nabla=0$ on $c=1$ forces $b_j\in\{0,\pm a_j\}$ ($j=1,2$) and hence
+$p\mid G_{\mathrm{hor}}(a_1,a_2)$ ($G_{\mathrm{hor}}\ne0$ for $0<a_1\ne a_2$ as $v_{577}(577/576)=1$).
+Thus for $p\nmid q_0G_{\mathrm{hor}}(a_1,a_2)$, $\overline{\mathcal E}_{a_1,a_2}$ is smooth of
+genus~$3$, and Weil's bound and Bombieri's theorem~\cite[Theorem~6]{Bombieri} give
+$|\mathcal K_p|\le(6\sqrt p+3)p\le9p^{3/2}$ and $|\mathcal C_p^{\mathrm{1D}}|\le 12p^{3/2}$; at
+$a_1=a_2=a$ ($p\nmid q_0a$), $\mathcal E_{a,a}$ decomposes into $b_2=\pm b_1$ (canceling when
+$h_2'\not\equiv\pm h_2\pmod p$) and the smooth conic $b_1^2+b_2^2=2a^2$ ($O(\sqrt p)$). Finally,
+for $p\nmid q_0$, partitioning $b\bmod p^r$ into fibers $b_0+p\Z_p/p^r\Z_p$ of
+$f(b)=v(b^4-2a^2b^2)+k_2b$ ($p\nmid v$) and applying Lemma~\ref{lem:padic-1d} ($E=4$) gives
+$|\widehat g_{y_1}(u,h_2;p^r)|\le 3p^{r/2}$ for $r\in\{1,2\}$ and $\le 3p^{3r/4}$ for $r\ge3$
+($C_p p^{3r/4}$ at $p\mid q_0$). When $p\nmid q_0a$ and $r\ge3$, the only fibers where
+$f''(b_0)\equiv0\pmod p$ are $b_0\equiv\pm b_{\mathrm{crit}}\pmod p$, where
+$3b_{\mathrm{crit}}^2\equiv a^2\pmod{p^r}$ ($p\nmid 3$, else $0$ fibers); expanding
+$f(\pm b_{\mathrm{crit}}+w)=f(\pm b_{\mathrm{crit}})+\alpha_1 w\pm 4vb_{\mathrm{crit}}w^3+vw^4$
+($w\in p\Z_p/p^r\Z_p$, $\alpha_1=\mp\frac83 va^2b_{\mathrm{crit}}+k_2$) and classifying units
+$u\bmod p^r$ by $\tau=\min(v_p(\alpha_1),r)\in\{0,\dots,r\}$ ($\le 2p^{r-\tau}$ units for
+$\tau\le r-1$, $\le 2p$ units for $\tau\ge r-1$), rescaling $w=p^k z$ when $\tau=2k<r-1$ reduces
+to a Morse phase contributing $\le 2p^{(r+k)/2}$ ($r>3k$) or $\le p^{r-k}$ ($r\le 3k$), while odd
+$\tau=2k+1<r-1$ vanishes for $r>3k+2$ and contributes $\le p^{r-k-1}$ for $r\le 3k+2$, and
+$\tau\ge r-1$ contributes $\le 2p^{2r/3}$ by Lemma~\ref{lem:padic-1d}($e=3$); summing over
+$0\le\tau\le r$ gives $\sum_{(u,p)=1}|\widehat g_{y_1}|^2\le 20(r+1)p^{2r}$
+(\texttt{ultrasmall\_x\_slice\_chk.c}).
+
+(iii) Expand $(\sum_{q\in\mathcal Q_M}\allowbreak\sum_{(u,q)=1}c_{u,q}\e(-mu/q))^r=\sum_{\xi\in\mathcal X_r}A_\xi\e(-m\xi)$
+over the distinct reduced fractions $\xi\in\Q/\Z$ of denominator $\le(2M)^r$, which are
+$(2M)^{-2r}$-spaced modulo~$1$. By the Dual Large Sieve inequality~\cite[Theorem~7.7]{Vaughan},
+the $2r$-th moment is $\le(X+(2M)^{2r})\sum_{\xi\in\mathcal X_r}|A_\xi|^2\le(X+(2M)^{2r})C_0^{2r}\mathcal Z_r$,
+where $\mathcal Z_r$ counts tuples $(q_1,u_1,\dots,q_{2r},u_{2r})$ ($q_j\in\mathcal Q_M$
+squarefree, $(u_j,q_j)=1$) with $\sum_{j=1}^r u_j/q_j-\sum_{j=r+1}^{2r}u_j/q_j\in\Z$. Put
+$L=\mathrm{lcm}(q_1,\dots,q_{2r})$ (squarefree) and $S_p=\{1\le j\le 2r:p\mid q_j\}$ for each
+prime $p\mid L$. Multiplying by $L$ and reducing mod~$p$ gives $\sum_{j\in S_p}\pm(L/q_j)u_j\equiv0\pmod p$
+with $p\nmid(L/q_j)u_j$, which forces $|S_p|\ge2$ and allows $\le(p-1)^{|S_p|-1}<p^{|S_p|-1}$
+tuples $(u_j\bmod p)_{j\in S_p}$. Hence $L^2=\prod_{p\mid L}p^2\mid\prod_{p\mid L}p^{|S_p|}
+=q_1\cdots q_{2r}\le(2M)^{2r}$ (so $1\le L\le(2M)^r$), CRT bounds $(u_1,\dots,u_{2r})$ for fixed
+$(q_1,\dots,q_{2r})$ by $\prod_{p\mid L}p^{|S_p|-1}=q_1\cdots q_{2r}/L\le(2M)^{2r}/L$, and each
+$L$ admits $\le\tau(L)^{2r}$ divisor tuples $(q_1,\dots,q_{2r})$, yielding
+$\mathcal Z_r\le(2M)^{2r}\sum_{1\le L\le(2M)^r}\tau(L)^{2r}/L\ll_r M^{2r}(\log 2M)^{2^{2r}}$.
+\end{proof}
+
+\begin{theorem}[Continuous anisotropic ultra-small-$x$ compression breaking $O_\varepsilon(N^{3/4+\varepsilon})$]\label{thm:ultrasmall-x}
+For $\vartheta\in(0,\tfrac14]$, define the continuous, strictly decreasing exponent curve
+\[
+\Theta(\vartheta):=\min\!\left(\frac34-\frac{\vartheta}{3},\;\frac{19-28\vartheta}{20}\right)
+=\begin{cases}
+\dfrac34-\dfrac{\vartheta}{3} & \text{if }0<\vartheta\le\dfrac{3}{16},\\[6pt]
+\dfrac{19-28\vartheta}{20} & \text{if }\dfrac{3}{16}\le\vartheta\le\dfrac14,
+\end{cases}
+\]
+so that $\tfrac35\le\Theta(\vartheta)<\tfrac34$ strictly for every $\vartheta\in(0,\tfrac14]$,
+with $\lim_{\vartheta\to0^+}\Theta(\vartheta)=\tfrac34$, $\Theta(\tfrac{3}{16})=\tfrac{11}{16}$,
+and $\Theta(\tfrac14)=\tfrac35$. For every $\vartheta\in(0,\tfrac14]$ and every $\varepsilon>0$:
+\begin{enumerate}[label=(\roman*)]
+\item All integers $1\le n\le N$ with $16\nmid n$ outside an exceptional set of size
+$O_{\vartheta,\varepsilon}(N^{\Theta(\vartheta)+\varepsilon})$ admit
+$\gg_\vartheta n^{1/4+\vartheta}/\log\log(n+3)$ strictly positive Sun $24$-representations
+$n=x^2+y^2+z^2+w^2$ ($x,y,z,w\in\Z_{>0}$, both $x$ and $x+24y$ squares) satisfying
+$1\le x\le n^{2\vartheta}$.
+\item Across all positive integers $n\le N$ (including multiples of $16$), all $n\le N$ outside
+$O_{\vartheta,\varepsilon}(N^{\Theta(\vartheta)+\varepsilon})$ exceptions admit strictly positive
+Sun $24$-representations satisfying
+\[
+4^{v_{16}(n)}\le x\le 4^{v_{16}(n)(1-4\vartheta)}n^{2\vartheta}\le 4^{v_{16}(n)}N^{2\vartheta}
+\]
+(where $4^{v_{16}(n)}\mid x$ holds for every four-square representation of $n$ with $x=\square$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(ii) follows from~(i) by dyadic summation over $n=16^k m\le N$ ($16\nmid m$) and
+$4^k$-scaling of $(x_0,y_0,z_0,w_0)$ ($4^k\mid x$ being forced modulo~$16$ by $2$-adic descent).
+At $\vartheta=\tfrac14$, repeating the proof of Theorem~\ref{thm:almostall}(ii) on the sub-box
+$K_0^*=[\frac{1}{16},\frac18]\times[\frac34,\frac32]$ (where $(z_2/z_1)^2\in[36,576]$ keeps
+$\mathrm{Hess}(Q)$ positive definite and $x=a^2<\frac{1}{64}N^{1/2}<(N/2)^{1/2}\le n^{1/2}$) gives
+$\Theta(\tfrac14)=\tfrac35$. Fix now $\vartheta\in(0,\tfrac14)$ and $0<\varepsilon<\tfrac14$, put
+$k_0:=\lceil 1/\vartheta\rceil\ge5$, and fix $0<\delta<\frac{\varepsilon}{200k_0^2}$. Set
+$\alpha=\alpha(\vartheta):=\frac12-\frac23\vartheta$ if $0<\vartheta\le\frac{3}{16}$ and
+$\frac{3+4\vartheta}{10}$ if $\frac{3}{16}\le\vartheta<\frac14$ (note
+$\alpha\in[\frac38,\frac12)$), $Q_1:=\tfrac14 N^\alpha$, and $Q_0:=4N^{1-\alpha}$ ($\ge 4N^{1/2}$),
+defining disjoint major arcs $\mathfrak M$ and minor arcs $\mathfrak m$ for
+$R_{W,\vartheta}^+(n):=\int_0^1 S_{W,\vartheta}(\alpha)\theta_+(\alpha)^2\e(-n\alpha)\,d\alpha$.
+
+\emph{Step 1: Minor arcs.} Counting solutions of $z_1^2-z_2^2=s(a_2,b_2)-s(a_1,b_1)$ splits into
+$s_1=s_2$ ($z_1=z_2\in[1,\sqrt N]$, $\le r_2(s_1)\ll_\delta N^\delta$ choices of $(a_2,b_2)$,
+totalling $\ll_\delta N^{3/4+\vartheta+\delta}$) and $h=s_2-s_1\ne0$ ($\ll N^{1/2+2\vartheta}\tau(|h|)
+\ll_\delta N^{3/4+\vartheta+\delta}$ as $\vartheta<\frac14$). By Dirichlet's theorem at scale
+$4N^{1/2}$ and~\cite[Theorem~4.1]{Vaughan}, $\sup_{\mathfrak m}|\theta_+(\alpha)|
+\ll\max(N^{1/2}Q_1^{-1/2},Q_0^{1/2},N^{1/4})\ll N^{(1-\alpha)/2}$. Parseval and division by the
+squared main-term scale $\mathcal S_0^2:=(N^{1/4+\vartheta})^2=N^{1/2+2\vartheta}$ give
+$\mathcal S_0^{-2}\sum_{n\in\Z}\allowbreak|\int_{\mathfrak m}S_{W,\vartheta}\theta_+^2\e(-n\alpha)\,d\alpha|^2
+\ll_\delta N^{5/4-\alpha-\vartheta+\delta}=N^{\Theta(\vartheta)+\delta}$.
+
+\emph{Step 2: Horizontal zero-mode collapse and $2r$-th moment tail.} Put
+$Q_{\mathrm{low}}:=\frac{1}{2C_1}N^{\vartheta-\delta}$ ($R_{1,0}(q)<\frac12$ for
+$q\le Q_{\mathrm{low}}$) and $Q_*:=N^{(1-\vartheta)/3}$ (note $Q_{\mathrm{low}}<Q_*<Q_1$ and
+$Q_*Q_0=4N^{(1-\vartheta)/3+1-\alpha}\le 4N^{43/48}\ll N^{1-2\delta}$ across all
+$\vartheta\in(0,\frac14)$). On $\mathfrak M(u,q)$, $1$-D Poisson in $y_2$ writes
+$S_{W,\vartheta}(u/q+\beta)=S_{0,\mathrm{1D}}(u/q+\beta)+E_{W,\vartheta}^{\mathrm{nonhor}}(u/q+\beta)$,
+where $S_{0,\mathrm{1D}}(u/q+\beta)=q^{-1}\sum_{y_1}w_a(y_1)g_{y_1}(u,q)I_{2,w_b}(\beta;y_1)$
+equals $S_0(u/q+\beta)+E_{W,\vartheta}^{\mathrm{hor}}(u/q+\beta)$ ($S_0=q^{-2}G_{\cB}(u,q)I_{W,\vartheta}(\beta)$).
+By Lemma~\ref{lem:aniso-osc}(i)--(ii), $|S_{0,\mathrm{1D}}(u/q+\beta)|\ll_\delta q^{-1/2+\delta}
+(q_{\ge3}^*)^{1/4}N^{1/4+\vartheta}(1+N|\beta|)^{-10}$, so replacing $\theta_+^2$ by $T_{0,+}^2$
+against $S_{0,\mathrm{1D}}$ across $q\le Q_*$ adds $L^2$ variance
+$\ll_\delta\mathcal S_0^2 Q_*^{1+2\delta}\ll\mathcal S_0^2 N^{1/3+\delta}$, while extending
+$|\beta|\le(qQ_0)^{-1}$ ($\ge\frac14 N^{5/48}\cdot N^{-1}$) to $\mathbb R$ adds $O_\delta(N^{-50})$
+pointwise. Evaluating the quarter-disk Fourier integral then yields:
+\begin{itemize}[leftmargin=2em]
+\item On $1\le q\le Q_{\mathrm{low}}$: Lemma~\ref{lem:aniso-osc}(i) gives
+$|E_{W,\vartheta}^{\mathrm{hor}}|\ll_\delta N^{-100}$, leaving
+$\frac{7\pi}{1024q_0^2}N^{1/4+\vartheta}\sum_{q\le Q_{\mathrm{low}}}A_{\cB}(n;q)
+=\frac{7\pi}{1024q_0^2}\fS_{\cB}(n)N^{1/4+\vartheta}(1+O_\delta(N^{-\vartheta/5}))$ pointwise by
+Lemma~\ref{lem:sing-local}(iii).
+\item On $Q_{\mathrm{low}}<q\le Q_*$: we obtain $\Delta_*(n):=C_b N^{1/4}\sum_{Q_{\mathrm{low}}<q\le Q_*}\allowbreak
+\sum_{y_1}w_a(y_1)A_{y_1}(n;q)$ ($C_b=\frac{\pi}{4}\int w_b\,dy_2\asymp 1$). Factor each
+$q=q_{\mathrm{sf}}q_{\ge2}$ ($(q_{\mathrm{sf}},q_0q_{\ge2})=1$, $\mu^2(q_{\mathrm{sf}})=1$). For
+fixed $(y_1,n)$, $q\mapsto A_{y_1}(n;q)$ is multiplicative, $|A_{y_1}(n;p)|\le 3/p$ ($p\nmid q_0$),
+and $A_{y_1}(n;p^r)=0$ ($r\ge2$) unless $p\mid M_{y_1,n}:=q_0|(n-a^4)(576n-577a_4')|$ with
+$a_4'=a^4$ ($M_{y_1,n}\le CN^2$), where $|A_{y_1}(n;p^r)|\le C_0 p^{-r/4}$; hence Rankin's trick
+on $q_{\ge2}>Y_A:=N^{8\delta}$ with $(q_{\ge2}/Y_A)^{1/8}$ bounds the $q_{\ge2}>Y_A$ part of
+$\Delta_*(n)$ pointwise by
+$\ll_\delta N^{1/4+\vartheta}(\log N)^3 N^{-\delta}C_1^{\omega(M_{y_1,n})}\ll_\delta N^{1/4+\vartheta-\delta/2}$.
+For each $q_{\ge2}\le Y_A$ ($\ll Y_A^{1/2}$ values) and each residue class $n=n_1+q_{\ge2}m$, group
+$u\bmod q_{\mathrm{sf}}q_{\ge2}$ by $u_0=u\bmod q_{\mathrm{sf}}$ and partition
+$q_{\mathrm{sf}}\in(\max(1,Q_{\mathrm{low}}/q_{\ge2}),Q_*/q_{\ge2}]$ into $O(\log N)$ dyadic blocks
+$(M,2M]$. Applying Lemma~\ref{lem:aniso-osc}(iii) ($C_0\ll_\delta Y_A M^{-3/2+\delta}N^{1/4+\vartheta}$)
+with exponent $2r$ chosen as $r=2$ on $Mq_{\ge2}\in[N^{1/5},Q_*]$, $r\in\{3,\dots,k_0-1\}$ on
+$Mq_{\ge2}\in[N^{1/(2r+1)},N^{1/(2r-1)}]$, and $r=k_0$ on $Mq_{\ge2}\in[\frac12 Q_{\mathrm{low}},N^{1/(2k_0-1)}]$
+gives Chebyshev exception count $\ll_\delta N^{O(k_0\delta)}(NM^{-r}+M^r)\ll_\delta
+N^{\max(3/5,\frac23(1-\vartheta))+O(k_0\delta)}\ll N^{\Theta(\vartheta)+\varepsilon/2}$.
+\item On $Q_*<q\le Q_1$: expanding $|S_{0,\mathrm{1D}}|^2$ on $\mathfrak M$ via
+Lemma~\ref{lem:aniso-osc}(ii) gives diagonal ($y_1=y_1'$) and off-diagonal ($y_1\ne y_1'$)
+$L^2/\mathcal S_0^2$ contributions $\ll_\delta N^{1-\vartheta}Q_*^{-1+4\delta}+NQ_*^{-3/2+4\delta}
+\ll N^{\frac23(1-\vartheta)+4\delta}+N^{\frac12+\frac{\vartheta}{2}+4\delta}\ll N^{\Theta(\vartheta)+\varepsilon/2}$.
+\end{itemize}
+
+\emph{Step 3: Non-horizontal modes $h_2\ne0$ and Poisson duality at $Q=N^{2\vartheta}$.} Finally,
+we bound $\mathcal S_0^{-2}\sum_{q\le Q_1}\sum_{(u,q)=1}\allowbreak\int_{|\beta|\le(qQ_0)^{-1}}
+|E_{W,\vartheta}^{\mathrm{nonhor}}|^2|\theta_+|^4\,d\beta$ across dyadic blocks $Q<q\le 2Q$:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Blocks $Q\le\min(Q_1,N^{2\vartheta})$ (dual $2$-D K3 Radon):} By
+Proposition~\ref{prop:K3-radon}, Lemma~\ref{lem:deligne2d}, and Lemma~\ref{lem:aniso-osc}(i)
+(using $1\le|h_{j,2}|\le R_2\Rightarrow D_j=\gcd(\mathbf h_j,q_{\ge3}^*)\le R_2$,
+$\tilde R_1:=1+R_1$), the correlation sum over $[-R_1,R_1]\times([-R_2,R_2]\setminus\{0\})$ is
+$\ll_\delta Q^{-5/2+2\delta}N^{10\delta}\tilde R_1^2 R_2^2+Q^{-2+2\delta}(\tilde R_1+R_2)R_2$.
+Integrating against $\mathcal S_0^{-2}|J_\vartheta|^2(q^2|\theta_+|^4)\ll N^2(1+|\beta|N)^{-3}
+(1+|\beta|N^{1/2+2\vartheta})^{-1}\mathbf 1_{R_2\ge1}$ over $|\beta|\le N^{-1}$,
+$N^{-1}<|\beta|\le N^{-1/2-2\vartheta}$, and $N^{-1/2-2\vartheta}<|\beta|\le(QQ_0)^{-1}$ (empty
+unless $Q\le\frac14 N^{\alpha-1/2+2\vartheta}$) bounds block $Q$ by
+$\ll_\delta Q^{3/2}N^{1/2-2\vartheta+15\delta}+N^{3/4-\vartheta+5\delta}+N^{1/2+15\delta}$.
+\item \emph{Blocks $N^{2\vartheta}<Q\le Q_1$ ($1$-D Poisson in $y_2$ + genus-$3$ Bombieri):}
+Expanding $E_{W,\vartheta}^{\mathrm{nonhor}}$ via $1$-D Poisson in $y_2$ ($1\le|h_2|\le R_2$,
+$|J_{2,w_b}|\ll N^{1/4}(1+N|\beta|)^{-1/2}$) and applying Lemma~\ref{lem:aniso-osc}(ii) (using
+Cauchy--Schwarz on the prime-power $L^2$ bound at $r\ge3$, so $(q_3)^{1/2}\cdot q_3^{-1}=q_3^{-1/2}$
+sums boundedly over $3$-full $q_3$) bounds off-diagonal $y_1\ne y_1'$ (and $y_1=y_1',h_2'\ne\pm h_2$)
+by $\ll_\delta Q^{1/2}N^{1/2+5\delta}$, while $y_1=y_1',h_2'=\pm h_2$ ($\ll N^\vartheta R_2$ terms)
+contributes $\ll_\delta N^{3/4-\vartheta+5\delta}$.
+\end{itemize}
+Taking the respective estimate on each dyadic block $Q\le Q_1$ yields total $L^2/\mathcal S_0^2$
+bound $\ll_\delta\min(N^{1/2-2\vartheta+\frac32\alpha},\allowbreak N^{1/2+\frac12\alpha})N^{16\delta}
++N^{3/4-\vartheta+5\delta}\ll N^{\Theta(\vartheta)+\varepsilon/2}$, and Chebyshev's inequality
+completes the proof.
+\end{proof}
+
+\begin{corollary}[Ultra-small-$x$ representations of primes, short intervals, Piatetski-Shapiro integers past $\tfrac43$, and $p_1^2+p_2^4$]\label{cor:ultrasmall-sparse}
+Fix any $\vartheta\in(0,\tfrac14]$ and $\varepsilon,\delta>0$, with $\Theta(\vartheta)<\tfrac34$ as
+in Theorem~\ref{thm:ultrasmall-x}.
+\begin{enumerate}[label=(\roman*)]
+\item All primes $p\le N$ outside $O_{\vartheta,\varepsilon}(N^{\Theta(\vartheta)+\varepsilon})
+=o(\pi(N))$ exceptions admit $\gg_\vartheta p^{1/4+\vartheta}/\log\log p$ strictly positive Sun
+$24$-representations with $1\le x\le p^{2\vartheta}$. Uniformly for
+$N^{\Theta(\vartheta)+\delta}\le H\le N$ and $1\le q\le N^{1-\Theta(\vartheta)-\delta}$, almost all
+integers and almost all primes in $[N,N+H]$, as well as almost all $n\le N$ in every progression
+$n\equiv r\pmod q$, admit strictly positive Sun $24$-representations with
+$4^{v_{16}(n)}\le x\le 4^{v_{16}(n)(1-4\vartheta)}n^{2\vartheta}$.
+\item For every $1<\gamma<\frac{1}{\Theta(\vartheta)}$ (in particular across the threshold range
+$\tfrac43\le\gamma<\frac{1}{\Theta(\vartheta)}$, inaccessible at $\theta_2=\tfrac34$), at most
+$O_{\vartheta,\varepsilon}(M^{\gamma\Theta(\vartheta)+\varepsilon})=o(M)$ integers $1\le m\le M$
+fail to admit a strictly positive Sun $24$-representation of $n=\lfloor m^\gamma\rfloor$ satisfying
+$4^{v_{16}(n)}\le x\le 4^{v_{16}(n)(1-4\vartheta)}n^{2\vartheta}$.
+\item For $k=4$ (breaking the $\frac12+\frac14=\frac34$ barrier for every $\vartheta\in(0,\tfrac14]$)
+and for every $2\le k\le9$ satisfying $\Theta(\vartheta)<\frac12+\frac1k$, at most
+$O_{\vartheta,\varepsilon}(N^{\max(\Theta(\vartheta),2/k)+\varepsilon})=o(N^{1/2+1/k}/(\log N)^2)$
+ordered prime pairs $(p_1,p_2)$ with $p_1^2+p_2^k\le N$ ($k\ge3$; $O_{\vartheta,\varepsilon}
+(N^{(1+\Theta(\vartheta))/2+\varepsilon})$ at $k=2$) fail strictly positive ultra-small-$x$
+representability of $n=p_1^2+p_2^k$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $\Theta(\vartheta)\ge\tfrac35>\tfrac{7}{12}$, Huxley's prime gap theorem~\cite{Huxley}
+applies across the entire curve $\vartheta\in(0,\tfrac14]$ in~(i), while~(ii) and~(iii) follow by
+substituting Theorem~\ref{thm:ultrasmall-x} into the proofs of
+Proposition~\ref{prop:sparse-targets}(i) and Corollary~\ref{cor:primes}(ii) (noting at $k=4$ that
+off-diagonal collisions contribute $O_\varepsilon(N^{2/4+\varepsilon})\ll N^{\Theta(\vartheta)}$).
+\end{proof}
 
 %======================================================================
 \section{Conditional results}
@@ -5764,6 +6626,275 @@ the K3 Radon bound $O_\varepsilon((N^{1/2}/D_0+D_0^{3/2})D_0^{\varepsilon/2})$
 estimates in~(iii).
 \end{proof}
 
+\begin{theorem}[Dual trace-kernel Fourier correlation, short-interval $\mathrm{PK3}(\delta)$ and $\mathcal M_2(D,H)$, and unconditional short-interval $P_3$ representations below $N^{1/3}$]\label{thm:short-int-P3}
+Keep the notation of Theorem~\ref{thm:PK3-n-avg} with $Q_{\mathrm{adm}}=32\cdot3\cdot577$,
+$q_0=2^8\cdot9\cdot577$, $L_N=N^{1/4}$, fixed
+$W_0\in C_c^\infty((\frac14,\frac38)\times\allowbreak(\frac58,\frac{11}{8}))$ satisfying
+$0\le W_0\le1$ and $\iint W_0>0$, and $\mathbf x_0\bmod q_0$ from Lemma~\ref{lem:class} for
+$n_0\bmod Q_{\mathrm{adm}}$ ($16\nmid n_0$). For $1\le H\le N/2$, put
+$\cA_{N,H}(n_0):=\{n\in[N,N+H]:n\equiv n_0\pmod{Q_{\mathrm{adm}}}\}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Dual trace-kernel Fourier transform and non-zero frequency $\mathcal Z(\Z)$-collapse.)}
+For $d_1,d_2\ge1$ with $(d_1d_2,q_0)=1$, $R:=[d_1,d_2]$, $a\in\Z/R\Z$, and
+$\mathbf h_1,\mathbf h_2\in\Z^2$, define
+\[
+\widehat{\mathcal R}_{d_1,d_2}(a;\mathbf h_1,\mathbf h_2)
+:=\frac{1}{R}\sum_{n\bmod R}\e_R(an)\,K_{d_1}(\mathbf h_1;n)\,K_{d_2}(\mathbf h_2;n)
+\]
+and $\widehat{\mathcal R}_d(a;\mathbf u_1,\mathbf u_2):=\widehat{\mathcal R}_{d,d}(a;\mathbf u_1,\mathbf u_2)$.
+Then $\widehat{\mathcal R}_{d_1,d_2}$ satisfies CRT twisted multiplicativity across prime powers
+$p^{\max(r_1,r_2)}\parallel R$: when $r_1\ge1$ and $r_2=0$
+($c_p\equiv\overline{(R/p^{r_1})}\pmod{p^{r_1}}$,
+$\tilde a_p\equiv c_p a\overline{576}\pmod{p^{r_1}}$), the local factor equals
+$p^{-3r_1/2}S_{p^{r_1}}(\tilde a_p,\allowbreak\overline{(d_1/p^{r_1})}\mathbf h_1)$; when
+$r_1=r_2=r\ge1$,
+\[
+\widehat{\mathcal R}_{p^r}(a;\mathbf u_1,\mathbf u_2)
+=\frac{1}{p^{3r}}\sum_{v\bmod p^r}
+S_{p^r}\big(a\overline{576}+v,\mathbf u_1\big)\,S_{p^r}(-v,\mathbf u_2).
+\]
+For every prime $p\nmid q_0$, every $a\in\F_p^\times$, and all
+$\mathbf u_1,\mathbf u_2\in\Z^2\setminus\{\mathbf 0\}$, putting
+$M_\infty(\mathbf u_1,\mathbf u_2):=\allowbreak Q(-u_{1,2},u_{1,1})\allowbreak Q(-u_{2,2},u_{2,1})\in\Z_{>0}$,
+\begin{equation}\label{eq:Rhat-p}
+\big|\widehat{\mathcal R}_p(a;\mathbf u_1,\mathbf u_2)\big|
+\le 148\,p^{-1/2}\gcd\!\big(p,M_\infty(\mathbf u_1,\mathbf u_2)\big)^{1/2}
+\end{equation}
+(holding both off and on $\mathcal Z(\Z)$), while for all $a\in\Z/p^r\Z$,
+$|\widehat{\mathcal R}_{p^2}(a;\mathbf u_1,\mathbf u_2)|\le\allowbreak 729\gcd(\mathbf u_1,\mathbf u_2,p^2)$
+($\le729$ if $p\nmid a$) and
+$|\widehat{\mathcal R}_{p^r}(a;\mathbf u_1,\mathbf u_2)|\le\allowbreak
+81p^{\theta_p r}\gcd(\mathbf u_1,p^r)\allowbreak\gcd(\mathbf u_2,p^r)$ for $r\ge3$, with
+$\theta_p:=\frac13\mathbf 1_{p\mid M_{\mathrm{fold}}(\mathbf u_1)M_{\mathrm{fold}}(\mathbf u_2)}$.
+\item \emph{(Unconditional short-interval $\mathcal M_2(D,H)$, $\mathrm{PK3}(\delta)$, and signed Type~I variance.)}
+Let $\varepsilon\in(0,\frac{1}{30})$, $\delta_0\in(0,\frac16)$, and $1\le H\le N/2$ with
+$H\ge N^{\delta_0}$.
+  \begin{enumerate}[label=(\alph*)]
+  \item Uniformly for $D\in[2,N^{1/2-\delta_0}]$ ($H_D:=\max(1,D/L_N)$) and fixed $|\beta_d|\le1$,
+  \begin{align*}
+  \frac{1}{\#\cA_{N,H}(n_0)}\sum_{n\in\cA_{N,H}(n_0)}\mathcal M_2(D,H_D;n)
+  &\ll_\varepsilon D^2\!\left(\frac{D}{N^{1/2}}+\frac{D^{5/2}}{N}
+  +\frac{D^{7/2}}{HN}+\frac{D^{3/2}}{HN^{1/2}}\right)\!N^\varepsilon,\\
+  \frac{1}{\#\cA_{N,H}(n_0)}\sum_{n\in\cA_{N,H}(n_0)}
+  \left|\sum_{(d,q_0)=1}\beta_d\,w\!\left(\frac{d}{D}\right)r_d^{(W)}(n)\right|^2
+  &\ll_\varepsilon\left(\min\!\big(N^{1/2}+D^{5/2},N^{3/5}\big)+\frac{D^4}{H}\right)\!N^\varepsilon.
+  \end{align*}
+  In particular, for any $\theta\in(\frac13,\frac25)$ and $H\ge N^{\frac72\theta-1+\delta_0}$,
+  all $n\in\cA_{N,H}(n_0)$ outside $O_{\varepsilon,\delta_0}(HN^{-\eta})$ exceptions
+  ($\eta:=\frac13\min(\frac25-\theta,\delta_0)$) satisfy the all-moduli Type~I bound
+  $\sum_{d\le N^\theta,\,(d,q_0)=1}|r_d^{(W)}(n)|\ll_\varepsilon X_W N^{-\eta}$, while the
+  signed variance is $O_\varepsilon(X_W^2N^{-\varepsilon})$ across $\theta\in(\frac13,\frac12-\varepsilon)$
+  whenever $H\ge N^{4\theta-1+\delta_0}$ ($\beta_3^{\mathrm{var}}=\frac13+4\delta_{\mathrm{WF}}
+  =\allowbreak 0.39507648\ldots$ at $\theta_3^{\mathrm{WF}}$).
+  \item Uniformly for $\delta\in(0,\frac16-2\varepsilon)$,
+  $M\in[N^{3\delta+2\varepsilon},D^{1/2}]$, and
+  $Q\in[\frac{N^{1/3-\varepsilon}}{2M},\frac{2N^{1/3+\delta}}{M}]$ ($D=MQ\le 2N^{1/2-2\varepsilon}$,
+  $H_{M,Q}=\max(1,D/L_N)$),
+  \begin{align*}
+  &\frac{1}{\#\cA_{N,H}(n_0)}\sum_{n\in\cA_{N,H}(n_0)}
+  \big|\mathcal B_{\mathrm{off}}(M,Q;H_{M,Q};n)\big|\\
+  &\qquad\ll_{B,\varepsilon}M^3Q^2\!\left(M^{-1}N^{3\delta}+N^{-\frac16-\frac{\delta}{2}}
+  +\frac{D^{7/2}M^{1/2}}{HN}\right)\!N^\varepsilon,
+  \end{align*}
+  which is $O_{B,\varepsilon}(M^3Q^2N^{-\varepsilon})$ on
+  $M\in[N^{3\delta+2\varepsilon},N^{4\delta+3\varepsilon}]$ whenever
+  $H\ge N^{\frac16+\frac{11}{2}\delta+3\varepsilon}$ (lowering direct CRT periodicity
+  $\frac13+5\delta_{\mathrm{WF}}=\allowbreak 0.41051227\ldots$ at $\delta=\delta_{\mathrm{WF}}$ to
+  $\beta_3^{\mathrm{PK3}}=\frac16+\frac{11}{2}\delta_{\mathrm{WF}}=\allowbreak 0.25156350\ldots$).
+  \end{enumerate}
+\item \emph{(Closed-form $V\in[\frac14,\frac13)$ threshold, $7^{22}>2^{57}\cdot3^3$ certificate, and short-interval strictly positive $P_3$ theorem.)}
+In Proposition~\ref{prop:wf-P3-exact}(i), for every $V\in[\frac14,\frac13)$ ($s_0:=1/V\in(3,4]$),
+$\mathcal B_3^{(2)}=\mathcal B_3^{(3)}=0$ and $\max_{U\in(V,1]}\mathcal M_3^{(1)}(g;V,U)=0$
+attains its unique maximum at $U_*=\frac{(s_0-1)^3}{(s_0-1)^3+1}$ with exact root
+\[
+\Lambda_3^{\mathrm{HR}}(V)=1+\frac{\log(s_0^2-3s_0+3)}{\log(s_0-1)}.
+\]
+Enforcing $V\theta\ge\frac{1}{10}$ ($s_0=10\theta$) yields the exact transcendental threshold
+$\theta_{3,1/10}^*=\frac{s_{0,*}}{10}=\allowbreak 0.36661698\ldots$ where
+$(s_{0,*}-1)^{10-s_{0,*}}=(s_{0,*}^2-3s_{0,*}+3)^{s_{0,*}}$
+($\beta_{3,1/10}^*:=\frac72\theta_{3,1/10}^*-1=\allowbreak 0.28315943\ldots$), and at the rational
+level $\theta=\frac{11}{30}$ ($V=\frac{3}{11}$, $U_*=\frac{512}{539}$,
+$\beta_3^{\mathrm{rat}}=\frac{17}{60}=\allowbreak 0.28333333\ldots$) positive sieve margin reduces to
+$7^{22}>2^{57}\cdot3^3$. Moreover, with $P_1:=N^{1/4}(\log N)^{-6}$, for every
+$\delta_0\in(0,\frac16)$ and $N^{5/16+\delta_0}\le H\le N/2$ one has
+$\frac{1}{H}\sum_{n\in[N,N+H]}\allowbreak\sum_{P_1<p\le N^{3/8+\varepsilon}}A_{p^2}(n)
+\ll_{\varepsilon,\delta_0}N^{1/2-\eta_0}$. Consequently, putting
+$\theta_3^{\mathrm{Gr}}:=\frac13+\delta_{\mathrm{Gr}}=\frac{1}{3-\delta_3}=\allowbreak 0.3417948\ldots$,
+for every $\delta_0>0$ and $N^{\beta+\delta_0}\le H\le N$:
+  \begin{enumerate}[label=(\alph*)]
+  \item at $\beta=\beta_3^{\mathrm{Gr}}:=\frac72\theta_3^{\mathrm{Gr}}-1=\allowbreak 0.1962818\ldots<\frac15$
+  (resp.\ $\beta=\beta_3^{\mathrm{WF}}:=\frac16+\frac72\delta_{\mathrm{WF}}=\allowbreak 0.2206919\ldots$,
+  resp.\ $\beta=\beta_{3,1/10}^*=\allowbreak 0.2831594\ldots$), almost all $n\in[N,N+H]$ with
+  $16\nmid n$ admit $\gg\frac{\sqrt n}{(\log n)(\log\log n)^3}$ admissible pairs $(a,b)$ with
+  $x=a^2>0$, $y=(b^2-a^2)/24>0$, and $n-s(a,b)=2^e u$ ($e\in\{0,1,3\}$, $u\equiv1\pmod4$)
+  satisfying $\omega(u)\le3$, $u=s^2u_{\mathrm{sf}}$ ($\mu^2(u_{\mathrm{sf}})=1$,
+  $\Omega(u_{\mathrm{sf}})\le3$, $s\in\{1\}\cup(P_1,n^{3/8+\varepsilon}]$ prime), and every prime
+  $p\mid u$ at least $n^{v_3\theta_3^{\mathrm{Gr}}-\varepsilon}$ (resp.\ $n^{0.0530}$, resp.\
+  $n^{1/10}$);
+  \item at $\beta=\beta_3^{\mathrm{sq}}:=\frac{5}{16}=0.3125$, almost all $n\in[N,N+H]$ with
+  $16\nmid n$ satisfy~(a) with $s=1$, hence $\Omega(u)\le3$ and every prime factor of $u$ at
+  least $n^{1/10}$; and across all integers $n\in[N,N+H]$ (dropping $16\nmid n$), almost all
+  $n=16^k m\in[N,N+H]$ admit strictly positive pairs $(a,b)$ ($x=a^2>0$, $y>0$) with
+  $n-s(a,b)=2^{4k+e}u$, $u\equiv1\pmod4$, $\Omega(u)\le3$, and $p\mid u\Rightarrow p\ge n^{1/10}$
+  (\texttt{radial\_p3\_short\_chk.c}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\gcd(576,R)=1$, CRT factors $\widehat{\mathcal R}_{d_1,d_2}$ across prime powers
+$p^r\parallel R$ ($r=\max(r_1,r_2)$, $p^{r_j}\parallel d_j$). When $r_2=0$,
+$Q(\mathbf x_1)\equiv576n\pmod{p^{r_1}}$ fixes $n\equiv\overline{576}Q(\mathbf x_1)\pmod{p^{r_1}}$
+uniquely, giving $p^{-3r_1/2}S_{p^{r_1}}(\tilde a_p,\allowbreak\overline{(d_1/p^{r_1})}\mathbf h_1)$;
+when $1\le r_2\le r_1$, detecting $Q(\mathbf x_1)\equiv Q(\mathbf x_2)\pmod{p^{r_2}}$ via
+$p^{-r_2}\sum_{v\bmod p^{r_2}}\e_{p^{r_2}}(v(Q(\mathbf x_1)-Q(\mathbf x_2)))$ yields
+$p^{-(3r_1+3r_2)/2}\allowbreak\sum_{v\bmod p^{r_2}}S_{p^{r_1}}(\tilde a_p+p^{r_1-r_2}v,\mathbf u_{1,p})
+\allowbreak S_{p^{r_2}}(-v,\mathbf u_{2,p})$, specializing at $r_1=r_2=r$ to the displayed
+formula. For $r\ge2$, writing $t=v_p(w)$ and $w=p^tw'$ ($p\nmid w'$) gives
+$S_{p^r}(p^tw',\mathbf u)=p^{2t}\mathbf 1_{p^t\mid\mathbf u}S_{p^{r-t}}(w',\mathbf u/p^t)$;
+since $p^t\gcd(\mathbf u/p^t,p^{r-t})=\gcd(\mathbf u,p^r)$ on $p^t\mid\mathbf u$,
+Lemma~\ref{lem:deligne2d}(i)--(ii) bounds $|S_{p^r}(p^{t_j}w_j',\mathbf u_j)|$ by
+$9p^{2+t_j}\mathbf 1_{p^{t_j}\mid\mathbf u_j}$ at $r=2$ (where $p\nmid a$ forces
+$\min(t_1,t_2)=0$, giving $\le9\cdot 81=729$) and by
+$9p^{(1+\theta_{p,j})r}\gcd(\mathbf u_j,p^r)$ for $r\ge3$, summing over $v\bmod p^r$ to the
+stated prime-power bounds (and similarly for $1\le r_2<r_1$, where $p\nmid a$ forces
+$p\nmid(\tilde a_p+p^{r_1-r_2}v)$ for all $v$).
+
+Now let $p\nmid q_0$ be prime and $a\in\F_p^\times$. If $p\mid M_\infty(\mathbf u_1,\mathbf u_2)$,
+the $v\in\F_p$ formula and $|S_p(w,\mathbf u)|\le9p$ ($w\in\F_p^\times$) give
+$|\widehat{\mathcal R}_p(a;\mathbf u_1,\mathbf u_2)|\le p^{-3}((p-2)\cdot81p^2+18p^3)<99<148$.
+Suppose $p\nmid M_\infty(\mathbf u_1,\mathbf u_2)$, so $\mathbf u_1,\mathbf u_2\in U(\F_p)$
+($Q(-u_{j,2},u_{j,1})\not\equiv0\pmod p$). Let $\pi_Q:\mathbb A^2_{\F_p}\to\mathbb A^1_{n,\F_p}$,
+$(x,y)\mapsto\overline{576}Q(x,y)$, and
+$\mathcal N_{\mathbf u}:=R^1(\pi_Q)_!\mathcal L_{\psi(\mathbf u\cdot\mathbf x)}$. For
+$\mathbf u\in U(\F_p)$, $\mathbf u\cdot\mathbf x/z$ has constant pole order $1<p$ along the four
+horizontal sections at infinity of the smooth proper family
+$\{Q(x,y)=576nz^4\}\subset\mathbb P^2\times\mathbb G_{m,n}$, so Lemma~\ref{lem:sp12} and Laumon's
+semicontinuity theorem \cite[Th\'eor\`eme~2.1.1]{Laumon81} make $\mathcal N_{\mathbf u}|_{\mathbb G_m}$
+lisse of rank $12$ and pure of weight $1$, with trace $-\widehat N_p(\mathbf u;n)$. Under the
+tame degree-$4$ Kummer cover $\pi_4:\mathbb G_{m,s}\to\mathbb G_{m,n}$, $n=\overline{576}s^4$,
+rescaling $(x,y)=s(\tilde x,\tilde y)$ identifies $\pi_4^*(\mathcal N_{\mathbf u}|_{\mathbb G_m})$
+with the radial slice sheaf of Theorem~\ref{thm:monodromy}(i) ($\mathrm{Swan}_0=0$, all
+$\infty$-slopes $1$); dividing slopes by $e_\infty=4$ gives $\mathrm{Swan}_0(\mathcal N_{\mathbf u})=0$
+and all $\infty$-slopes of $\mathcal N_{\mathbf u}$ equal to $\frac14<1$. Hence
+$\mathcal E:=(\mathcal N_{\mathbf u_1}\otimes\mathcal N_{\mathbf u_2})|_{\mathbb G_m}$ is lisse
+of rank $144$, pure of weight $2$, tame at $0$, with all $\infty$-slopes $\le\frac14<1$. Since
+$\mathcal L_{\psi(an)}$ ($a\in\F_p^\times$) is regular at $0$ and has slope $1>\frac14$ at
+$\infty$, every $I_\infty$-break of $\mathcal E\otimes\mathcal L_{\psi(an)}$ equals $1$
+($(\mathcal E\otimes\mathcal L_{\psi(an)})^{I_\infty}
+=\allowbreak(\mathcal E\otimes\mathcal L_{\psi(an)})_{I_\infty}=0$), forcing $H^0_c=H^2_c=0$ and
+$\dim H^1_c(\mathbb G_{m,\overline{\F}_p},\allowbreak\mathcal E\otimes\mathcal L_{\psi(an)})
+=\allowbreak\mathrm{Swan}_\infty=144$ by Grothendieck--Ogg--Shafarevich. Deligne's Weil~II
+\cite[Th\'eor\`eme~3.3.1]{Deligne80} bounds the $n\in\F_p^\times$ sum by $144p^{3/2}$, while
+Lemma~\ref{lem:Npr-all}(iii)(a) bounds $n=0$ by $(1-r_p)^2\le9<4p^{3/2}$, dividing by $p^2$ to
+yield \eqref{eq:Rhat-p}. (If one of $\mathbf u_1,\mathbf u_2$ lies in $U^c(\F_p)\setminus\{\mathbf 0\}$
+and the other in $U(\F_p)$, rank drops to $11$, weights remain $\le1$ with $\infty$-slopes
+$\le\frac14$, and $n=0$ contributes $\le3(p+1)<4p^{3/2}$, so $|\widehat{\mathcal R}_p|\le136p^{-1/2}$.)
+
+(ii) On $\mathrm{supp}(W_0(\cdot/L_N))$, every $\mathbf x=(a,b)\equiv\mathbf x_0\pmod{q_0}$ is
+admissible with $x=a^2\ge\frac{1}{16}\sqrt N>0$, $y=(b^2-a^2)/24\ge\frac{1}{96}\sqrt N>0$, and
+$0<s(\mathbf x)\le\frac{6705}{262144}N<\frac{1}{30}N$, so $n-s(\mathbf x)>\frac{29}{30}N>0$
+across all $n\in[N,N+H]$ ($H\le N/2$) while $W_0(\mathbf x/L_N)$ is independent of $n$. Choose
+$\phi_0\in C_c^\infty((-1,2))$ with $\phi_0\ge\mathbf 1_{[0,1]}$. Since $\mathcal M_2(D,H_D;n)\ge0$,
+$\big|\sum_d\beta_d w(d/D)r_d^{(W)}(n)\big|^2\ge0$, and $|\mathcal B_{\mathrm{off}}|\le\mathcal B+
+\mathcal B_{\mathrm{diag}}$ with $\mathcal B\ge0$ and $\mathcal B_{\mathrm{diag}}\ll_{B,\varepsilon}
+M^3Q^2M^{-1}N^{3\delta}D^{\varepsilon/2}$ pointwise, we may replace $\mathbf 1_{[N,N+H]}(n)$ by
+$\phi_0((n-N)/H)$. Applying 1D Poisson summation in $n=n_0+Q_{\mathrm{adm}}m$ modulo each period
+$R$ ($\gcd(R,Q_{\mathrm{adm}})=1$) evaluates the $k=0$ frequency to
+$\frac{H\widehat\phi_0(0)}{Q_{\mathrm{adm}}}$ times the complete-period mean already bounded in
+Theorem~\ref{thm:PK3-n-avg}(ii)--(iii), and truncates non-zero dual frequencies at
+$1\le|k|\le K_{\max}(R):=\frac{Q_{\mathrm{adm}}R}{H}N^{\delta_1}$ up to $O_A(N^{-A})$.
+
+For $\mathcal M_2(D,H_D;n)$ ($R=d\sim D$), factoring $d=g_k d_{\mathrm{sf}}'d_2d_3$ with
+$g_k=\gcd(d_{\mathrm{sf}},k)$ and applying \eqref{eq:Rhat-p} on $d_{\mathrm{sf}}'$ ($p\nmid k$),
+Proposition~\ref{prop:K3-radon}(ii)--(iii) on $g_k$ ($p\mid k$), and the prime-power bounds of~(i)
+on $d_2d_3$ sums $|\widehat{\mathcal R}_d(-k\overline{Q_{\mathrm{adm}}};\allowbreak
+\overline{q_0}\mathbf h_1,\allowbreak\overline{q_0}\mathbf h_2)|$ over $d\sim D$ and
+$1\le|k|\le\frac{Q_{\mathrm{adm}}D}{H}N^{\delta_1}$ (via $k=g_kk'$ and
+$\sum_{g_k\ge1}g_k^{-3/2}<\infty$ on $\mathcal Z(\Z)$) to
+$O_\varepsilon(\frac{D}{H}(D^{1/2}H_D^4+D^{1/2}H_D^2)N^\varepsilon)
+=\allowbreak O_\varepsilon(D^2(\frac{D^{7/2}}{HN}+\frac{D^{3/2}}{HN^{1/2}})N^\varepsilon)$.
+Pointwise 2D Poisson summation modulo $q_0d$, Cauchy--Schwarz over dyadic $d\sim D_j\le N^\theta$,
+and Markov's inequality yield the all-moduli Type~I claim. Similarly, in the signed variance
+($R=[d_1,d_2]=d_0d_1'd_2'\asymp D^2/d_0$, prefactor $N/D^3$), part~(i) saves $R^{-1/2}$ on
+$p\nmid k$, summing over $d_0$, $d_1',d_2'\sim D/d_0$,
+$1\le|k|\le\frac{Q_{\mathrm{adm}}D^2}{d_0H}N^{\delta_1}$, and $|\mathbf h_j|\le H_D$ to
+$O_\varepsilon(\frac{N}{D^3}\sum_{d_0}(\frac{D}{d_0})^2\allowbreak\frac{D^2}{d_0H}\frac{d_0^{1/2}}{D}
+H_D^4N^\varepsilon)=\allowbreak O_\varepsilon(\frac{D^4}{H}N^\varepsilon)$; and in
+$\mathcal B_{\mathrm{off}}$ ($R=\frac{m_1m_2}{g_m}q$, $K_{\max}\ll\frac{M^2Q}{g_mH}N^{\delta_1}$),
+part~(i) saves $(m_1'm_2'g_mq)^{-1/2}\asymp g_m^{1/2}/(MQ^{1/2})$, summing over $g_m$,
+$m_1',m_2'\sim M/g_m$, $q\sim Q$, $k$, and $\mathbf h_1,\mathbf h_2$ to
+$O_{B,\varepsilon}(\frac{M^3Q^{3/2}H_{M,Q}^4}{H}N^\varepsilon)
+=\allowbreak O_{B,\varepsilon}(M^3Q^2\frac{D^{7/2}M^{1/2}}{HN}N^\varepsilon)$.
+
+(iii) For $V\in[\frac14,\frac13)$ ($s_0=1/V\in(3,4]$), $4V\ge1$ kills $\mathcal B_3^{(2)},\mathcal B_3^{(3)}$,
+$f_0(s_0)/V=2\log(s_0-1)$, and $(1-t)/V\le s_0-1\le3$ gives $K_V(t)=\frac{2}{1-t}$ on $[V,U]$.
+On $c(t)=\frac{U-t}{4U-g}$ ($g-3U\le V$), $\int_V^U\frac{U-t}{t(1-t)}\,dt
+=\allowbreak U\log\frac{U}{V}+(1-U)\log\frac{1-U}{1-V}$, so $\mathcal M_3^{(1)}(g;V,U)=0$ solves to
+$g(U)=4U-[U\log\frac{U}{V}+(1-U)\log\frac{1-U}{1-V}]/\log(s_0-1)$, whose derivative
+$4-\log(\frac{U(s_0-1)}{1-U})/\log(s_0-1)$ vanishes uniquely at
+$U_*=\frac{(s_0-1)^3}{(s_0-1)^3+1}$ (where $g(U_*)-3U_*<V$ holds since
+$(s_0-1)^3+1=s_0(s_0^2-3s_0+3)$ gives
+$g(U_*)=1+\frac{\log(s_0^2-3s_0+3)}{\log(s_0-1)}<3<3U_*+V$). Setting $s_0=10\theta$ gives the
+stated transcendental root, and at $s_0=\frac{11}{3}$ ($\theta=\frac{11}{30}$, $V=\frac{3}{11}$,
+$U_*=\frac{512}{539}$), $\Lambda_3^{\mathrm{HR}}(\frac{3}{11})>\frac{30}{11}\iff(\frac{49}{9})^{11}
+>(\frac83)^{19}\iff 7^{22}>2^{57}\cdot3^3$ ($3909821048582988049>\allowbreak 3891110078048108544$).
+Applying Proposition~\ref{prop:HRstar}(ii) (resp.\ Proposition~\ref{prop:wf-P3-exact}) pointwise
+to each $n\in\cA_{N,H}(n_0)$ satisfying the all-moduli Type~I bound of~(ii)(a) (with its own
+pre-sieving modulus $P_0(n)\le n^{\varepsilon/10}$, using $0\le W_0\le1$) proves~(a).
+
+For the square-prime tail in~(b), let $m=\lceil 2/\delta_0\rceil\ge2$ and split dyadic
+$P\in[P_1,N^{3/8+\varepsilon}]$ at $P_{\mathrm{cut}}:=H^{1-1/m}N^{1/(4m)-2\varepsilon}$.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Lower range $P_1\le P\le P_{\mathrm{cut}}$:} By 1D Poisson in $n$ modulo $p^2$ against
+$\phi_0((n-N)/H)$, $\sum_{n\in[N,N+H]}\sum_{p\sim P}A_{p^2}(n)\ll\frac{HN^{1/2}}{P\log P}
++\frac{H}{P^2}\sum_{p\sim P}\sum_{1\le|k|\le K}|S_{\cB}(k/p^2)|+O_A(N^{-A})$, where
+$K:=\frac{4P^2}{H}N^{\delta_1}<\frac12 p^2$ and $S_{\cB}(\alpha)=\sum_{0\le r\le N}c_r\e(\alpha r)$
+($c_r\le2r_2(576r)\ll_\varepsilon N^{\varepsilon/4}$, $\sum_r c_r\ll N^{1/2}$). For $p\mid k$
+($k=pk'$, $|k'|\le\frac{4P}{H}N^{\delta_1}$), Proposition~\ref{prop:weyl2d}
+($\tilde q\asymp p\ge P_1$) bounds $|S_{\cB}(k'/p)|\ll_\varepsilon N^{7/16+\varepsilon/4}$,
+contributing $\ll_\varepsilon N^{7/16+\varepsilon}\ll HN^{1/2-\eta_0}$. For $p\nmid k$, $2m$-th
+power H\"older over $r$ with smooth majorant $\Psi_0(r/N)\ge\mathbf 1_{[0,1]}(r/N)$ bounds
+$\sum_{p\sim P}\sum_{p\nmid k}|S_{\cB}(k/p^2)|$ by
+$N^{\frac12-\frac{1}{4m}+\varepsilon/2}(N\mathcal N_{2m}(P,K))^{1/(2m)}$, where
+$\mathcal N_{2m}(P,K)$ counts $2m$-tuples $(p_j,k_j)_{j=1}^{2m}$ with
+$|\sum_{j=1}^{2m}\epsilon_j k_j/p_j^2|\le N^{-1+\delta_1}$ ($\epsilon_j\in\{\pm1\}$). Grouping
+indices by $p_i=p_j$ into $r_0$ blocks with block sum $B_a=0$ ($s_a\ge2$, $\le PK^{s_a-1}$ choices)
+and $r_1$ blocks with $B_b\ne0$: if $r_1=0$, $\prod_{a=1}^{r_0}PK^{s_a-1}\le(PK)^m+PK^{2m-1}$;
+if $r_1=1$, $|B_1|\le 8P^2N^{-1+\delta_1}<1$ forces $B_1=0$ (impossible); if $r_1\ge2$, fixing all
+blocks except one $k_*^{(1)},k_*^{(2)}$ in two distinct non-zero blocks ($q_1\ne q_2$) restricts
+$M_{12}:=B_1q_2^2+B_2q_1^2$ to an interval of length $\ll P^4N^{-1+\delta_1}$
+($\ll(\log N)^{24}P^4N^{-1+\delta_1}$ integers since $P\ge P_1$), each determining
+$B_1\bmod q_1^2$ uniquely and hence at most one $k_*^{(1)}\in[-K,K]$ ($2K<q_1^2$), giving
+$\ll_m(PK)^{2m-2}P^6N^{-1+\delta_1}(\log N)^{24}$. Multiplying by $\frac{H}{P^2}$ yields
+$\ll_{m,\varepsilon}N^\varepsilon(H^{1/2}N^{1/2+1/(4m)}P^{-1/2}+\allowbreak
+H^{1/(2m)}P^{-1/(2m)}N^{1/2+1/(4m)}+\allowbreak H^{1/m}PN^{1/2-1/(4m)})\ll\allowbreak HN^{1/2-\eta_0}$
+on $P\in[P_1,P_{\mathrm{cut}}]$.
+\item \emph{Upper range $P_{\mathrm{cut}}<P\le N^{3/8+\varepsilon}$:} Every quadruple $(a,b,k,p)$
+with $(a,b)\in\cB(N)$, $p\sim P$, and $N\le a^4+y(b)^2+kp^2\le N+H$ ($1\le k\le 2N/P^2$, so
+$\ll N^{5/4}/P^2$ pairs $(a,k)$) satisfies $|p-h_{a,k}(b)|\le\delta_p:=C_0HPN^{-1}$, where
+$h_{a,k}(b):=\sqrt{(N-a^4-y(b)^2)/k}$ on $b\in[\frac58L_N,\frac{11}{8}L_N]$ has strictly negative
+second derivative $h_{a,k}''(b)=\allowbreak -(k(N-a^4-y^2))^{-3/2}\allowbreak[(N-a^4)(y')^2+yy''(N-a^4-y^2)]<0$
+with $|h_{a,k}''(b)|\asymp\lambda_2:=PN^{-1/2}$ ($\delta_p/\lambda_2\ll HN^{-1/2}\le1$). On any
+subinterval of length $R_0:=c_0\min(N^{1/4},\lambda_2^{-1/3},\delta_p^{-1})$, every triple of
+integer solutions $b_1<b_2<b_3$ has integer determinant
+$|(b_3-b_2)(p_2-p_1)-\allowbreak(b_2-b_1)(p_3-p_2)|\le\allowbreak C_1(\lambda_2R_0^3+\delta_p R_0)<1$,
+hence is collinear and contains $\le C_2(1+\sqrt{\delta_p/\lambda_2})=O(1)$ points. Summing over
+$\ll 1+L_N/R_0$ subintervals and $(a,k)$ gives
+$\ll\frac{N^{5/4}}{P^2}(1+N^{1/12}P^{1/3}+HPN^{-3/4})\ll\frac{N^{4/3}}{P^{5/3}}+\frac{HN^{1/2}}{P}
+\ll HN^{1/2-\eta_0}$ on $P>P_{\mathrm{cut}}$ since
+$H\ge N^{\frac{5(2m-1)}{4(8m-5)}+3\varepsilon}$
+($\frac{5(2m-1)}{4(8m-5)}=\frac{5}{16}+\frac{5}{16(8m-5)}<\frac{5}{16}+\delta_0$).
+\end{itemize}
+Partitioning $[N,N+H]$ into $\le2$ intervals of length $\le N'/2$ when $H>N/2$, summing over all
+classes $n_0\bmod Q_{\mathrm{adm}}$ with $16\nmid n_0$, and finally writing general
+$n=16^km\in[N,N+H]$ ($16\nmid m$, where $\sum_{16^k>N^{\delta_0/4}}(H/16^k+1)=o(H)$ while for
+$16^k\le N^{\delta_0/4}$ the scaled interval $[N/16^k,(N+H)/16^k]$ has length
+$H/16^k\ge(N/16^k)^{\beta+3\delta_0/4}$ and scaling $(a_0,b_0)\mapsto(2^ka_0,2^kb_0)$ at
+$\theta=\frac{11}{30}+\varepsilon$ preserves $u$ with $p\ge m^{1/10+\varepsilon/4}\ge n^{1/10}$)
+completes the proof.
+\end{proof}
+
 \begin{proposition}[General $\mu_4(\Z/\ell\Z)$-quotient amplification, switched B\'ezout-factored $q$-K3 pencil, and two-regime dual conductor barrier for individual $n$]\label{prop:switched-K3-amp}
 Keep the hypotheses of Propositions~\ref{prop:comp-K3} and~\ref{prop:prog-K3-P3} for an
 individual $n\ge1$ ($16\nmid n$, $L=n^{1/4}$, $D=MQ=n^{1/3+\delta}\in[8L,n^{1/2})$,
@@ -5859,6 +6990,148 @@ the $m_1=m_2$ diagonal contributes
 $(H^4/Q)(L^2/Q+Q^{1/2})L^2Mn^\varepsilon=M^5Q^2(1+Q^{3/2}n^{-1/2})n^\varepsilon$ (using
 $H^4n/Q^2=M^4Q^2$), while $(Q(\mathbf x)-576n)/k\equiv r\pmod\ell$ fixes $Q(\mathbf x)\bmod |k|\ell$
 of modulus $|k|\ell\asymp(n/Q)(M^2/g)=\frac{nM^3}{Dg}>n^{1/2}$.
+\end{proof}
+
+\begin{proposition}[Anisotropic Type~I distribution law, inside-$\mathbf h$ switched diagonal threshold, Pl\"ucker degree-$12$ $\mu_4$-descended radial slice sheaf, and conditional P\'olya--Vinogradov-beating $P_3$ bridge]\label{prop:aniso-plucker-radial}
+Let $n\ge1$ be large with $16\nmid n$ and $L=n^{1/4}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Anisotropic Type~I level and switched $q$-K3 pencil regimes.)} On any shifted
+admissible sub-rectangle $\cB_{\eta_a,\eta_b}\subset\cB$ of sides $L_a\asymp n^{1/4-\eta_a}$ and
+$L_b\asymp n^{1/4-\eta_b}$ ($0\le\eta_a,\eta_b<\frac14$, $X_{\eta_a,\eta_b}\asymp L_aL_b
+\asymp n^{1/2-\eta_a-\eta_b}$; equivalently $a^2\sim n^{1/2-\tilde\eta_a}$,
+$b^2\sim n^{1/2-\tilde\eta_b}$ with $\tilde\eta_j:=2\eta_j\in[0,\frac12)$,
+$0\le\tilde\eta_a+\tilde\eta_b<1$), one has uniformly for $1\le D\le n$
+\[
+\sum_{\substack{d\le D\\ (d,q_0)=1}}\big|A_d-X_{\eta_a,\eta_b}g(d)\big|
+\ll_\varepsilon n^{\varepsilon/2}\Big(D^{3/2}+(L_a+L_b)D^{1/2}\Big),
+\]
+giving exact all-moduli Type~I level
+$\theta(\eta_a,\eta_b)=\min(\frac{1-2\eta_a-2\eta_b}{3},\allowbreak\frac12-2\max(\eta_a,\eta_b))
+=\allowbreak\min(\frac{1-\tilde\eta_a-\tilde\eta_b}{3},\allowbreak\frac12-\max(\tilde\eta_a,\tilde\eta_b))\le\frac13$.
+In Proposition~\ref{prop:switched-K3-amp}(ii)--(iii): \textup{(a)} taking $\eta_a>\eta_b=0$
+($L_a<L_b=L$) sets $X_a=\min(Q,L_a)$, $X_b=\min(Q,L_b)$ and splits $Q=L$ into $Q=L_a$ and
+$Q=L_b$, yet on $L_a<Q\le L_b$ the switched $m_1=m_2$ diagonal is $\gg M^3Q^3/L_a>M^3Q^2$; and
+\textup{(b)} on the isotropic box ($M<L/2$, $H=MQ/L<Q/2$), keeping
+$\sum_{0<|\mathbf h|_\infty\le H}\Phi(\mathbf h/H)$ inside $\mathcal A_{\mathcal M}$ at $X_0=q$
+reduces the switched $m_1=m_2$ diagonal to $O_\varepsilon(MQ^2H^2+MQ^{3/2+\varepsilon}H^4)$,
+preserving the Regime~A/B boundary $Q=L$ ($M=H$, $MQ^2H^2/(M^3Q^2)=(Q/L)^2$) while lowering the
+Regime~A threshold from $M\ge H^2=n^{1/6+2\delta}$ to $M\ge n^{1/9+7\delta/3+2\varepsilon}$
+($<D^{1/2}$ for $\delta<\frac{1}{33}$, though $\ell=[m_1,m_2]\asymp M^2>Q$ persists).
+\item \emph{(Pl\"ucker degree-$12$ dual geometry and $\mu_4$-descended rank-$12$ radial slice sheaf.)}
+Let $p\nmid q_0n$ be prime. The dual curve $\overline C_n^\vee\subset(\mathbb P^2)^\vee$ has degree
+$4\cdot3=12$, with $4$ hyperflex asymptote tangents at $c=0$ ($Q(-h_2,h_1)=0$, $\delta=3$), $16$
+affine flex tangents ($4$ projective directions cut out by
+$F_{\mathrm{fold}}(h_1,h_2)=\allowbreak 2308(h_1^4-2244674h_1^2h_2^2+577h_2^4)=\allowbreak
+577\,\mathrm{disc}_s(h_1s^3+h_2s^2-h_1s-577h_2)=0$, coalescing into $8$ affine hyperflexes over
+$\F_{p^2}$ when $p\in\{11,59\}$), and $24$ proper bitangents ($6$ projective directions including
+$[1:0],[0:1]$). For every $\mathbf h=(h_1,h_2)\in U(\F_p)$ outside these $\le10$ flex/bitangent
+directions, $\pi_{\mathbf h}:\overline C_n\to\mathbb P^1_t$, $[a:b:c]\mapsto[h_1a+h_2b:c]$, has
+$12$ simple branch points arranged in three free $\mu_4(\overline{\F}_p)$-orbits
+$\{\pm t_j,\pm it_j\}_{j=1}^3\subset\overline{\F}_p^\times$, and the radial pullback
+$\mathcal K_{\mathbf h,n}:=\iota_{\mathbf h}^*\mathcal F$ on $\mathbb G_{m,u,\F_p}$ (Frobenius
+trace $-K_p(u\mathbf h;n)=-p^{-1/2}\widehat N_p(u\mathbf h;n)$) is lisse of rank $12$, pure of
+weight $0$, tame at $u=0$ ($\mathrm{Swan}_0=0$, $\dim\mathcal K_{\mathbf h,n}^{I_0}=9$), totally
+wild of slope $1$ at $u=\infty$ ($\mathrm{Swan}_\infty=12$, so
+$|\sum_{u\in\F_p^\times}\psi(u)K_p(u\mathbf h;n)|\le12\sqrt p$ for every $\psi\bmod p$),
+canonically isomorphic over $\F_p$ to $\rho_4^*\mathcal N_{\mathbf h,n}^{(0)}$ along
+$\rho_4(u)=u^4$ ($\mathrm{Swan}_\infty(\mathcal N_{\mathbf h,n}^{(0)})=3$, all slopes $\frac14$,
+$K_p(u\mathbf h;n)=K_p(\mathbf h;nu^4)$), and descends on $\mathbb G_{m,\F_p}$ along
+$v=u^{d_p}$ ($d_p:=\gcd(4,p-1)\in\{2,4\}$) to a lisse rank-$12$ sheaf of
+$\mathrm{Swan}_\infty=12/d_p\in\{3,6\}$.
+\item \emph{(Conditional P\'olya--Vinogradov-beating short-sum bridge to individual-$n$ $P_3$.)}
+Let $\delta\in(\delta_{\mathrm{WF}},\frac{1}{36})$,
+$M\in[n^{3\delta+2\varepsilon},n^{4\delta+3\varepsilon}]$, and
+$Q\in[\frac{n^{1/3-\varepsilon}}{2M},\frac{2n^{1/3+\delta}}{M}]$ ($D=MQ$, $H=D/L$). Reversing
+Cauchy--Schwarz in Proposition~\ref{prop:comp-K3} to sum over $m\sim M$ outside gives
+$q_1=q_2$ diagonal $\widetilde{\mathcal B}_{\mathrm{diag}}(Q,M;H)\ll_\varepsilon
+M^2Q^3\cdot n^{7\delta-1/3+5\varepsilon}\ll M^2Q^3n^{-2\varepsilon}$ unconditionally, while every
+off-diagonal pair $q_1\ne q_2\sim Q$ has radial modulus $\tilde\ell:=[q_1,q_2]\ge5Q$ satisfying
+$M\le n^{4\delta+3\varepsilon}<Q^{1/2}\le\tilde\ell^{1/2}$. If the below-P\'olya--Vinogradov radial
+short sums
+\[
+\sum_{\substack{m\sim M\\ (m,q_0\tilde\ell)=1}}
+K_{q_1}(\overline{m}_{q_1}\mathbf h_1)K_{q_2}(\overline{m}_{q_2}\mathbf h_2)\,
+K_m(\overline{q_1}_m\mathbf h_1)K_m(\overline{q_2}_m\mathbf h_2)\qquad(M<\tilde\ell^{1/2})
+\]
+save $n^{3\delta+3\varepsilon}$ over $O(M)$ (or equivalently $\mathcal S_r$ on
+$(\Z/\ell\Z)^\times$ for $Q<\ell^{1/2}$ in Regime~A and
+$\mathrm{PK3}(\delta;n^{3\delta+2\varepsilon},n^{4\delta+3\varepsilon})$ holds), and if the
+residual proper quasi-prime window $5\le d_-<n^{3\delta+2\varepsilon}$,
+$n^{1/3-\varepsilon}/d_-<p\le n^{1/3-\varepsilon}$ at $\delta>\delta_{\mathrm{NP}}=0.01871915\ldots$
+(resp.\ $1\le d_-<n^{3\delta+2\varepsilon}$, $p\le D^U$ at $\delta>\delta_{\mathrm{WF}}$)
+satisfies signed remainder cancellation, then every sufficiently large $n$ ($16\nmid n$) satisfies
+Proposition~\ref{prop:HRstar}(ii) with $x=a^2>0,y>0$ (and $\Omega(u)\le3$ whenever
+$\sum_{P_1<p\le\min(n^{3/8+\varepsilon},D^U)}A_{p^2}
+=o(\frac{\sqrt n}{(\log n)(\log\log n)^3})$; \texttt{radial\_p3\_short\_chk.c}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Repeating the additive-character proof of Theorem~\ref{thm:T} with
+$\min(L_a,d/|h'|)\min(L_b,d/|k'|)$ replaces $\frac{dL\log(2d)}{G}$ (arising from $h'=0$, $k'=0$,
+and $U\asymp V$) by $\frac{d(L_a+L_b)\log(2d)}{G}$, yielding the stated all-moduli bound and
+comparing $D^{3/2}$ and $\max(L_a,L_b)D^{1/2}$ against $L_aL_b$ to obtain $\theta(\eta_a,\eta_b)$.
+In Proposition~\ref{prop:switched-K3-amp}(ii), anisotropic cutoffs $W(x_1/X_a,x_2/X_b)$ have
+non-oscillatory archimedean phase $|\frac{h_1x_1+h_2x_2}{mq}|\ll1$ ($|h_1|\le D/L_a$,
+$|h_2|\le D/L_b$) and bounded dual spread at $X_a=\min(Q,L_a)$, $X_b=\min(Q,L_b)$; on
+$L_a<Q\le L_b$, $(H_a/H_{0,a})=M$ sub-boxes in $h_1$ and
+$\sum_{q\sim Q}N_q(L_a,Q)\gg L_aQ/(\log\log n)$ give switched diagonal
+$\gg\frac{M^2Q^3}{L_a^2Q^2}\cdot Q\cdot L_aQM=M^3Q^3/L_a$. Keeping
+$\sum_{0<|\mathbf h|_\infty\le H}\Phi(\mathbf h/H)$ inside $\mathcal A_{\mathcal M}$ against
+Proposition~\ref{prop:K3-reciprocity}(i)'s partition of unity $W_0(\mathbf x/q)$ ($X_0=q$,
+$\sum_{\mathbf x}W_0(\mathbf x/q)\e_q(\mathbf v\cdot\mathbf x)=\widehat N_q(\mathbf v)$) and
+applying Cauchy--Schwarz over $\mathbf x\in C_n(\Z/q\Z)$ expands the $m_1=m_2=m$ diagonal to
+\[
+\sum_{q\sim Q}\sum_{\substack{m\sim M\\ (m,q)=1}}|\alpha_m|^2
+\sum_{\mathbf h_1,\mathbf h_2}\Phi_1\overline{\Phi_2}
+K_m(\overline{q}_m\mathbf h_1)K_m(\overline{q}_m\mathbf h_2)
+\widehat N_q\big(\overline{m}_q(\mathbf h_1-\mathbf h_2)\big).
+\]
+Since $H<q/2$ for $M<L/2$, $\mathbf h_1\equiv\mathbf h_2\pmod q\iff\mathbf h_1=\mathbf h_2$
+(contributing $O(MQ^2H^2)$), while $\mathbf h_1\ne\mathbf h_2$ contributes
+$O_\varepsilon(MQ^{3/2+\varepsilon}H^4)$ by Lemma~\ref{lem:Npr-all}, which is
+$O_\varepsilon(M^3Q^2n^{-\varepsilon})$ iff $M\ge\max(H,D^{7/3}n^{-2/3})n^{2\varepsilon}
+=\allowbreak n^{1/9+7\delta/3+2\varepsilon}$.
+
+(ii) On $\overline C_n:F(a,b,c)=Q(a,b)-576nc^4=0$ ($p\nmid q_0n$),
+$\det\mathrm{Hess}(F)=-6912\cdot48n\,c^2(b^4-1730a^2b^2+577a^4)$ vanishes to order $2$ at each
+$P_i=[1:\xi_i:0]\in\overline C_n\cap\{c=0\}$ ($Q(1,\xi_i)=0$, where
+$T_{P_i}\overline C_n=\{b=\xi_i a\}$ satisfies $I_{P_i}(\overline C_n,T_{P_i})=4$, giving $4$
+hyperflexes of dual $\delta=3$) and cuts out $16$ affine flexes ($c\ne0$, $I_P=3$ for
+$p\notin\{11,59\}$ and $8$ affine hyperflexes over $\F_{p^2}$ for $p\in\{11,59\}$ by
+Lemma~\ref{lem:deligne2d}(i)). A parallel line $h_1a+h_2b=tc$ ($t\in\mathbb P^1$) is tangent at
+$[a:b:1]$ iff $s=b/a$ solves $h_1s^3+h_2s^2-h_1s-577h_2=0$, whose discriminant in $s$ equals
+$4(h_1^4-2244674h_1^2h_2^2+577h_2^4)=\frac{1}{577}F_{\mathrm{fold}}(h_1,h_2)$ ($4$ projective
+flex rays); Pl\"ucker's genus formula $\frac{11\cdot10}{2}-3=52=4\cdot3+16\cdot1+24\cdot1$ gives
+$24$ proper bitangents ($\le6$ projective rays under the $\mu_4$-action
+$\tau_4([a:b:c])=[ia:ib:c]$, which fixes $\nabla Q$ projectively). For $\mathbf h\in U(\F_p)$ off
+these $\le10$ rays, biduality ($p\ge5>4$) ensures the pencil
+$\mathcal L_{\mathbf h}=\{[h_1:h_2:-t]\}$ meets $\overline C_n^\vee$ transversely in $12$ simple
+critical values $S_{\mathbf h,n}\subset\overline{\F}_p^\times$ ($0\notin S_{\mathbf h,n}$ by
+Euler's identity $4Q=4\cdot576n\ne0$). Since $\pi_{\mathbf h}\circ\tau_4=[i]\circ\pi_{\mathbf h}$,
+$\mu_4(\overline{\F}_p)$ acts freely on $S_{\mathbf h,n}$, partitioning it into $3$ orbits
+$\{\pm t_j,\pm it_j\}_{j=1}^3$. By Theorem~\ref{thm:monodromy}(i) and Laumon's local Fourier
+transform \cite[Th\'eor\`eme~2.4.3(i)--(iii)]{Laumon87}, $\mathcal K_{\mathbf h,n}$ is lisse of
+rank $12$, pure of weight $0$, with $\mathrm{Swan}_0=0$ ($\dim\mathcal K_{\mathbf h,n}^{I_0}=9$)
+and $\mathrm{Swan}_\infty=12$ (all slopes $1$); twisting by any tame Kummer sheaf
+$\mathcal L_\psi$ keeps all $\infty$-slopes $1>0$, giving $H^0_c=H^2_c=0$, $\dim H^1_c=12$, and
+$|\sum_{u\in\F_p^\times}\psi(u)K_p(u\mathbf h;n)|\le12\sqrt p$ by Deligne. Finally, the
+$\F_p$-isomorphism $((a,b),u)\mapsto((ua,ub),u)$ identifies $C_n\times\mathbb G_{m,u}$ with the
+pullback along $\rho_4(u)=u^4$ of $\{Q(x,y)=576nw\}\to\mathbb G_{m,w}$ with phase
+$\mathbf h\cdot(x,y)$, yielding $\mathcal K_{\mathbf h,n}\simeq\rho_4^*\mathcal N_{\mathbf h,n}^{(0)}$
+($\mathrm{Swan}_\infty=12/4=3$) and free $\mu_{d_p}(\F_p)$-quotient descent along $v=u^{d_p}$.
+
+(iii) Applying Cauchy--Schwarz over $m\sim M$ after 2D Poisson summation modulo $q_0mq$ bounds
+$\big|\sum_{m\sim M,\,q\sim Q,\,(m,q)=1}\alpha_m\beta_q r_{mq}^{(W)}\big|^2$ by
+$\ll\frac{n}{M^2Q^3}(\widetilde{\mathcal B}_{\mathrm{diag}}+\widetilde{\mathcal B}_{\mathrm{off}})$,
+where $\widetilde{\mathcal B}_{\mathrm{diag}}\ll_\varepsilon MQH^4n^{\varepsilon/2}
+=M^2Q^3(n^{3\delta}/Q)n^{\varepsilon/2}\ll M^2Q^3n^{7\delta-1/3+5\varepsilon}\ll M^2Q^3n^{-2\varepsilon}$
+since $Q\ge\frac12 n^{1/3-4\delta-4\varepsilon}$ and $\delta<\frac{1}{36}<\frac{1}{21}$, while $q_1\ne q_2\sim Q$
+coprime to $q_0$ satisfies $\tilde\ell=[q_1,q_2]\ge5Q$, so $\tilde\ell^{1/2}>Q^{1/2}\ge
+\frac{1}{\sqrt2}n^{1/6-2\delta-2\varepsilon}>n^{4\delta+3\varepsilon}\ge M$. Saving $n^{3\delta+3\varepsilon}$
+over $O(M)$ in the inner $m$-sum bounds $\widetilde{\mathcal B}_{\mathrm{off}}\ll M^2Q^3n^{-2\varepsilon}$,
+and Propositions~\ref{prop:prog-K3-P3}(ii)(b), \ref{prop:wf-P3-exact}(ii), and~\ref{prop:HRstar}(ii)
+yield the $P_3$ conclusion on the strict-positivity box.
 \end{proof}
 
 %======================================================================
@@ -6737,21 +8010,26 @@ non-negative and strictly positive), \texttt{horiz.c}, \texttt{vert.c} (monodrom
 positivity),
 \texttt{consts.c}, \texttt{sieve\_chk.c}, \texttt{p4\_sieve\_chk.c},
 \texttt{p3\_k3\_q\_vdc\_chk.c}, \texttt{pk3\_wf\_p3\_chk.c},
+\texttt{radial\_p3\_short\_chk.c},
 \texttt{sing\_chk.c}, \texttt{full\_sing\_chk.c}, \texttt{circle\_exp\_chk.c},
 \texttt{deligne\_23\_chk.c}, \texttt{k3\_35\_chk.c}, \texttt{sparse\_add\_chk.c},
 \texttt{thin\_shell\_sparse\_chk.c}, \texttt{square\_kloosterman\_chk.c},
-\texttt{almost\_prime\_sq\_h1\_chk.c}, \texttt{ray12\_circle\_chk.c},
-\texttt{tworay\_compression\_chk.c}
+\texttt{almost\_prime\_sq\_h1\_chk.c}, \texttt{p2\_sq\_o7\_monodromy\_chk.c},
+\texttt{ray12\_circle\_chk.c},
+\texttt{tworay\_compression\_chk.c}, \texttt{ultrasmall\_x\_slice\_chk.c}
 (constants, half-dimensional and weighted $P_4$/$P_3$ sieve checks with radical and
 plastic-constant roots, composite $q$-van der Corput, progression K3 dichotomy, exact
-dilogarithm well-factorable $P_3$ thresholds, $n$-averaged $\mathrm{PK3}$, and switched $q$-K3
-amplification checks, local and full ramified singular-series checks, bilinear circle-method
+dilogarithm well-factorable $P_3$ thresholds, $n$-averaged $\mathrm{PK3}$, switched $q$-K3
+amplification, Fourier-completed short-interval $P_3$ below $N^{1/3}$, anisotropic Type~I
+box laws, and Pl\"ucker degree-$12$ $\mu_4$-descended radial-sheaf checks, local and full
+ramified singular-series checks, bilinear circle-method
 checks, $A_2$ stationary-phase checks, K3 Radon $O(N^{3/5+\varepsilon})$ correlation checks,
 sparse-additive Waring--Goldbach--Sun checks, Baker--Harman--Pintz/$P_2$ thin-shell and
 sparse-target checks, univariate-square positive-density, H\"older--Landreau, double-modulus
-Sali\'e, squarefree $P_3$-square, $O(M^{5/16})$ gap, and orthogonal rank-$7$ $H^1$-primitive
-sheaf checks, and minimal two-ray and single-ray $O(N^{3/4+\varepsilon})$ compression and
-Hasse-obstruction checks),
+Sali\'e, squarefree $P_3$-square and $P_2$-square, $O(M^{5/16})$ gap, and exact
+$\mathrm{O}_7$/$\mathrm{SO}_6$ geometric monodromy checks for the rank-$7$ $H^1$-primitive
+sheaf, and minimal two-ray, single-ray, bounded $x\in\{1,4\}$, and continuous ultra-small-$x$
+compression and Hasse-obstruction checks),
 \texttt{salie\_id.c}, \texttt{kprod\_chk.c}, \texttt{kl112.c}, \texttt{bt\_star.c},
 \texttt{rolerev\_chk.c}, \texttt{hrstar\_var\_chk.c}, \texttt{tensor\_monodromy\_chk.c},
 \texttt{allmod\_jac\_chk.c}, \texttt{dispersion\_vdc\_chk.c},
@@ -6771,10 +8049,13 @@ unwinding, $p$-adic Hilbert-filtration determinants, and symmetric $4$-tensor ra
 companion formal verification package in Lean~4 (\texttt{v4.37.1}) with Mathlib4
 (\texttt{lean/} and \texttt{FormalProofs.lean}, with zero \texttt{sorry}s and zero custom
 axioms) provides an end-to-end machine-checked verification across Sections~1--12: unconditional
-proofs of Legendre's three-square theorem, Fermat's $X^4-Y^4\ne Z^2$ and the ``Why~$24$?''
-Diophantine/Baker--Davenport reductions, five-square and single-condition theorems, two-ray and
-single-ray pre-sieving and universal single-ray Hasse failures, plastic-constant $P_4$ LP
-optimality, H\"older--Landreau truncated divisor majorants, finite-field
+proofs of Legendre's three-square theorem, Fermat's $X^4-Y^4\ne Z^2$ and the complete
+zero-hypothesis ``Why~$24$?'' elementary $2$-descent and Baker--Davenport certificate,
+five-square and single-condition theorems, two-ray, single-ray, and bounded $x\in\{1,4\}$
+pre-sieving, $2$-adic local towers, and Hasse-failure families, zero-fixed-divisor $P_2$-square
+branches and polar-branch Heron/$G_2$ polynomial identities, Pl\"ucker inflection/$A_2$-fold
+identities and rational $7^{22}>2^{57}\cdot3^3$ short-interval $P_3$ certificates,
+plastic-constant $P_4$ LP optimality, H\"older--Landreau truncated divisor majorants, finite-field
 $\mathrm{Kl}_{1,1,2}$ Plancherel/Legendre-curve and Mellin cubic-Gauss factorizations, and
 formal deduction chains for all main density, almost-prime, circle-method, sparse-additive, and
 critical-level conditional theorems (see \texttt{lean/README.md}).
@@ -6815,6 +8096,7 @@ critical-level conditional theorems (see \texttt{lean/README.md}).
 \bibitem{Hooley67} C.~Hooley, On binary cubic forms, \emph{J. Reine Angew. Math.} \textbf{226} (1967), 30--87.
 \bibitem{Huxley} M.~N.~Huxley, On the difference between consecutive primes, \emph{Invent. Math.} \textbf{15} (1972), 164--170.
 \bibitem{Iw76} H.~Iwaniec, The half dimensional sieve, \emph{Acta Arith.} \textbf{29} (1976), 69--95.
+\bibitem{Iwaniec78} H.~Iwaniec, Almost-primes represented by quadratic polynomials, \emph{Invent. Math.} \textbf{47} (1978), 171--188.
 \bibitem{Iw97} H.~Iwaniec, \emph{Topics in Classical Automorphic Forms}, Grad. Stud. Math. 17, Amer. Math. Soc., Providence, RI, 1997.
 \bibitem{IK04} H.~Iwaniec, E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. 53, Amer. Math. Soc., Providence, RI, 2004.
 \bibitem{IL81} H.~Iwaniec, M.~Laborde, $P_2$ in short intervals, \emph{Ann. Inst. Fourier (Grenoble)} \textbf{31} (1981), no.~4, 37--56.
@@ -6825,6 +8107,8 @@ critical-level conditional theorems (see \texttt{lean/README.md}).
 \bibitem{Landreau89} B.~Landreau, A new proof of a theorem of van der Corput, \emph{Bull. London Math. Soc.} \textbf{21} (1989), 366--368.
 \bibitem{Laumon81} G.~Laumon, Semi-continuit\'e du conducteur de Swan (d'apr\`es P.~Deligne), in \emph{Caract\'eristique d'Euler--Poincar\'e}, Ast\'erisque \textbf{82--83}, Soc. Math. France, Paris, 1981, 173--219.
 \bibitem{Laumon87} G.~Laumon, Transformation de Fourier, constantes d'\'equations fonctionnelles et conjecture de Weil, \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{65} (1987), 131--210.
+\bibitem{LO12} R.~J.~Lemke Oliver, Almost-primes represented by quadratic polynomials, \emph{Acta Arith.} \textbf{151} (2012), 241--261.
+\bibitem{Lindsey71} J.~H.~Lindsey,~II, Finite linear groups of degree six, \emph{Canad. J. Math.} \textbf{23} (1971), 771--790.
 \bibitem{MRT} A.~Machiavelo, R.~Reis, N.~Tsopanidis, Report on Zhi-Wei Sun's $1$-$3$-$5$ conjecture and some of its refinements, \emph{J. Number Theory} \textbf{222} (2021), 21--29.
 \bibitem{MT} A.~Machiavelo, N.~Tsopanidis, Zhi-Wei Sun's $1$-$3$-$5$ conjecture and variations, \emph{J. Number Theory} \textbf{222} (2021), 1--20.
 \bibitem{Matveev} E.~M.~Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.~II, \emph{Izv. Math.} \textbf{64} (2000), 1217--1269.
@@ -6836,10 +8120,12 @@ critical-level conditional theorems (see \texttt{lean/README.md}).
 \bibitem{RW01} J.~Rivat, J.~Wu, Prime numbers of the form $[n^c]$, \emph{Glasg. Math. J.} \textbf{43} (2001), 237--254.
 \bibitem{Sardari} N.~T.~Sardari, Optimal strong approximation for quadratic forms, \emph{Duke Math. J.} \textbf{168} (2019), 1887--1927.
 \bibitem{Silverman} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Grad. Texts in Math. 106, Springer, New York, 2009.
+\bibitem{Steinberg68} R.~Steinberg, \emph{Endomorphisms of Linear Algebraic Groups}, Mem. Amer. Math. Soc. 80, Amer. Math. Soc., Providence, RI, 1968.
 \bibitem{Sun17} Z.-W.~Sun, Refining Lagrange's four-square theorem, \emph{J. Number Theory} \textbf{175} (2017), 167--190.
 \bibitem{Sun19} Z.-W.~Sun, Restricted sums of four squares, \emph{Int. J. Number Theory} \textbf{15} (2019), 1863--1893.
 \bibitem{Tao16} T.~Tao, A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound, \emph{What's new} (research blog), May 2016.
 \bibitem{Vaughan} R.~C.~Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge Tracts in Math. 125, Cambridge Univ. Press, 1997.
+\bibitem{Wales70} D.~B.~Wales, Finite linear groups of degree seven.~II, \emph{Pacific J. Math.} \textbf{34} (1970), 207--235 (Part~I in \emph{Canad. J. Math.} \textbf{21} (1969), 1042--1056).
 \bibitem{Weil48} A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}, Actualit\'es Sci. Ind. 1041, Hermann, Paris, 1948.
 \bibitem{Weil64} A.~Weil, Sur certains groupes d'op\'erateurs unitaires, \emph{Acta Math.} \textbf{111} (1964), 143--211.
 \bibitem{Wu10} J.~Wu, Almost primes in short intervals, \emph{Sci. China Math.} \textbf{53} (2010), 2511--2524.

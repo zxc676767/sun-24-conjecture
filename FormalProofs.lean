@@ -752,6 +752,191 @@ theorem wu_p2_thin_shell_witness_core :
     by decide, by decide, by decide, by decide,
     ⟨1, rfl⟩, ⟨5, rfl⟩, rfl, rfl⟩
 
+/-! ## Short-Interval `P_3` Sieve Certificate (`7^22 > 2^57 * 3^3`), Plücker Flexes, & Reference Box -/
+
+def foldA (h1 h2 : Int) : Int :=
+  1731 * (h1 * h1) + 577 * (h2 * h2)
+
+def foldB (h1 h2 : Int) : Int :=
+  5189 * (h1 * h1) - (h2 * h2)
+
+def foldQuartic (h1 h2 : Int) : Int :=
+  let A := foldA h1 h2
+  let B := foldB h1 h2
+  A * A - 1730 * (A * B) + 577 * (B * B)
+
+def pluckerFlexQuartic (h1 h2 : Int) : Int :=
+  let u := h1 * h1
+  let v := h2 * h2
+  u * u - 2244674 * (u * v) + 577 * (v * v)
+
+def pluckerCubicDisc (h1 h2 : Int) : Int :=
+  let a3 := h1
+  let a2 := h2
+  let a1 := -h1
+  let a0 := -577 * h2
+  (a2 * a2) * (a1 * a1) - 4 * a3 * (a1 * a1 * a1) - 4 * (a2 * a2 * a2) * a0
+    - 27 * (a3 * a3) * (a0 * a0) + 18 * a3 * a2 * a1 * a0
+
+private theorem int_mul_pair_core (c d x y : Int) :
+    (c * x) * (d * y) = (c * d) * (x * y) := by
+  calc
+    (c * x) * (d * y) = c * (x * (d * y)) := Int.mul_assoc c x (d * y)
+    _ = c * ((x * d) * y) := by rw [← Int.mul_assoc x d y]
+    _ = c * ((d * x) * y) := by rw [Int.mul_comm x d]
+    _ = c * (d * (x * y)) := by rw [Int.mul_assoc d x y]
+    _ = (c * d) * (x * y) := (Int.mul_assoc c d (x * y)).symm
+
+private theorem nat_mul_pair_core (c d x y : Nat) :
+    (c * x) * (d * y) = (c * d) * (x * y) := by
+  calc
+    (c * x) * (d * y) = c * (x * (d * y)) := Nat.mul_assoc c x (d * y)
+    _ = c * ((x * d) * y) := by rw [← Nat.mul_assoc x d y]
+    _ = c * ((d * x) * y) := by rw [Nat.mul_comm x d]
+    _ = c * (d * (x * y)) := by rw [Nat.mul_assoc d x y]
+    _ = (c * d) * (x * y) := (Nat.mul_assoc c d (x * y)).symm
+
+private theorem int_ring_2var_biquad_core (u v : Int) :
+    (1731 * u + 577 * v) * (1731 * u + 577 * v)
+      - 1730 * ((1731 * u + 577 * v) * (5189 * u - v))
+      + 577 * ((5189 * u - v) * (5189 * u - v))
+    = 2308 * (u * u - 2244674 * (u * v) + 577 * (v * v)) := by
+  have expand_sq1 :
+      (1731 * u + 577 * v) * (1731 * u + 577 * v)
+        = 2996361 * (u * u) + 1997574 * (u * v) + 332929 * (v * v) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add,
+        int_mul_pair_core 1731 1731 u u, int_mul_pair_core 1731 577 u v,
+        int_mul_pair_core 577 1731 v u, int_mul_pair_core 577 577 v v, Int.mul_comm v u]
+    omega
+  have expand_cross :
+      (1731 * u + 577 * v) * (5189 * u - v)
+        = 8982159 * (u * u) + 2992322 * (u * v) - 577 * (v * v) := by
+    rw [Int.add_mul, Int.mul_sub, Int.mul_sub,
+        int_mul_pair_core 1731 5189 u u, Int.mul_assoc 1731 u v,
+        int_mul_pair_core 577 5189 v u, Int.mul_assoc 577 v v, Int.mul_comm v u]
+    omega
+  have expand_sq2 :
+      (5189 * u - v) * (5189 * u - v)
+        = 26925721 * (u * u) - 10378 * (u * v) + (v * v) := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub,
+        int_mul_pair_core 5189 5189 u u, Int.mul_assoc 5189 u v,
+        Int.mul_comm v (5189 * u), Int.mul_assoc 5189 u v]
+    omega
+  rw [expand_sq1, expand_cross, expand_sq2]
+  omega
+
+theorem foldQuartic_eq_pluckerFlex (h1 h2 : Int) :
+    foldQuartic h1 h2 = 2308 * pluckerFlexQuartic h1 h2 := by
+  unfold foldQuartic foldA foldB pluckerFlexQuartic
+  exact int_ring_2var_biquad_core (h1 * h1) (h2 * h2)
+
+theorem pluckerCubicDisc_eq_four_flex (h1 h2 : Int) :
+    pluckerCubicDisc h1 h2 = 4 * pluckerFlexQuartic h1 h2 := by
+  unfold pluckerCubicDisc pluckerFlexQuartic
+  let u : Int := h1 * h1
+  let v : Int := h2 * h2
+  have t1 : (h2 * h2) * ((-h1) * (-h1)) = u * v := by
+    rw [Int.neg_mul_neg, Int.mul_comm v u]
+  have t2 : 4 * h1 * ((-h1) * (-h1) * (-h1)) = -4 * (u * u) := by
+    have hneg : (-h1) * (-h1) * (-h1) = -(u * h1) := by
+      rw [Int.neg_mul_neg]
+      exact Int.mul_neg u h1
+    rw [hneg, Int.mul_neg, Int.mul_assoc 4 h1 (u * h1), Int.mul_comm h1 (u * h1),
+        Int.mul_assoc u h1 h1, Int.neg_mul]
+  have t3 : 4 * (h2 * h2 * h2) * (-577 * h2) = -2308 * (v * v) := by
+    have h2_4 : (h2 * h2 * h2) * h2 = v * v := Int.mul_assoc v h2 h2
+    calc
+      4 * (h2 * h2 * h2) * (-577 * h2)
+          = (4 * (h2 * h2 * h2)) * ((-577) * h2) := rfl
+      _ = (4 * (-577)) * ((h2 * h2 * h2) * h2) := int_mul_pair_core 4 (-577) (h2 * h2 * h2) h2
+      _ = -2308 * (v * v) := by rw [h2_4]; rfl
+  have t4 : 27 * (h1 * h1) * ((-577 * h2) * (-577 * h2)) = 8989083 * (u * v) := by
+    have hsq : (-577 * h2) * (-577 * h2) = 332929 * v := int_mul_pair_core (-577) (-577) h2 h2
+    rw [hsq]
+    exact int_mul_pair_core 27 332929 u v
+  have t5 : 18 * h1 * h2 * (-h1) * (-577 * h2) = 10386 * (u * v) := by
+    calc
+      18 * h1 * h2 * (-h1) * (-577 * h2)
+          = ((18 * h1) * (-1 * h1)) * ((1 * h2) * (-577 * h2)) := by
+              have a1 : (-h1) = (-1) * h1 := by omega
+              have a2 : h2 = 1 * h2 := by omega
+              rw [a1]
+              calc
+                18 * h1 * h2 * (-1 * h1) * (-577 * h2)
+                    = ((18 * h1) * (1 * h2)) * ((-1 * h1) * (-577 * h2)) := by
+                        rw [← a2, Int.mul_assoc (18 * h1 * h2) (-1 * h1) (-577 * h2),
+                            Int.mul_assoc (18 * h1) h2 _]
+                _ = ((18 * h1) * (-1 * h1)) * ((1 * h2) * (-577 * h2)) :=
+                      int_mul_pair_core (18 * h1) (-1 * h1) (1 * h2) (-577 * h2)
+      _ = (-18 * u) * (-577 * v) := by
+            rw [int_mul_pair_core 18 (-1) h1 h1, int_mul_pair_core 1 (-577) h2 h2]
+            rfl
+      _ = 10386 * (u * v) := int_mul_pair_core (-18) (-577) u v
+  change (h2 * h2) * ((-h1) * (-h1)) - 4 * h1 * ((-h1) * (-h1) * (-h1))
+    - 4 * (h2 * h2 * h2) * (-577 * h2) - 27 * (h1 * h1) * ((-577 * h2) * (-577 * h2))
+    + 18 * h1 * h2 * (-h1) * (-577 * h2) = 4 * (u * u - 2244674 * (u * v) + 577 * (v * v))
+  rw [t1, t2, t3, t4, t5]
+  omega
+
+theorem foldQuartic_eq_577_disc (h1 h2 : Int) :
+    foldQuartic h1 h2 = 577 * pluckerCubicDisc h1 h2 := by
+  rw [foldQuartic_eq_pluckerFlex, pluckerCubicDisc_eq_four_flex, ← Int.mul_assoc]
+  rfl
+
+theorem sieve_p3_tenth_cert :
+    (2 : Nat) ^ 57 * 3 ^ 3 < 7 ^ 22 ∧
+    (7 : Nat) ^ 22 - 2 ^ 57 * 3 ^ 3 = 18710970534879505 := by
+  decide
+
+theorem ref_box_strict_pos_and_upper {a b y L : Nat}
+    (hL : 4 ≤ L)
+    (ha_lo : L ≤ 4 * a) (ha_hi : 8 * a ≤ 3 * L)
+    (hb_lo : 5 * L ≤ 8 * b) (hb_hi : 8 * b ≤ 11 * L)
+    (hy : 24 * y = b * b - a * a) :
+    1 ≤ a * a ∧ 1 ≤ y ∧ 30 * (a * a * a * a + y * y) < L * L * L * L := by
+  have ha1 : 1 ≤ a := by omega
+  have ha2_pos : 1 ≤ a * a := Nat.mul_le_mul ha1 ha1
+  have ha2_le : 64 * (a * a) ≤ 9 * (L * L) := by
+    have h := Nat.mul_le_mul ha_hi ha_hi
+    rw [nat_mul_pair_core 8 8 a a, nat_mul_pair_core 3 3 L L] at h
+    exact h
+  have hb2_ge : 25 * (L * L) ≤ 64 * (b * b) := by
+    have h := Nat.mul_le_mul hb_lo hb_lo
+    rw [nat_mul_pair_core 5 5 L L, nat_mul_pair_core 8 8 b b] at h
+    exact h
+  have hL2_ge : 16 ≤ L * L := Nat.mul_le_mul hL hL
+  have hy_pos : 1 ≤ y := by
+    have h64 : 64 * (24 * y) = 64 * (b * b) - 64 * (a * a) := by rw [hy, Nat.mul_sub]
+    omega
+  have hb2_hi : 64 * (b * b) ≤ 121 * (L * L) := by
+    have h := Nat.mul_le_mul hb_hi hb_hi
+    rw [nat_mul_pair_core 8 8 b b, nat_mul_pair_core 11 11 L L] at h
+    exact h
+  have ha2_lo : L * L ≤ 16 * (a * a) := by
+    have h := Nat.mul_le_mul ha_lo ha_lo
+    rw [nat_mul_pair_core 4 4 a a] at h
+    exact h
+  have h512y : 512 * y ≤ 39 * (L * L) := by
+    have h64 : 64 * (24 * y) = 64 * (b * b) - 64 * (a * a) := by rw [hy, Nat.mul_sub]
+    have h4a : 4 * (L * L) ≤ 64 * (a * a) := by
+      have := Nat.mul_le_mul_left 4 ha2_lo
+      omega
+    omega
+  have hy2_bound : 262144 * (y * y) ≤ 1521 * ((L * L) * (L * L)) := by
+    have h := Nat.mul_le_mul h512y h512y
+    rw [nat_mul_pair_core 512 512 y y, nat_mul_pair_core 39 39 (L * L) (L * L)] at h
+    exact h
+  have ha4_bound : 4096 * ((a * a) * (a * a)) ≤ 81 * ((L * L) * (L * L)) := by
+    have h := Nat.mul_le_mul ha2_le ha2_le
+    rw [nat_mul_pair_core 64 64 (a * a) (a * a), nat_mul_pair_core 9 9 (L * L) (L * L)] at h
+    exact h
+  have hL4_pos : 256 ≤ (L * L) * (L * L) := Nat.mul_le_mul hL2_ge hL2_ge
+  have ha4_assoc : a * a * a * a = (a * a) * (a * a) := Nat.mul_assoc (a * a) a a
+  have hL4_assoc : L * L * L * L = (L * L) * (L * L) := Nat.mul_assoc (L * L) L L
+  refine ⟨ha2_pos, hy_pos, ?_⟩
+  rw [ha4_assoc, hL4_assoc]
+  omega
+
 /-! ## Standalone Kernel Axiom Audit -/
 
 /-- info: 'Sun24Core.quarticQ_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -789,5 +974,17 @@ theorem wu_p2_thin_shell_witness_core :
 /-- info: 'Sun24Core.wu_five_pos_sq_barrier_10e10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Sun24Core.wu_five_pos_sq_barrier_10e10
+
+/-- info: 'Sun24Core.foldQuartic_eq_577_disc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Core.foldQuartic_eq_577_disc
+
+/-- info: 'Sun24Core.sieve_p3_tenth_cert' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Core.sieve_p3_tenth_cert
+
+/-- info: 'Sun24Core.ref_box_strict_pos_and_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Core.ref_box_strict_pos_and_upper
 
 end Sun24Core

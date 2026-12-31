@@ -5,6 +5,7 @@ public import Sun24Conjecture.LegendreThreeSquares
 public import Sun24Conjecture.FiveSquaresAndTwin
 public import Sun24Conjecture.Why24AndJacobian
 public import Sun24Conjecture.Why24Complete
+public import Sun24Conjecture.Why24DescentAndBD
 public import Sun24Conjecture.LocalClassAndCertificates
 public import Sun24Conjecture.TensorAndDispersion
 public import Sun24Conjecture.SieveAndLPRigidity
@@ -12,6 +13,7 @@ public import Sun24Conjecture.ConjectureBridges
 public import Sun24Conjecture.HyperKloostermanAndMellin
 public import Sun24Conjecture.PaperBlueprint
 public import Sun24Conjecture.NewBreakthroughsH123
+public import Sun24Conjecture.NewBreakthroughsJ123
 
 @[expose] public section
 
@@ -23,7 +25,7 @@ Compilation fails if any audited theorem depends on `sorryAx`, `Lean.ofReduceBoo
 `Lean.trustCompiler`, or any custom foundational assumption outside Lean 4's three standard axioms
 `[propext, Classical.choice, Quot.sound]`.
 
-All **284** audited theorems across all **12** mathematical modules depend exclusively on subsets of
+All **332** audited theorems across all **14** mathematical modules depend exclusively on subsets of
 `{propext, Classical.choice, Quot.sound}`.
 -/
 
@@ -1210,3 +1212,199 @@ info: 'Sun24Conjecture.prop_9_12_iii_universal_single_ray_hasse_failure' depends
 /-- info: 'Sun24Conjecture.prop_switched_K3_two_regime_conductors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Sun24Conjecture.prop_switched_K3_two_regime_conductors
+
+/-! ## 13. `NewBreakthroughsJ123`: Routes J1–J3 (`§9.5`, `§9.7`, `§10.4`) -/
+
+/-- info: 'Sun24Conjecture.thm_10_33_ii_ref_box_strict_pos_and_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_10_33_ii_ref_box_strict_pos_and_upper
+
+/-- info: 'Sun24Conjecture.thm_10_33_iii_hr_sum_cubes_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_10_33_iii_hr_sum_cubes_factor
+
+/-- info: 'Sun24Conjecture.thm_10_33_iii_sieve_p3_tenth_log_positivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_10_33_iii_sieve_p3_tenth_log_positivity
+
+/-- info: 'Sun24Conjecture.thm_10_33_iii_beta_sq_monotone_limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_10_33_iii_beta_sq_monotone_limit
+
+/-- info: 'Sun24Conjecture.prop_10_35_i_aniso_typeI_level_properties' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_10_35_i_aniso_typeI_level_properties
+
+/-- info: 'Sun24Conjecture.prop_10_35_ii_plucker_flex_eq_fold_and_disc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_10_35_ii_plucker_flex_eq_fold_and_disc
+
+/-- info: 'Sun24Conjecture.prop_10_35_ii_quarticQ_mu4_scaling' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_10_35_ii_quarticQ_mu4_scaling
+
+/-- info: 'Sun24Conjecture.thm_9_11_i_p2_quad_pos_rep_and_primitivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_9_11_i_p2_quad_pos_rep_and_primitivity
+
+/-- info: 'Sun24Conjecture.thm_9_11_i_p2_presieved_subbranch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_9_11_i_p2_presieved_subbranch
+
+/-- info: 'Sun24Conjecture.thm_9_11_ii_p2_branch_disjointness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_9_11_ii_p2_branch_disjointness
+
+/-- info: 'Sun24Conjecture.rem_9_12_lagrange_gauss_already_reduced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.rem_9_12_lagrange_gauss_already_reduced
+
+/-- info: 'Sun24Conjecture.thm_9_15_i_polar_branch_heron_fg2_identity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_9_15_i_polar_branch_heron_fg2_identity
+
+/-- info: 'Sun24Conjecture.prop_9_24_i_x1_unbounded_2adic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_9_24_i_x1_unbounded_2adic_obstruction
+
+/-- info: 'Sun24Conjecture.prop_9_24_ii_mod480_cert' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_9_24_ii_mod480_cert
+
+/-- info: 'Sun24Conjecture.prop_9_24_ii_presieveX14_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_9_24_ii_presieveX14_explicit
+
+/-- info: 'Sun24Conjecture.prop_9_24_iii_x1_hasse_failure_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_9_24_iii_x1_hasse_failure_family
+
+/-- info: 'Sun24Conjecture.prop_9_24_iii_x14_prime_hasse_failure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_9_24_iii_x14_prime_hasse_failure
+
+/-- info: 'Sun24Conjecture.lem_9_26_F_fold_horizontal_eq' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.lem_9_26_F_fold_horizontal_eq
+
+/-- info: 'Sun24Conjecture.thm_9_27_ultrasmall_theta_curve_properties' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_9_27_ultrasmall_theta_curve_properties
+
+/-! ## 14. `Why24DescentAndBD`: Unconditional `2`-Descent (`R_1, R_2, R_3`) & Kernel Baker–Davenport (`§3.7`) -/
+
+/-- info: 'Sun24Conjecture.no_coprime_biquad_three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.no_coprime_biquad_three_or_five
+
+/-- info: 'Sun24Conjecture.no_pos_R1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.no_pos_R1_unconditional
+
+/-- info: 'Sun24Conjecture.no_pos_R3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.no_pos_R3_unconditional
+
+/-- info: 'Sun24Conjecture.no_coprime_12_18_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.no_coprime_12_18_sq
+
+/-- info: 'Sun24Conjecture.no_pos_R2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.no_pos_R2_unconditional
+
+/-- info: 'Sun24Conjecture.not_isEllipticTripleInSc_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.not_isEllipticTripleInSc_of_pos
+
+/-- info: 'Sun24Conjecture.why24_T6_only_24_or_pell_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.why24_T6_only_24_or_pell_unconditional
+
+/-- info: 'Sun24Conjecture.pellOrbitU1_zero' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbitU1_zero
+
+/-- info: 'Sun24Conjecture.pellOrbitU2_zero' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbitU2_zero
+
+/-- info: 'Sun24Conjecture.pellOrbitU1_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbitU1_strictMono
+
+/-- info: 'Sun24Conjecture.pellOrbitU2_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbitU2_strictMono
+
+/-- info: 'Sun24Conjecture.pellSeq1_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellSeq1_complete
+
+/-- info: 'Sun24Conjecture.pellSeq2_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellSeq2_complete
+
+/-- info: 'Sun24Conjecture.pellSeq3_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellSeq3_complete
+
+/-- info: 'Sun24Conjecture.pellSeq4_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellSeq4_complete
+
+/-- info: 'Sun24Conjecture.pellSeq5_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellSeq5_complete
+
+/-- info: 'Sun24Conjecture.pellSeq6_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellSeq6_complete
+
+/-- info: 'Sun24Conjecture.exists_pellOrbit_of_isPellTripleInSc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.exists_pellOrbit_of_isPellTripleInSc
+
+/-- info: 'Sun24Conjecture.pellOrbit_le_22_eq_24_or_120' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbit_le_22_eq_24_or_120
+
+/-- info: 'Sun24Conjecture.pellOrbitU1_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbitU1_closed
+
+/-- info: 'Sun24Conjecture.pellOrbitU2_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbitU2_closed
+
+/-- info: 'Sun24Conjecture.pellLinearFormLog_bounds_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellLinearFormLog_bounds_of_eq
+
+/-- info: 'Sun24Conjecture.pellLinearForm_div_bound_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellLinearForm_div_bound_of_eq
+
+/-- info: 'Sun24Conjecture.abs_log_one_add_div_one_sub_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.abs_log_one_add_div_one_sub_sub_le
+
+/-- info: 'Sun24Conjecture.pellKappa_and_pellMu_45_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellKappa_and_pellMu_45_bounds
+
+/-- info: 'Sun24Conjecture.pellOrbit_bd_margin_ge_tenth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbit_bd_margin_ge_tenth
+
+/-- info: 'Sun24Conjecture.pellOrbit_bd_reduction_to_22' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellOrbit_bd_reduction_to_22
+
+/-- info: 'Sun24Conjecture.pellTriple_eq_24_or_120_of_matveev' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.pellTriple_eq_24_or_120_of_matveev
+
+/-- info: 'Sun24Conjecture.thm_why24_from_matveev_only' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_why24_from_matveev_only

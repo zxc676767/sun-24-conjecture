@@ -5,23 +5,24 @@ CODE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/sun24_verify.XXXXXX")
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
-echo "=== [1/2] Compiling all 38 C programs with gcc -O2 -Wall -Wextra -Werror ==="
+echo "=== [1/2] Compiling all 41 C programs with gcc -O2 -Wall -Wextra -Werror ==="
 count=0
 for src in "$CODE_DIR"/*.c; do
     base=$(basename "$src" .c)
     gcc -O2 -Wall -Wextra -Werror "$src" -o "$BUILD_DIR/$base" -lm
     count=$((count + 1))
 done
-if [ "$count" -ne 38 ]; then
-    echo "Expected 38 .c files, found $count" >&2
+if [ "$count" -ne 41 ]; then
+    echo "Expected 41 .c files, found $count" >&2
     exit 1
 fi
-echo "All 38 C programs compiled with 0 errors and 0 warnings."
+echo "All 41 C programs compiled with 0 errors and 0 warnings."
 
 echo "=== [2/2] Running automated verification suite ==="
 for b in allmod_jac_chk almost_prime_sq_h1_chk composite_k3_fkms_chk critical_typeII_sp12_chk \
-         dispersion_vdc_chk higher_bt_iterated_chk p3_k3_q_vdc_chk pk3_wf_p3_chk \
-         ray12_circle_chk square_kloosterman_chk tworay_compression_chk why24_chk consts sieve_chk \
+         dispersion_vdc_chk higher_bt_iterated_chk p2_sq_o7_monodromy_chk p3_k3_q_vdc_chk \
+         pk3_wf_p3_chk radial_p3_short_chk ray12_circle_chk square_kloosterman_chk \
+         tworay_compression_chk ultrasmall_x_slice_chk why24_chk consts sieve_chk \
          p4_sieve_chk rolerev_chk sing_chk circle_exp_chk full_sing_chk \
          deligne_23_chk k3_35_chk sparse_add_chk thin_shell_sparse_chk \
          bt_star hrstar_var_chk tensor_monodromy_chk salie_id \
@@ -45,4 +46,4 @@ echo "-> Running twin, horiz, vert, harm, tube, thin3 ..."
 "$BUILD_DIR/tube" 100000 3 >/dev/null
 "$BUILD_DIR/thin3" 100000 100 >/dev/null
 
-echo "=== ALL 38 PROGRAMS COMPILED AND PASSED VERIFICATION SUCCESSFULLY ==="
+echo "=== ALL 41 PROGRAMS COMPILED AND PASSED VERIFICATION SUCCESSFULLY ==="
