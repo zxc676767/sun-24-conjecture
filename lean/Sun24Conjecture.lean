@@ -4,7 +4,12 @@ public import Sun24Conjecture.BasicAndScaling
 public import Sun24Conjecture.LegendreThreeSquares
 public import Sun24Conjecture.FiveSquaresAndTwin
 public import Sun24Conjecture.Why24AndJacobian
+public import Sun24Conjecture.Why24Complete
 public import Sun24Conjecture.LocalClassAndCertificates
 public import Sun24Conjecture.TensorAndDispersion
+public import Sun24Conjecture.SieveAndLPRigidity
 public import Sun24Conjecture.ConjectureBridges
+public import Sun24Conjecture.HyperKloostermanAndMellin
+public import Sun24Conjecture.PaperBlueprint
+public import Sun24Conjecture.NewBreakthroughsH123
 public import Sun24Conjecture.AxiomAudit
