@@ -1050,6 +1050,43 @@ theorem pk3_pairwise_counterexample_params_core :
     gm % 4 = 3 ∧ q % 4 = 3 ∧ Nat.gcd (m1 * m2 * q) (2 * 3 * 577) = 1 := by
   decide
 
+/-! ## Routes L1–L3 Core Certificates -/
+
+theorem greaves_chen_p2_sq_hierarchy_and_29_sq_core :
+    (4 * 4 + 28 * 28 + 4 * 4 + 5 * 5 = 29 * 29) ∧
+    (4 = 2 * 2 ∧ 4 + 24 * 28 = 26 * 26) ∧
+    (12 * 1580 > 18911) ∧
+    (12377 * 3781 > 2467 * 18911) ∧
+    (12377 * 81 > 53 * 18911) ∧
+    (587 * 50 > 31 * 941) ∧
+    (23 * 12 > 7 * 39) ∧
+    (241 * 25 > 13 * 463) := by
+  decide
+
+theorem quartic_quintic_scaling_and_sieve_certs_core :
+    (36 * 14 < 5 * 101) ∧
+    (341795 * 35 < 12 * 1000000) ∧
+    (21 ^ 5 < 3 ^ 14) ∧
+    (∀ m0 : Nat, m0 % 2 = 1 → (m0 * m0 * m0 * m0) % 16 = 1) := by
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  intro m0 hm0
+  have hr : m0 % 16 = 1 ∨ m0 % 16 = 3 ∨ m0 % 16 = 5 ∨ m0 % 16 = 7 ∨
+      m0 % 16 = 9 ∨ m0 % 16 = 11 ∨ m0 % 16 = 13 ∨ m0 % 16 = 15 := by omega
+  have hmod : (m0 * m0 * m0 * m0) % 16 =
+      (((m0 % 16) * (m0 % 16) % 16) * (m0 % 16) % 16) * (m0 % 16) % 16 := by
+    rw [Nat.mul_mod, Nat.mul_mod (m0 * m0), Nat.mul_mod m0 m0]
+  rw [hmod]
+  rcases hr with h | h | h | h | h | h | h | h <;> rw [h] <;> decide
+
+theorem radial_sp12_resultant_and_bitangent_jump_core :
+    (699814 % 17 = 9) ∧
+    (Nat.gcd 106 980 = 2) ∧
+    (5200 = 16 * 25 * 13) ∧
+    (1739375 = 625 * 121 * 23) ∧
+    (5194 * 5194 - 36 * 577 = 64 * 121 * 3481) ∧
+    (1 + 1 = 2 ∧ 3 + 6 + 3 = 12 ∧ 14 + 45 + 45 + 15 = 119 ∧ 12 * 12 - (16 + 4) = 124) := by
+  decide
+
 /-! ## Standalone Kernel Axiom Audit -/
 
 /-- info: 'Sun24Core.quarticQ_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1123,5 +1160,17 @@ theorem pk3_pairwise_counterexample_params_core :
 /-- info: 'Sun24Core.pk3_pairwise_counterexample_params_core' does not depend on any axioms -/
 #guard_msgs in
 #print axioms Sun24Core.pk3_pairwise_counterexample_params_core
+
+/-- info: 'Sun24Core.greaves_chen_p2_sq_hierarchy_and_29_sq_core' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Core.greaves_chen_p2_sq_hierarchy_and_29_sq_core
+
+/-- info: 'Sun24Core.quartic_quintic_scaling_and_sieve_certs_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Core.quartic_quintic_scaling_and_sieve_certs_core
+
+/-- info: 'Sun24Core.radial_sp12_resultant_and_bitangent_jump_core' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Core.radial_sp12_resultant_and_bitangent_jump_core
 
 end Sun24Core

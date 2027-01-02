@@ -16,4 +16,6 @@ public import Sun24Conjecture.NewBreakthroughsH123
 public import Sun24Conjecture.NewBreakthroughsJ123
 public import Sun24Conjecture.AnalyticSieveAndSalieUpgrade
 public import Sun24Conjecture.NewBreakthroughsK123
+public import Sun24Conjecture.SieveEnvelopeAndPrimeSqUpgrade
+public import Sun24Conjecture.NewBreakthroughsL123
 public import Sun24Conjecture.AxiomAudit

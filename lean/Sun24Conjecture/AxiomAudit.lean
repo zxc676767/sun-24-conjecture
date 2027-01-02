@@ -16,6 +16,8 @@ public import Sun24Conjecture.NewBreakthroughsH123
 public import Sun24Conjecture.NewBreakthroughsJ123
 public import Sun24Conjecture.AnalyticSieveAndSalieUpgrade
 public import Sun24Conjecture.NewBreakthroughsK123
+public import Sun24Conjecture.SieveEnvelopeAndPrimeSqUpgrade
+public import Sun24Conjecture.NewBreakthroughsL123
 
 @[expose] public section
 
@@ -27,7 +29,7 @@ Compilation fails if any audited theorem depends on `sorryAx`, `Lean.ofReduceBoo
 `Lean.trustCompiler`, or any custom foundational assumption outside Lean 4's three standard axioms
 `[propext, Classical.choice, Quot.sound]`.
 
-All **332** audited theorems across all **14** mathematical modules depend exclusively on subsets of
+All **416** audited theorems across all **18** mathematical modules depend exclusively on subsets of
 `{propext, Classical.choice, Quot.sound}`.
 -/
 
@@ -1634,3 +1636,155 @@ info: 'Sun24Conjecture.thm_10_32_ii_counterexample_parameters_certified' depends
 -/
 #guard_msgs in
 #print axioms Sun24Conjecture.thm_10_32_ii_counterexample_parameters_certified
+
+/-! ## 17. `SieveEnvelopeAndPrimeSqUpgrade`: Linear-Sieve ODE Kernels, Richert Quartic Positivity, & Prime-Square Local Series -/
+
+/-- info: 'Sun24Conjecture.sievef0_mid_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sievef0_mid_two
+
+/-- info: 'Sun24Conjecture.sieveF0_mid_three_eq_low' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sieveF0_mid_three_eq_low
+
+/-- info: 'Sun24Conjecture.sievef0_high_four_eq_mid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sievef0_high_four_eq_mid
+
+/-- info: 'Sun24Conjecture.sieveF0_eq_linearSieveUpperF0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sieveF0_eq_linearSieveUpperF0
+
+/-- info: 'Sun24Conjecture.sievef0_eq_linearSieveLowerF0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.sievef0_eq_linearSieveLowerF0
+
+/-- info: 'Sun24Conjecture.continuousOn_sieveF0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.continuousOn_sieveF0
+
+/-- info: 'Sun24Conjecture.hasDerivAt_mul_sievef0_mid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.hasDerivAt_mul_sievef0_mid
+
+/-- info: 'Sun24Conjecture.hasDerivAt_mul_sieveF0_mid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.hasDerivAt_mul_sieveF0_mid
+
+/-- info: 'Sun24Conjecture.hasDerivAt_mul_sievef0_of_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.hasDerivAt_mul_sievef0_of_gt_two
+
+/-- info: 'Sun24Conjecture.strictMonoOn_sievef0_mid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.strictMonoOn_sievef0_mid
+
+/-- info: 'Sun24Conjecture.strictAntiOn_sieveF0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.strictAntiOn_sieveF0
+
+/-- info: 'Sun24Conjecture.richertM3_1_quarter_eq_g_HR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.richertM3_1_quarter_eq_g_HR
+
+/-- info: 'Sun24Conjecture.prop_10_31_i_a_hr_strict_global_optimum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_10_31_i_a_hr_strict_global_optimum
+
+/-- info: 'Sun24Conjecture.richert_M3_pos_at_quartic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.richert_M3_pos_at_quartic_threshold
+
+/-- info: 'Sun24Conjecture.affineZeroCountQ_eq_one_add_projRootCountQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.affineZeroCountQ_eq_one_add_projRootCountQ
+
+/-- info: 'Sun24Conjecture.projRootCountQ_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.projRootCountQ_le_four
+
+/-- info: 'Sun24Conjecture.projRootCountQ_mem_zero_two_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.projRootCountQ_mem_zero_two_four
+
+/-- info: 'Sun24Conjecture.deltaPrimeSq_mod_four_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.deltaPrimeSq_mod_four_eq_three
+
+/-- info: 'Sun24Conjecture.deltaPrimeSq_eps_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.deltaPrimeSq_eps_one
+
+/-- info: 'Sun24Conjecture.deltaPrimeSq_uniform_bounds_of_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.deltaPrimeSq_uniform_bounds_of_ge_five
+
+/-- info: 'Sun24Conjecture.prop_9_18_ii_ramified_prime_sq_factors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.prop_9_18_ii_ramified_prime_sq_factors
+
+/-! ## 18. `NewBreakthroughsL123`: `SL_2(ℤ)` Square Hierarchy, Critical-Slope Quartic/Quintic `P_3`, & Radial `Sp_{12}` Trichotomy -/
+
+/-- info: 'Sun24Conjecture.thm_sq_P2_greaves_chen_sl2_det_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_sq_P2_greaves_chen_sl2_det_identity
+
+/-- info: 'Sun24Conjecture.thm_sq_P2_greaves_chen_sl2_posRep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_sq_P2_greaves_chen_sl2_posRep
+
+/-- info: 'Sun24Conjecture.thm_sq_P2_greaves_chen_compressed_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_sq_P2_greaves_chen_compressed_branch
+
+/-- info: 'Sun24Conjecture.thm_sq_P2_greaves_chen_exponent_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_sq_P2_greaves_chen_exponent_hierarchy
+
+/--
+info: 'Sun24Conjecture.thm_sq_P2_greaves_chen_half_level_convex_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_sq_P2_greaves_chen_half_level_convex_duality
+
+/--
+info: 'Sun24Conjecture.thm_quartic_quintic_determinant_nonresonance_mod_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_quartic_quintic_determinant_nonresonance_mod_p
+
+/-- info: 'Sun24Conjecture.thm_quartic_quintic_sieve_certificates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_quartic_quintic_sieve_certificates
+
+/-- info: 'Sun24Conjecture.thm_biquadrate_sixteen_scaling_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_biquadrate_sixteen_scaling_law
+
+/-- info: 'Sun24Conjecture.thm_fifth_power_sixteen_scaling_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_fifth_power_sixteen_scaling_law
+
+/--
+info: 'Sun24Conjecture.thm_radial_sp12_sylvester_resultant_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_radial_sp12_sylvester_resultant_exclusion
+
+/--
+info: 'Sun24Conjecture.thm_radial_plucker_d1_d2_identities_and_flex_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_radial_plucker_d1_d2_identities_and_flex_exclusion
+
+/-- info: 'Sun24Conjecture.thm_bitangent_involution_and_moment_jump' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Conjecture.thm_bitangent_involution_and_moment_jump
