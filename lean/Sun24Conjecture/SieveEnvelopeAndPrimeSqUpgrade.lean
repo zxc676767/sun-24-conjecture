@@ -18,7 +18,7 @@ public import Sun24Conjecture.NewBreakthroughsK123
 # Linear-Sieve ODE Kernels, Richert Quartic Threshold Positivity, and Prime-Square Local Series
 
 This module establishes two complete `[A]` (zero-hypothesis, zero-`sorry`, zero-custom-axiom,
-zero-`native_decide`) formal upgrades for Z.-W. Sun's 24-conjecture paper:
+zero-untrusted-native-tactic) formal upgrades for Z.-W. Sun's 24-conjecture paper:
 
 1. **Real-Analytic Linear-Sieve Kernels `F_0(s), f_0(s)`, Delay-Differential Equations, Strict
    Monotonicity, Halberstam–Richert Optimum, & Certified Richert Positivity at `g = 14 / 5`

@@ -13,7 +13,7 @@ public import Sun24Conjecture.SieveEnvelopeAndPrimeSqUpgrade
 # Formal Proofs for Routes L1–L3 (`§9.5` and `§10.4`)
 
 This module formalizes in Lean `4.37.1` + Mathlib4 (`0` `sorry`, `0` custom `axiom`,
-`0` `native_decide`, `0` warnings) the new pure-ZFC theorems of Wave L:
+`0` untrusted native-evaluation tactics, `0` warnings) the new pure-ZFC theorems of Wave L:
 
 1. **Route L1 (`Theorem 9.14` `thm:sq-P2-greaves-chen`)**:
    * `SL_2(ℤ)`-determinant four-square parametrization (`r v_0 - s u_0 = 1`, `2 ∤ r u_0 v_0`,

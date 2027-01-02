@@ -1990,8 +1990,8 @@ $A_{\mathrm{full}}(n;p^r)=p^{-2}A_{\mathrm{full}}(n/p^4;p^{r-4})$.
 $\max_{m\in\Z}|A_{\mathrm{full}}(m;q)|\ll_\varepsilon q^{-1/2+\varepsilon}$ and
 $\sum_{m\bmod q}|A_{\mathrm{full}}(m;q)|\ll_\varepsilon q^{-1/2+\varepsilon}$. Moreover, for
 $p\nmid 6\cdot577$ and $r\in\{2,3,4\}$,
-$A_{\mathrm{full}}(m;p^r)=\varepsilon_p^r p^{-2}(\mathbf 1_{p^r\mid m}-p^{-1}\mathbf 1_{p^{r-1}\mid m})$
-and $p^{-r}\sum_{m\bmod p^r}A_{\mathrm{full}}(m;p^r)^2=p^{-r-4}(1-p^{-1})$.
+$A_{\mathrm{full}}(m;p^r)=\varepsilon_p^r p^{-2}\allowbreak(\mathbf 1_{p^r\mid m}-p^{-1}\mathbf 1_{p^{r-1}\mid m})$
+and $p^{-r}\sum_{m\bmod p^r}A_{\mathrm{full}}(m;p^r)^2=\allowbreak p^{-r-4}(1-p^{-1})$.
 \end{enumerate}
 \end{lemma}
 
@@ -2052,11 +2052,11 @@ $\mathfrak M(u,q)=\{\alpha\in\mathbb R/\Z:|\alpha-u/q|\le(qQ_0)^{-1}\}$, and put
 $\mathfrak m=(\mathbb R/\Z)\setminus\mathfrak M$.
 
 \emph{Minor-arc $L^2$ estimate.} By Parseval,
-$\int_0^1|S_{\mathrm{full}}(\alpha)|^2|\theta(\alpha)|^2\,d\alpha$ counts quadruples
-$((a_1,b_1),z_1,(a_2,b_2),z_2)$ with $s(a_j,b_j)\le N$, $|z_j|\le\sqrt N$, and
+$\int_0^1|S_{\mathrm{full}}(\alpha)|^2\allowbreak|\theta(\alpha)|^2\,d\alpha$ counts quadruples
+$((a_1,b_1),\allowbreak z_1,\allowbreak (a_2,b_2),\allowbreak z_2)$ with $s(a_j,b_j)\le N$, $|z_j|\le\sqrt N$, and
 $z_1^2-z_2^2=s(a_2,b_2)-s(a_1,b_1)$. When $s(a_2,b_2)=s(a_1,b_1)$, $(a_2^2,y_2)$ is a
 two-square representation of $s(a_1,b_1)$ determining $b_2$, so there are
-$\le\max(1,r_2(s(a_1,b_1)))\ll_\varepsilon N^{\varepsilon/2}$ choices of $(a_2,b_2)$ and
+$\le\max(1,r_2(s(a_1,b_1)))\allowbreak\ll_\varepsilon N^{\varepsilon/2}$ choices of $(a_2,b_2)$ and
 $\le2$ choices of $z_2=\pm z_1$, giving $\ll_\varepsilon N^{1+\varepsilon/2}$ diagonal
 quadruples. When $h=s(a_2,b_2)-s(a_1,b_1)\ne0$ ($\ll N$ pairs, $1\le|h|\le N$), factoring
 $h=(z_1-z_2)(z_1+z_2)$ leaves $\le\tau(|h|)\ll_\varepsilon N^{\varepsilon/2}$ pairs
@@ -2121,7 +2121,7 @@ relative asymptotic outside $O_\varepsilon(N^{5/6+2\eta+\varepsilon})$ exception
 For the mean-square singular series and global second moment, write
 $\fS(m)=\delta_2(m)(\fS_{\le Q}(m)+E_{>Q}(m))$ for $16\nmid m\le X$, where
 $\fS_{\le Q}(m)=\sum_{2\nmid q\le Q}A_{\mathrm{full}}(m;q)$ and $Q=X^{2/3}$. By
-Lemma~\ref{lem:sing-full}(iii), $|E_{>Q}(m)|\ll_\varepsilon Q^{-1/2+\varepsilon/2}X^{\varepsilon/4}
+Lemma~\ref{lem:sing-full}(iii), $|E_{>Q}(m)|\ll_\varepsilon Q^{-1/2+\varepsilon/2}X^{\varepsilon/4}\allowbreak
 =X^{-1/3+7\varepsilon/12}$. For odd $q_1,q_2\le Q$, put $L=\mathrm{lcm}(q_1,q_2)$ (odd).
 Because reduced fractions $u_1/q_1$ and $-u_2/q_2$ with $(u_j,q_j)=1$ never coincide modulo
 $1$ when $q_1\ne q_2$, character orthogonality over each complete period of length $32L$ gives
@@ -2770,18 +2770,18 @@ $\sum_{n\in\mathcal E}r(n)\le\#\mathcal E+(\#\mathcal E)^{1/2}(\sum_{n\le N}(r(n
 \ll_\varepsilon N^{3/5+\varepsilon}+N^{3/10+1/k+\varepsilon}$.
 
 (iv) Lattice integration over $\{z_1,z_2>0:az_1^3+bz_2^3\le N\}$ gives total pairs
-$\frac16(ab)^{-1/3}\mathrm{B}(\frac13,\frac13)N^{2/3}+O_{a,b}(N^{1/3})$. If
+$\frac16(ab)^{-1/3}\allowbreak\mathrm{B}(\frac13,\frac13)N^{2/3}+O_{a,b}(N^{1/3})$. If
 $b/a=(r_2/r_1)^3\in(\Q^\times)^3$ ($\gcd(r_1,r_2)=1$, $a=a_0r_1^3$, $b=a_0r_2^3$), setting
 $U=r_1u$, $V=r_2v$, and $m=n/a_0$ factors $(U+V)(U^2-UV+V^2)=m$ in $\le 2\tau(m)\le 2\tau(n)$
 ways (and the $O_\varepsilon(N^{5/9+\varepsilon})$ collision bound of
-Corollary~\ref{cor:primes}(ii) leaves only $(r_1u,r_2v)\leftrightarrow(r_2v,r_1u)$ on
+Corollary~\ref{cor:primes}(ii) leaves only $(r_1u,r_2v)\allowbreak\leftrightarrow(r_2v,r_1u)$ on
 $r_1\mid u$, $r_2\mid v$). If $b/a\notin(\Q^\times)^3$, set $\theta:=(b/a)^{1/3}\in\mathbb R_{>0}$
 and $K:=\Q(\theta)$ (unit rank $1$, fundamental unit $\varepsilon_K>1$ with
 $N_{K/\Q}(\varepsilon_K)=1$): every $(u,v)\in\Z_{>0}^2$ with $au^3+bv^3=n$ yields
 $\alpha=au+a\theta v\in\mathcal O_K$ of norm $a^2n$ ($\le\tau_3(a^2n)$ principal ideals) whose
-ratio $\alpha/(a^2n)^{1/3}=(1+t)/(1+t^3)^{1/3}\in(1,4^{1/3}]$ ($t=\theta v/u>0$) meets each
+ratio $\alpha/(a^2n)^{1/3}=\allowbreak(1+t)/(1+t^3)^{1/3}\in(1,4^{1/3}]$ ($t=\theta v/u>0$) meets each
 $\varepsilon_K^{\Z}$-orbit in $\le 1+\lfloor\frac{\log4}{3\log\varepsilon_K}\rfloor$ points, so
-$r_{a,b}^{(3)}(n)\ll_{a,b}\tau_3(a^2n)\ll_{a,b,\varepsilon}n^{\varepsilon/2}$ (and
+$r_{a,b}^{(3)}(n)\ll_{a,b}\tau_3(a^2n)\allowbreak\ll_{a,b,\varepsilon}n^{\varepsilon/2}$ (and
 \cite[Theorem~1]{Hooley67} bounds off-diagonal collisions by $O_{a,b,\varepsilon}(N^{5/9+\varepsilon})$).
 
 (v) Writing $m=2^r m_0$ ($2\nmid m_0$), the $16$-free part of $m^2$ is $m_0^2$ ($2\mid r$) or
@@ -2944,11 +2944,11 @@ $\#\{1\le m\le M:R^+(m^2)>0\}\gg M(\log M)^{-7/4}$ (\texttt{square\_kloosterman\
 \end{proposition}
 
 \begin{proof}
-(i) For $k:=m-r$ and $f:=\tau_{1/k}$, $f^{*k}=1$ gives $f^{*m}(h)=\tau_{m/k}(h)
+(i) For $k:=m-r$ and $f:=\tau_{1/k}$, $f^{*k}=1$ gives $f^{*m}(h)=\tau_{m/k}(h)\allowbreak
 \le\binom{m}{r}\sum_{d\mid h,\,d\le h^{r/m}}\tau_{r/k}(d)$ via the $r$ smallest factors of
 $d_1\cdots d_m=h$ \cite{Landreau89}; H\"older's inequality against $v(p^b):=(u b^q)^{-1}$ and
 $\Phi_a(\gamma,u)\ge a+1$ give the majorant (at $(65,16,3.075,412,4)$, $\Phi_1=2.0017\ldots>2$
-and $\tau_{65/49}(p^a)\ge 1.5431>1+\zeta(4)/3.075=1.3520$ for $a\ge2$). In~(ii), applying~(i)
+and $\tau_{65/49}(p^a)\ge 1.5431>\allowbreak 1+\zeta(4)/3.075=1.3520$ for $a\ge2$). In~(ii), applying~(i)
 with $(65,16)$ to $\tau(|s_1-s_2|)$ ($s_1\ne s_2$) and $\tau(s_1/16)$ ($s_1=s_2$) swaps
 $d\le M^{16/65}\ll M^{1/4}$ outside, where complete $2$-D periods modulo $d$,
 Proposition~\ref{prop:K3-radon}(ii), and Lemma~\ref{lem:sing-full}(iv) bound the collision
@@ -3542,8 +3542,8 @@ while at $k=0$ and $\Delta\ne0$ one has
 $|\mathcal K(0;Q_*)|\le 16\cdot 3^{\omega(Q_*)}\gcd(a,n_1 n_2)\allowbreak\gcd(|\Delta|/g_n,Q_*)$.
 
 We now sum the three resulting regimes, multiplying by the outer prefactor
-$M_1 A^{\varepsilon_1}(U/(M_1 N_1))^2=\allowbreak U^2 A^{\varepsilon_1}/(M_1 N_1^2)$ and
-$\rho_A(n_j)\le 2^{\omega(n_j)}\ll N_1^{\varepsilon_1}$:
+$M_1 A^{\varepsilon_1}\allowbreak(U/(M_1 N_1))^2=\allowbreak U^2 A^{\varepsilon_1}/(M_1 N_1^2)$ and
+$\rho_A(n_j)\le 2^{\omega(n_j)}\allowbreak\ll N_1^{\varepsilon_1}$:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
 \item \emph{Diagonal ($k=0$, $\Delta=0$).} Writing $n_j=g_n n'_j$ ($\gcd(n'_1,n'_2)=1$),
 $h_1 n'_2=h_2 n'_1$ forces $n'_1\mid h_1$ ($\le 2H/n'_1$ choices) and fixes $h_2$, giving
@@ -4978,8 +4978,8 @@ For every $q\ge1$, $\beta\in\mathbb R$, and $\delta>0$,
 
 \begin{proof}
 (i) Changing variables $z=(t_0+120y)/L\in(1/4,1/2)$ writes
-$|J_1(\beta,\xi)|=\frac{L}{120}|\int_{1/4}^{1/2}w_0(z)\e(\lambda z^4-\eta z)\,dz|$ with
-$\lambda=\beta N$ and $\eta=L\xi/120$. On $[1/4,1/2]$, $\frac{d}{dz}(z^4)=4z^3\in[1/16,1/2]$
+$|J_1(\beta,\xi)|=\frac{L}{120}\allowbreak\big|\int_{1/4}^{1/2}w_0(z)\e(\lambda z^4-\eta z)\,dz\big|$ with
+$\lambda=\beta N$ and $\eta=L\xi/120$. On $[1/4,1/2]$, $\frac{d}{dz}(z^4)=4z^3\allowbreak\in[1/16,1/2]$
 and $\frac{d^2}{dz^2}(z^4)=12z^2\ge3/4>0$; van der Corput's second-derivative bound gives
 $\ll(1+|\lambda|)^{-1/2}$, while repeated integration by parts gives rapid decay whenever
 $|\eta|\ge|\lambda|+N^\delta$ or ($\eta=0$ and $|\lambda|>1$).
@@ -5951,8 +5951,8 @@ pointwise. Evaluating the quarter-disk Fourier integral then yields:
 \begin{itemize}[leftmargin=2em]
 \item On $1\le q\le Q_{\mathrm{low}}$: Lemma~\ref{lem:aniso-osc}(i) gives
 $|E_{W,\vartheta}^{\mathrm{hor}}|\ll_\delta N^{-100}$, leaving
-$\frac{7\pi}{1024q_0^2}N^{1/4+\vartheta}\sum_{q\le Q_{\mathrm{low}}}A_{\cB}(n;q)\allowbreak
-=\frac{7\pi}{1024q_0^2}\fS_{\cB}(n)N^{1/4+\vartheta}(1+O_\delta(N^{-\vartheta/5}))$ pointwise by
+$\frac{7\pi}{1024q_0^2}N^{1/4+\vartheta}\allowbreak\sum_{q\le Q_{\mathrm{low}}}A_{\cB}(n;q)\allowbreak
+=\frac{7\pi}{1024q_0^2}\fS_{\cB}(n)N^{1/4+\vartheta}\allowbreak(1+O_\delta(N^{-\vartheta/5}))$ pointwise by
 Lemma~\ref{lem:sing-local}(iii).
 \item On $Q_{\mathrm{low}}<q\le Q_*$: we obtain $\Delta_*(n):=C_b N^{1/4}\sum_{Q_{\mathrm{low}}<q\le Q_*}\allowbreak
 \sum_{y_1}w_a(y_1)A_{y_1}(n;q)$ ($C_b=\frac{\pi}{4}\int w_b\,dy_2\asymp 1$). Factor each
@@ -7278,11 +7278,11 @@ $H_0=D/X_1$ ($X_1\in[L,D^{3/4}n^\gamma]$) and applying Cauchy--Schwarz over $(d,
 &\ll\frac{X_1^2}{L^4}D^{3/2}\left(\sum_{(d,q_0)=1}w\!\left(\frac{d}{D}\right)N_d(X_1)\right)^{1/2}\\
 &\qquad\times\left(\sum_{(d,q_0)=1}w\!\left(\frac{d}{D}\right)N_d(X_1)\big(A_d^{(W)}-X_Wg(d)\big)^2\right)^{1/2},
 \end{align*}
-where $N_d(X_1):=\sum_{d\mid(Q(\mathbf x_1)-576n)}W(\mathbf x_1/X_1)$: the $\mathbf x_2=\mathbf x_2'$
-diagonal is $O_\varepsilon(D^2n^{-1/12+2\delta+2\gamma+\varepsilon})$, yet the uncancelled second
+where $N_d(X_1):=\allowbreak\sum_{d\mid(Q(\mathbf x_1)-576n)}W(\mathbf x_1/X_1)$: the $\mathbf x_2=\mathbf x_2'$
+diagonal is $O_\varepsilon(D^2\allowbreak n^{-1/12+2\delta+2\gamma+\varepsilon})$, yet the uncancelled second
 factor $\asymp X_1^2L^4/D^2$ exceeds the $D^2$-target threshold $L^8/(D^2X_1^2)$ by
 $(X_1/L)^4=(D^3/n)n^{4\gamma}$ at $X_1=D^{3/4}n^\gamma$, and inserting
-$N_d(X_1)=X_{1,W}g(d)+r_d^{(X_1)}$ reproduces
+$N_d(X_1)=\allowbreak X_{1,W}g(d)+r_d^{(X_1)}$ reproduces
 $\gg(X_1/L)^2 D\,\allowbreak\mathcal M_2(D,H)^{1/2}/(\log\log n)$.
 \item \emph{(Exact Parseval $\alpha$-decoupling isometry.)} Put $w_1(t)=w(t)^{1/2}$ and, for
 any decomposition $\Phi(\mathbf h/H)\mathbf 1_{\mathbf h\ne\mathbf 0}=\sum_{\mathbf c}
@@ -7534,8 +7534,8 @@ K_d(\overline{q_0}\mathbf h_1)K_d(\overline{q_0}\mathbf h_2)\,
 \end{align*}
 where $\widetilde w_d(\mathbf u):=\sum_{\mathbf y\in\Z^2}w(\mathbf y)\allowbreak
 \e_d(-\overline{q_0}\mathbf u\cdot(\mathbf x_0+q_0\mathbf y))$ and
-$\mathrm{Fej}_{R_1,R_2;d}(\mathbf h):=\allowbreak\prod_{j=1}^2 R_j^{-2}|\sum_{u=0}^{R_j-1}\e_d(h_j u)|^2\ge0$
-(\texttt{dispersion\_vdc\_chk.c}), widening the active dual support on $\cB_{\mathbf x_0}$
+$\mathrm{Fej}_{R_1,R_2;d}(\mathbf h):=\allowbreak\prod_{j=1}^2 R_j^{-2}\allowbreak\big|\sum_{u=0}^{R_j-1}\e_d(h_j u)\big|^2\ge0$
+(\texttt{dispersion\_\allowbreak vdc\_\allowbreak chk.c}), widening the active dual support on $\cB_{\mathbf x_0}$
 ($1\le R_1,R_2\le L$) from $H^4$ to $H^4\frac{L^2}{R_1R_2}$ while the $\mathbf r=\mathbf 0$
 diagonal requires $R_1R_2\gg D$.
 \end{enumerate}
@@ -7678,21 +7678,21 @@ Proposition~\ref{prop:comp-K3} satisfies
 Keep the notation of Propositions~\ref{prop:HRstar} and~\ref{prop:comp-K3}.
 \begin{enumerate}[label=(\roman*)]
 \item \emph{(Character $\mu_4$-vanishing and progression K3 fiber $L^2$-sparsity.)} Expanding
-$\mathbf 1_{q\equiv r(\ell)}=\frac{1}{\varphi(\ell)}\sum_{\psi\bmod\ell}\overline{\psi(r)}\psi(q)$
+$\mathbf 1_{q\equiv r(\ell)}=\allowbreak\frac{1}{\varphi(\ell)}\sum_{\psi\bmod\ell}\overline{\psi(r)}\psi(q)$
 rewrites $\sum_{r\in(\Z/\ell\Z)^\times}\allowbreak K_{m_1}(\overline{r}\mathbf h_1)K_{m_2}(\overline{r}\mathbf h_2)
 \mathcal S_r=\allowbreak\frac{1}{\varphi(\ell)}\sum_{\psi\bmod\ell}\mathcal G(\psi)\mathcal T(\psi)$, where
-$\mathcal G(\psi):=\sum_{u\in(\Z/\ell\Z)^\times}\psi(u)K_{m_1}(u\mathbf h_1)K_{m_2}(u\mathbf h_2)$
-and $\mathcal T(\psi):=\sum_{(q,q_0\ell)=1}w(q/Q)\psi(q)\allowbreak K_q(\overline{m_1}\mathbf h_1)
+$\mathcal G(\psi):=\allowbreak\sum_{u\in(\Z/\ell\Z)^\times}\allowbreak\psi(u)K_{m_1}(u\mathbf h_1)K_{m_2}(u\mathbf h_2)$
+and $\mathcal T(\psi):=\allowbreak\sum_{(q,q_0\ell)=1}w(q/Q)\psi(q)\allowbreak K_q(\overline{m_1}\mathbf h_1)
 K_q(\overline{m_2}\mathbf h_2)$. For every $m\ge1$ and
-$\zeta\in\mu_4(\Z/m\Z):=\{\zeta\in(\Z/m\Z)^\times:\zeta^4\equiv1\pmod m\}$,
+$\zeta\in\mu_4(\Z/m\Z):=\allowbreak\{\zeta\in(\Z/m\Z)^\times:\zeta^4\equiv1\pmod m\}$,
 $K_m(\zeta\mathbf v)=K_m(\mathbf v)$ identically; hence when $\gcd(m_1,m_2)=1$
 ($\psi=\psi_1\psi_2$), $\mathcal G(\psi_1\psi_2)=\prod_{j=1}^2\mathcal G_j(\psi_j)$
-($\mathcal G_j(\psi_j):=\sum_{u_j\in(\Z/m_j\Z)^\times}\psi_j(u_j)K_{m_j}(u_j\mathbf h_j)$)
+($\mathcal G_j(\psi_j):=\allowbreak\sum_{u_j\in(\Z/m_j\Z)^\times}\allowbreak\psi_j(u_j)K_{m_j}(u_j\mathbf h_j)$)
 vanishes unless $\psi_j|_{\mu_4(\Z/m_j\Z)}\equiv1$ ($\frac14$ of characters when
 $m_j\equiv1\pmod4$ is prime), while $\frac{1}{\varphi(\ell)}\sum_\psi|\mathcal G(\psi)|^2
 =\sum_{u\in(\Z/\ell\Z)^\times}\allowbreak|K_{m_1}(u\mathbf h_1)K_{m_2}(u\mathbf h_2)|^2\allowbreak\asymp\varphi(\ell)$
 still inflates the $L^1$ prefactor by $\asymp M$. On the K3 side, setting
-$N_{k_1,k_2}^{(r;\ell)}(Q):=\#\big(\mathcal V_{n;k_1,k_2}^{(r;\ell)}(\Z)\cap(-2Q,2Q)^4\big)$,
+$N_{k_1,k_2}^{(r;\ell)}(Q):=\allowbreak\#\big(\mathcal V_{n;k_1,k_2}^{(r;\ell)}(\Z)\allowbreak\cap(-2Q,2Q)^4\big)$,
 one has unconditionally for all $Q\ge2$, $\ell\ge1$, $r\in(\Z/\ell\Z)^\times$, and $\varepsilon>0$,
 \[
 \sum_{(k_1,k_2)\in\Z^2\setminus\{(0,0)\}}\Big(N_{k_1,k_2}^{(r;\ell)}(Q)\Big)^2
@@ -7703,9 +7703,9 @@ Let $1\le M_0\le D^{1/4}$ and $1\le D_0<D$. Every integer $d\in(D_0,D]$ either a
 factorization $d=mq$ with $m\in[M_0,D^{1/2}]$, or has the quasi-prime form $d=d_-p$ with
 $1\le d_-<M_0$ and $p>\max(D^{1/2},D_0/d_-)$ prime. Consequently:
   \begin{enumerate}[label=(\alph*)]
-  \item Under $\mathrm{PK3}(\delta;M_-,M_+)$ ($M_-\ge n^{3\delta+2\varepsilon}$), 2D Poisson
+  \item Under $\mathrm{PK3}(\delta;\allowbreak M_-,M_+)$ ($M_-\ge n^{3\delta+2\varepsilon}$), 2D Poisson
   summation and Cauchy--Schwarz over $q\sim Q$ yield the bilinear Type~I estimate
-  $\sum_{m\sim M,\,q\sim Q,\,(m,q)=1}\alpha_m\beta_q(A_{mq}^{(W)}-X_Wg(mq))
+  $\sum_{m\sim M,\,q\sim Q,\,(m,q)=1}\allowbreak\alpha_m\beta_q(A_{mq}^{(W)}-X_Wg(mq))\allowbreak
   \ll_\varepsilon X_Wn^{-\varepsilon}$ for all bounded sequences $|\alpha_m|,|\beta_q|\le1$ at
   $M\in[M_-,M_+]$ and $MQ\le n^{1/3+\delta}$ (whereas an absolute-value sum over all squarefree
   $d\le D$ faces both the non-factorable sign of $A_{mq}^{(W)}-X_Wg(mq)$ and the quasi-prime
@@ -8066,8 +8066,8 @@ $H\ge N^{\delta_0}$.
   &\ll_\varepsilon D^2\!\left(\frac{D}{N^{1/2}}+\frac{D^{5/2}}{N}
   +\frac{D^{7/2}}{HN}+\frac{D^{3/2}}{HN^{1/2}}\right)\!N^\varepsilon,\\
   \frac{1}{\#\cA_{N,H}(n_0)}\sum_{n\in\cA_{N,H}(n_0)}
-  \left|\sum_{(d,q_0)=1}\beta_d\,w\!\left(\frac{d}{D}\right)r_d^{(W)}(n)\right|^2
-  &\ll_\varepsilon\!\left(\min\big(N^{1/2}\!+\!D^{5/2},\,N^{3/5}\big)+\frac{D^4}{H}\right)\!N^\varepsilon.
+  \left|\sum_{(d,q_0)=1}\beta_d\,w\!\left(\frac{d}{D}\right)r_d^{(W)}(n)\right|^2\\
+  &\qquad\ll_\varepsilon\!\left(\min\big(N^{1/2}\!+\!D^{5/2},\,N^{3/5}\big)+\frac{D^4}{H}\right)\!N^\varepsilon.
   \end{align*}
   In particular, for any $\theta\in(\frac13,\frac25)$ and $H\ge N^{\frac72\theta-1+\delta_0}$,
   all $n\in\cA_{N,H}(n_0)$ outside $O_{\varepsilon,\delta_0}(HN^{-\eta})$ exceptions
@@ -8458,16 +8458,16 @@ $\sum_{P_1<p\le\min(n^{3/8+\varepsilon},D^U)}A_{p^2}
 
 \begin{proof}
 (i) Repeating the additive-character proof of Theorem~\ref{thm:T} with
-$\min(L_a,d/|h'|)\min(L_b,d/|k'|)$ replaces $\frac{dL\log(2d)}{G}$ (arising from $h'=0$, $k'=0$,
+$\min(L_a,d/|h'|)\allowbreak\min(L_b,d/|k'|)$ replaces $\frac{dL\log(2d)}{G}$ (arising from $h'=0$, $k'=0$,
 and $U\asymp V$) by $\frac{d(L_a+L_b)\log(2d)}{G}$, yielding the stated all-moduli bound and
 comparing $D^{3/2}$ and $\max(L_a,L_b)D^{1/2}$ against $L_aL_b$ to obtain $\theta(\eta_a,\eta_b)$.
-In Proposition~\ref{prop:switched-K3-amp}(ii), anisotropic cutoffs $W(x_1/X_a,x_2/X_b)$ have
+In Proposition~\ref{prop:switched-K3-amp}(ii), anisotropic cutoffs $W(x_1/X_a,\allowbreak x_2/X_b)$ have
 non-oscillatory archimedean phase $|\frac{h_1x_1+h_2x_2}{mq}|\ll1$ ($|h_1|\le D/L_a$,
 $|h_2|\le D/L_b$) and bounded dual spread at $X_a=\min(Q,L_a)$, $X_b=\min(Q,L_b)$; on
 $L_a<Q\le L_b$, $(H_a/H_{0,a})=M$ sub-boxes in $h_1$ and
 $\sum_{q\sim Q}N_q(L_a,Q)\gg L_aQ/(\log\log n)$ give switched diagonal
 $\gg\frac{M^2Q^3}{L_a^2Q^2}\cdot Q\cdot L_aQM=M^3Q^3/L_a$. Keeping
-$\sum_{0<|\mathbf h|_\infty\le H}\Phi(\mathbf h/H)$ inside $\mathcal A_{\mathcal M}$ against
+$\sum_{0<|\mathbf h|_\infty\le H}\allowbreak\Phi(\mathbf h/H)$ inside $\mathcal A_{\mathcal M}$ against
 Proposition~\ref{prop:K3-reciprocity}(i)'s partition of unity $W_0(\mathbf x/q)$ ($X_0=q$,
 $\sum_{\mathbf x}W_0(\mathbf x/q)\e_q(\mathbf v\cdot\mathbf x)\allowbreak=\widehat N_q(\mathbf v)$) and
 applying Cauchy--Schwarz over $\mathbf x\in C_n(\Z/q\Z)$ expands the $m_1=m_2=m$ diagonal to
@@ -8797,13 +8797,13 @@ $\mathbf h_1,\dots,\mathbf h_r\in\Z^2$ have $h_{j,1}h_{j,2}\ne0$,
 $\mathbf h_i\ne(\pm h_{j,1},\pm h_{j,2})$ for $i<j$, and
 $p\nmid\prod_{1\le i<j\le r}M_{\mathrm{sym}}(\mathbf h_i,\mathbf h_j)$ with $M_{\mathrm{sym}}$
 as in Theorem~\ref{thm:poly-P3}(i)\textup{)}, one has
-\[
+\begin{align*}
 G_{\mathrm{geom}}\!\left(\bigoplus_{j=1}^r\mathcal K_{\mathbf h_j,n}\right)
-=G_{\mathrm{arith}}\!\left(\bigoplus_{j=1}^r\mathcal K_{\mathbf h_j,n}\right)
-=G_{\mathrm{geom}}\!\left(\bigoplus_{j=1}^r\mathcal N_{\mathbf h_j,n}^{(0)}\right)
+&=G_{\mathrm{arith}}\!\left(\bigoplus_{j=1}^r\mathcal K_{\mathbf h_j,n}\right)\\
+&=G_{\mathrm{geom}}\!\left(\bigoplus_{j=1}^r\mathcal N_{\mathbf h_j,n}^{(0)}\right)
 =G_{\mathrm{arith}}\!\left(\bigoplus_{j=1}^r\mathcal N_{\mathbf h_j,n}^{(0)}\right)
 =\mathrm{Sp}_{12}(\overline{\Q}_\ell)^r,
-\]
+\end{align*}
 and for all $m_1,\dots,m_r\in\Z_{\ge0}$ with $M:=m_1+\dots+m_r\ge1$,
 \[
 \left|\frac{1}{p-1}\sum_{u\in\F_p^\times}\prod_{j=1}^r\big(-K_p(u\mathbf h_j;n)\big)^{m_j}
@@ -9981,15 +9981,15 @@ $d\le N^\theta$, and multiplicity $\le\tau_4(d)$, so~(ii) bounds the total sieve
 $O_{P,\varepsilon}(X_W N^{-\eta/2})$.
 \end{itemize}
 Pointwise for $n=P(t)$, discarding primes $z_1\le p\le P_1(n)$ with $p^2\mid u$ via
-$\sum_{z_1\le p\le P_1(n),\,p\nmid q_P}A_{p^2}(n)\ll n^{1/2}/z_1+n^{1/2}(\log n)^{-7}$ (as in
+$\sum_{z_1\le p\le P_1(n),\,p\nmid q_P}\allowbreak A_{p^2}(n)\ll n^{1/2}/z_1+\allowbreak n^{1/2}(\log n)^{-7}$ (as in
 Theorem~\ref{thm:P2}(ii)) and integers $s>n^{3/8+\varepsilon}$ ($(s,q_P)=1$) with $s^2\mid u$
 via Lemma~\ref{lem:binquad} leaves $\gg_P\frac{\sqrt n}{(\log n)(\log\log n)^3}$ strictly
 positive pairs with $(u,P^*(z_1))=1$ ($z_1=n^{1/13}$ for $\kappa=4$,
-$z_1=D_1^{v_3}\ge n^{v_3\theta_3^{\mathrm{Gr}}-\varepsilon}$ for $\kappa=5$). Since
+$z_1=D_1^{v_3}\allowbreak\ge n^{v_3\theta_3^{\mathrm{Gr}}-\varepsilon}$ for $\kappa=5$). Since
 $P_1(n)^2=n^{1/2}(\log n)^{-12}>n^{3/8+\varepsilon}$, writing $u=s^2u_{\mathrm{sf}}$
 ($\mu^2(u_{\mathrm{sf}})=1$) forces $s=1$ or $s\in(P_1(n),n^{3/8+\varepsilon}]$ prime; at
-$\kappa=4$, positivity $1>\sum_{p\mid u,\,V_0\le t_p\le U_0}\frac{U_0-t_p}{4U_0-g_0}
-\ge\frac{\omega(u)U_0-\sum_{p\mid u}t_p}{4U_0-g_0}>\frac{\omega(u)U_0-g_0}{4U_0-g_0}$ forces
+$\kappa=4$, positivity $1>\sum_{p\mid u,\,V_0\le t_p\le U_0}\allowbreak\frac{U_0-t_p}{4U_0-g_0}\allowbreak
+\ge\frac{\omega(u)U_0-\sum_{p\mid u}t_p}{4U_0-g_0}\allowbreak>\frac{\omega(u)U_0-g_0}{4U_0-g_0}$ forces
 $\omega(u)\le3$ and $\Omega(u_{\mathrm{sf}})=\omega(u_{\mathrm{sf}})\le\omega(u)\le3$, while
 Proposition~\ref{prop:HRstar}(ii) gives $\omega(u)\le3$ and $\Omega(u_{\mathrm{sf}})\le3$ at
 $\kappa=5$. Summing over all progressions $t_0\bmod Q_{\mathrm{adm},P}$ with $16\nmid P(t_0)$
@@ -10164,9 +10164,9 @@ p^3-\Big(1+\Big(\dfrac{ab_1}{p}\Big)\Big)p^2-p & \text{if }b_1=b_2,\\[8pt]
 \end{aligned}
 \end{equation}
 where $E_\lambda^{\mathrm{Leg}}:Y^2=X(X-1)(X-\lambda)$ ($\lambda\in\F_p^\times\setminus\{1\}$) has
-Frobenius trace $a_p(E_\lambda^{\mathrm{Leg}}):=-\sum_{u\in\F_p}\big(\frac{u(u-1)(u-\lambda)}{p}\big)$
+Frobenius trace $a_p(E_\lambda^{\mathrm{Leg}}):=\allowbreak-\sum_{u\in\F_p}\big(\frac{u(u-1)(u-\lambda)}{p}\big)$
 ($|a_p(E_\lambda^{\mathrm{Leg}})|\le2\sqrt p$). In particular,
-$\sum_{\gamma\in\F_p^\times}K(a,\gamma;p)^2K(a,-\gamma;p)^2=p^3-(2+\chi_2(-1))p^2-3p-1$.
+$\sum_{\gamma\in\F_p^\times}\allowbreak K(a,\gamma;p)^2K(a,-\gamma;p)^2=\allowbreak p^3-(2+\chi_2(-1))p^2-3p-1$.
 \item \emph{(Exact multiplicative Mellin Gauss-sum factorization.)} For all $a,b\in\F_p^\times$
 and every Dirichlet character $\chi\bmod p$,
 \begin{equation}\label{eq:kl112-mellin}
@@ -10255,9 +10255,9 @@ $|\mathcal J_p(\psi;h,k)|\le3\sqrt p$ for every $\psi^2\ne\chi_0$, and
 $\frac{p}{p-1}\sum_{\psi^2\ne\chi_0}|\mathcal J_p(\psi;h,k)|^2
 =\allowbreak\sum_{n\in\F_p^\times}|\widehat N_p(h,k;n)-\mathcal T_{0,p}(h,k;n)|^2$.
 \item \emph{(Unconditional $\Theta(p)$ decoupling floor on $\widehat N_p(h,k)$.)} For every prime
-$p\notin\{2,3,11,59,433,577\}$ and every $(h,k)\in U(\F_p)$ with
-$hk(h^4-577k^4)\not\equiv0\pmod p$, one has
-$\sum_{\psi^2\ne\chi_0}|\mathcal J_p(\psi;h,k)|^2=p^2+O(p^{3/2})$ and
+$p\notin\{2,3,11,\allowbreak 59,433,577\}$ and every $(h,k)\in U(\F_p)$ with
+$hk(h^4-577k^4)\allowbreak\not\equiv0\pmod p$, one has
+$\sum_{\psi^2\ne\chi_0}\allowbreak|\mathcal J_p(\psi;h,k)|^2=\allowbreak p^2+O(p^{3/2})$ and
 \[
 \frac13\,p-O(\sqrt p)
 \le\frac{1}{p(p-1)}\sum_{\substack{\psi\bmod p\\ \psi^2\ne\chi_0}}
@@ -10520,13 +10520,13 @@ $H=G_k=\mathrm{Sp}_{12}$. For $k_i\ne\pm k_j$, $Z_{k_i}\ne Z_{k_j}$ distinguishe
 unipotent ramification in $\mathrm{PSp}_{12}$, so Goursat--Kolchin--Katz
 \cite[Theorem~1.8.2]{Katz90} yields $\mathrm{Sp}_{12}^m$ (and identically via $\pi_b$).
 
-(ii) Cauchy--Schwarz on $\sum_{(a,b)\in C_n(\F_p)}\widehat\alpha(a)\widehat\beta(b)$
-($\#\pi_a^{-1}(a),\#\pi_b^{-1}(b)\le4$) gives $4\sqrt p\|\boldsymbol\alpha\|_2\|\boldsymbol\beta\|_2$.
+(ii) Cauchy--Schwarz on $\sum_{(a,b)\in C_n(\F_p)}\allowbreak\widehat\alpha(a)\widehat\beta(b)$
+($\#\pi_a^{-1}(a),\#\pi_b^{-1}(b)\le4$) gives $4\sqrt p\,\allowbreak\|\boldsymbol\alpha\|_2\|\boldsymbol\beta\|_2$.
 For the $2r$-th moment, H\"older over $h\in\mathcal H$ and completion to $h\in\F_p$ lead to
 $\sum_{h\in\F_p}\prod_{j=1}^{2r}K_p(h,k_j)$; grouping $(k_1,\dots,k_{2r})$ by $\{\pm k\}$-classes
 of multiplicities $e_1,\dots,e_m$ ($\le8r$ tame punctures, $\mathrm{Swan}_\infty\le 12^{2r}$,
 $-\chi_c\le 8r\cdot 12^{2r}$), part~(i) and $-I_{12}\in\mathrm{Sp}_{12}$ kill $H^2_c$ whenever
-some $e_i$ is odd (giving $\le 8r\cdot 12^{2r}(\sqrt p+1)\le 16r\cdot 12^{2r}\sqrt p$), while
+some $e_i$ is odd (giving $\le 8r\cdot 12^{2r}(\sqrt p+1)\allowbreak\le 16r\cdot 12^{2r}\sqrt p$), while
 even tuples have $\dim H^2_c\le(2r-1)!!$ and weight $\le 2^r(2r-1)!!\|\boldsymbol\beta\|_2^{2r}$,
 whose $2r$-th root is $<3r\|\boldsymbol\beta\|_2 p^{1/(2r)}$. Finally, Khintchine's inequality
 gives $\mathbb E_{\pm}[|\widehat\alpha(a)|]\ge\sqrt{H_1/2}$ and
@@ -10669,8 +10669,8 @@ and uniformly in $m\ge1$,
 |a_{2m}(2^a n_{\mathrm{odd}})|\le 8\sqrt{3+6P_{2m}(0)}\,\tau(n_{\mathrm{odd}})\sqrt{n_{\mathrm{odd}}}
 \le\sqrt{42}\,\tau(n)\sqrt n
 \end{gather*}
-(\texttt{zonal\_pos\_chk.c}). Moreover, for every $m\ge n_{\mathrm{odd}}^{0.24}$,
-$|a_{2m}(n)|\ll\tau(n_{\mathrm{odd}})\,2^{-0.0406\,\omega(n_{\mathrm{odd}})}\sqrt{n_{\mathrm{odd}}}$.
+(\texttt{zonal\_\allowbreak pos\_\allowbreak chk.c}). Moreover, for every $m\ge n_{\mathrm{odd}}^{0.24}$,
+$|a_{2m}(n)|\ll\tau(n_{\mathrm{odd}})\,\allowbreak 2^{-0.0406\,\omega(n_{\mathrm{odd}})}\allowbreak\sqrt{n_{\mathrm{odd}}}$.
 \item There is an absolute constant $C_0>0$ such that for all $n\ge1$ with $16\nmid n$ and all
 $2\tau(n)\sqrt n\le H\le n/4$,
 \[
