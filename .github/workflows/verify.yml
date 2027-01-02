@@ -37,13 +37,13 @@ jobs:
           elan run leanprover/lean4:v4.37.1 lean -DwarningAsError=true FormalProofs.lean
 
   c-ancillary-verification:
-    name: All 44 C Ancillary Verifiers (gcc -O2 -Wall -Wextra -Werror)
+    name: All 47 C Ancillary Verifiers (gcc -O2 -Wall -Wextra -Werror)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile and run all 44 C verification programs
+      - name: Compile and run all 47 C verification programs
         run: |
           sh code/verify_all.sh
 
