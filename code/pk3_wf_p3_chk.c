@@ -733,12 +733,13 @@ static int verify_module2_n_average_identities(void) {
         }
     }
 
-    /* 2E. Verify Non-Negativity Triangle Inequality |B_off| <= B_off + 2*B_diag & Exact n-Average Vanishing
-     *     of B_off(M, Q; H; n) when max(m1', m2') > H:
-     *     Take M_set = {5, 7} (coprime, m1'=5, m2'=7), Q_set = {11, 13}, H = 4 (< 5 = min(m1', m2')!).
-     *     Sum over complete period n mod (5*7*11*13)? Even simpler: single q = 11, R = 5*7*11 = 385!
-     *     Check (1/385)*sum_{n=0}^{384} B_off({5,7}, q=11; H=4; n) == 0 identically, AND pointwise |B_off| <= B_off + 2*B_diag! */
+    /* 2E. Verify Non-Negativity Triangle Inequality |B_off| <= B_off + 2*B_diag, Exact n-Average Vanishing
+     *     of B_off(M, Q; H; n) when max(m1', m2') > H, AND Strict Positivity Regression Check when
+     *     max(m1/g, m2/g) <= H (m1 = 35, m2 = 49, q = 11, g = 7, m1' = 5, m2' = 7, R = 2695,
+     *     h1 = (5, 0), h2 = (-7, 0): complete period mean == sqrt(35)*R_77((1,0),(-1,0)) ~= +13.0395227872 > 0,
+     *     whereas at H = 6 < 7 = max(m1', m2') the pair correlation vanishes identically!). */
     double sum_boff_subH = 0.0;
+    double reg3549_mean = 0.0, reg3549_rhs = 0.0, reg3549_h6_max = 0.0;
     int tri_viol = 0;
     {
         int d55 = 55, d77 = 77, R = 385, H = 4;
@@ -765,14 +766,46 @@ static int verify_module2_n_average_identities(void) {
             sum_boff_subH += b_off;
         }
         sum_boff_subH /= (double)R;
+
+        /* Regression test: m1 = 35, m2 = 49, q = 11 (d1 = 385, d2 = 539, d0 = 77, R2 = 2695) */
+        {
+            size_t ud1 = 385, ud2 = 539;
+            int d1 = 385, d2 = 539, R2 = 2695;
+            int *qt385 = (int *)malloc(ud1 * ud1 * sizeof(int));
+            int *qt539 = (int *)malloc(ud2 * ud2 * sizeof(int));
+            precomp_Q_tab(d1, qt385);
+            precomp_Q_tab(d2, qt539);
+            for (int n = 0; n < R2; n++) {
+                reg3549_mean += K_d_from_tab(d1, qt385, n, 5, 0) * K_d_from_tab(d2, qt539, n, -7, 0);
+            }
+            reg3549_mean /= (double)R2;
+            reg3549_rhs = sqrt(35.0) * eval_R_d0_direct(d77, qt77, 1, 0, -1, 0);
+
+            /* Also verify that for H = 6 < 7 = max(35/7, 49/7), ALL non-zero frequencies <= 6 vanish */
+            int h6_vecs[4][4] = {{5, 0, 6, 0}, {5, 5, -6, 0}, {1, 0, -1, 0}, {5, 0, 0, -6}};
+            for (int iv = 0; iv < 4; iv++) {
+                double s_h6 = 0.0;
+                for (int n = 0; n < R2; n++) {
+                    s_h6 += K_d_from_tab(d1, qt385, n, h6_vecs[iv][0], h6_vecs[iv][1])
+                          * K_d_from_tab(d2, qt539, n, h6_vecs[iv][2], h6_vecs[iv][3]);
+                }
+                s_h6 = fabs(s_h6 / (double)R2);
+                if (s_h6 > reg3549_h6_max) reg3549_h6_max = s_h6;
+            }
+            free(qt385);
+            free(qt539);
+        }
+
         free(qt55); free(qt77);
     }
 
     if (max_master_err > 1e-11 || master_nonzero_hits == 0 || master_zero_hits == 0 ||
         max_prim_orth_err > 1e-11 || max_radon_pr_err > 1e-11 ||
-        max_mart_err > 1e-11 || fabs(sum_boff_subH) > 1e-12 || tri_viol != 0) {
-        fprintf(stderr, "FAIL Module 2: master=%.2e prim=%.2e radon=%.2e mart=%.2e boff=%.2e tri=%d\n",
-                max_master_err, max_prim_orth_err, max_radon_pr_err, max_mart_err, sum_boff_subH, tri_viol);
+        max_mart_err > 1e-11 || fabs(sum_boff_subH) > 1e-12 || tri_viol != 0 ||
+        fabs(reg3549_mean - reg3549_rhs) > 1e-11 || fabs(reg3549_mean - 13.0395227872) > 1e-7 ||
+        reg3549_h6_max > 1e-12) {
+        fprintf(stderr, "FAIL Module 2: master=%.2e prim=%.2e radon=%.2e mart=%.2e boff=%.2e tri=%d reg=%.6f\n",
+                max_master_err, max_prim_orth_err, max_radon_pr_err, max_mart_err, sum_boff_subH, tri_viol, reg3549_mean);
         return 1;
     }
 
@@ -783,8 +816,10 @@ static int verify_module2_n_average_identities(void) {
            prim_pairs_tested, max_prim_orth_err);
     printf("  Prime-power K3 Radon R_{p^r} err=%.2e; Primal martingale err=%.2e;\n",
            max_radon_pr_err, max_mart_err);
-    printf("  Pointwise |B_off| <= B_off + 2*B_diag viol=0; E_n[B_off] at H=4 < m_j': %.2e (exact 0)\n",
+    printf("  Pointwise |B_off| <= B_off + 2*B_diag viol=0; E_n[B_off] at H=4 < m_j': %.2e (exact 0);\n",
            fabs(sum_boff_subH));
+    printf("  Pairwise g=7 regression (m1=35, m2=49, q=11, h=(5,0),(-7,0)): mean=+%.8f (rhs err=%.2e; H=6 max=%.2e)\n",
+           reg3549_mean, fabs(reg3549_mean - reg3549_rhs), reg3549_h6_max);
     return 0;
 }
 

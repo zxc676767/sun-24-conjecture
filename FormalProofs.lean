@@ -937,6 +937,119 @@ theorem ref_box_strict_pos_and_upper {a b y L : Nat}
   rw [ha4_assoc, hL4_assoc]
   omega
 
+/-! ## Routes K1–K3 & `Theorem 10.32(ii)` Pairwise Vanishing Core Certificates -/
+
+theorem quadratic_and_cubic_poly_p3_certs_core :
+    (271 : Nat) ^ 7 > 19 ^ 11 * 3 ^ 4 ∧
+    (11 : Nat) ^ 14 > 13 ^ 13 ∧
+    (3 : Nat) ^ 36 < 21 ^ 13 := by
+  decide
+
+theorem iwaniec_sl2_disc_and_s_ne_zero_core {a b c r s u0 v0 m : Int}
+    (hsl2 : r * v0 - s * u0 = 1)
+    (hm : 2 * m = a * (r * r) + 2 * b * (r * s) + c * (s * s))
+    (ha_lt : a < 2 * m) :
+    s ≠ 0 := by
+  intro hs0
+  subst hs0
+  simp only [Int.mul_zero, Int.zero_mul, Int.add_zero, Int.sub_zero] at hsl2 hm
+  have hr2 : r * r = 1 := by
+    by_cases hr1 : r = 1
+    · rw [hr1]; rfl
+    · by_cases hrn1 : r = -1
+      · rw [hrn1]; rfl
+      · exfalso
+        by_cases hr_gt : 2 ≤ r
+        · by_cases hv_pos : 1 ≤ v0
+          · have : 2 * 1 ≤ r * v0 := Int.mul_le_mul hr_gt hv_pos (by omega) (by omega)
+            omega
+          · have hv_le : v0 ≤ 0 := by omega
+            have : r * v0 ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos (by omega) hv_le
+            omega
+        · by_cases hr_lt : r ≤ -2
+          · by_cases hv_neg : v0 ≤ -1
+            · have h1 : 2 ≤ -r := by omega
+              have h2 : 1 ≤ -v0 := by omega
+              have hprod : 2 * 1 ≤ (-r) * (-v0) := Int.mul_le_mul h1 h2 (by omega) (by omega)
+              rw [Int.neg_mul_neg] at hprod
+              omega
+            · have hv_ge : 0 ≤ v0 := by omega
+              have : r * v0 ≤ 0 := Int.mul_nonpos_of_nonpos_of_nonneg (by omega) hv_ge
+              omega
+          · have hr0 : r = 0 := by omega
+            rw [hr0, Int.zero_mul] at hsl2
+            omega
+  rw [hr2, Int.mul_one] at hm
+  omega
+
+theorem cross_branch_collision_parity_core (c0 c0' u u' : Int) :
+    ((u - u') + (u + u' + 1) = 2 * u + 1) ∧
+    (2 * (u * u) + 2 * u + c0 = 2 * (u' * u') + 2 * u' + c0' ↔
+      c0' - c0 = 2 * ((u - u') * (u + u' + 1))) := by
+  have hexp : (u - u') * (u + u' + 1) = u * u + u - u' * u' - u' := by
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add,
+        Int.mul_one, Int.mul_one, Int.mul_comm u u']
+    omega
+  refine ⟨by omega, ?_⟩
+  rw [hexp]
+  omega
+
+theorem descent_2k_mod8_invariance_core (p2 t : Nat) :
+    ((4 * p2 * (t * t) + t) * (4 * p2 * (t * t) + t)) % 8 = (t * t) % 8 := by
+  rw [Nat.mul_assoc 4 p2 (t * t)]
+  let A := p2 * (t * t)
+  change ((4 * A + t) * (4 * A + t)) % 8 = (t * t) % 8
+  have hexp : (4 * A + t) * (4 * A + t) = 8 * (2 * (A * A) + A * t) + t * t := by
+    rw [Nat.add_mul, Nat.mul_add, Nat.mul_add,
+        nat_mul_pair_core 4 4 A A, Nat.mul_assoc 4 A t,
+        Nat.mul_comm t (4 * A), Nat.mul_assoc 4 A t]
+    omega
+  rw [hexp]
+  omega
+
+def checkLem927Mod360CertCore : Bool :=
+  (List.range 120).all fun m0 =>
+    let r8 := m0 % 8
+    if !(r8 == 1 || r8 == 2 || r8 == 3 || r8 == 5 || r8 == 6) then true
+    else
+      let t8 := if m0 % 4 == 1 then 2 else 1
+      let e0 := if r8 == 3 then 1 else 0
+      let t9 := if m0 % 3 == 1 then 0 else 3
+      ([1, 2, 4, 5, 7, 8] : List Nat).all fun p9 =>
+        ([1, 2, 3, 4] : List Nat).all fun p5 =>
+          let invP5 := if p5 == 1 then 1 else if p5 == 2 then 3 else if p5 == 3 then 2 else 4
+          let t5 := if m0 % 5 != 0 then 0 else invP5
+          let t0 := (45 * ((5 * t8) % 8) + 40 * ((7 * t9) % 9) + 72 * ((3 * t5) % 5)) % 360
+          let num9 := (p9 * t0 * t0 + t0) % 9
+          let y3 := ((p9 * t0 * t0 + t0) / 3) % 3
+          let pk8 := (t0 * t0) % 8
+          let diff8 := (m0 + 8 - pk8) % 8
+          let ok8 := if e0 == 0 then (diff8 % 4 == 1) else (diff8 == 2)
+          let ok3 := (num9 % 3 == 0) && ((m0 + 9 - (y3 * y3) % 3) % 3 != 0)
+          let num5 := (p5 * t0 * t0 + t0) % 5
+          let pk5 := (4 * num5 * num5) % 5
+          let ok5 := ((m0 + 5 - pk5) % 5 != 0)
+          (decide (1 ≤ t0 ∧ t0 ≤ 359)) && ok8 && ok3 && ok5
+
+theorem lem_9_27_mod360_cert_core : checkLem927Mod360CertCore = true := by
+  decide
+
+theorem pk3_pairwise_counterexample_params_core :
+    let M : Nat := 2 ^ 20
+    let Q : Nat := 2 ^ 20
+    let LN : Nat := 2 ^ 30
+    let H : Nat := (M * Q) / LN
+    let gm : Nat := 220019
+    let q : Nat := 1048583
+    let m1 : Nat := 5 * gm
+    let m2 : Nat := 7 * gm
+    H = 1024 ∧ 5 * H < 2 * M ∧ 5 * Q < 2 * LN ∧
+    M ≤ m1 ∧ m1 ≤ 2 * M ∧ M ≤ m2 ∧ m2 ≤ 2 * M ∧
+    Q ≤ q ∧ q < 2 * Q ∧ Nat.gcd m1 m2 = gm ∧
+    Nat.max (m1 / gm) (m2 / gm) ≤ H ∧
+    gm % 4 = 3 ∧ q % 4 = 3 ∧ Nat.gcd (m1 * m2 * q) (2 * 3 * 577) = 1 := by
+  decide
+
 /-! ## Standalone Kernel Axiom Audit -/
 
 /-- info: 'Sun24Core.quarticQ_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -986,5 +1099,29 @@ theorem ref_box_strict_pos_and_upper {a b y L : Nat}
 /-- info: 'Sun24Core.ref_box_strict_pos_and_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Sun24Core.ref_box_strict_pos_and_upper
+
+/-- info: 'Sun24Core.quadratic_and_cubic_poly_p3_certs_core' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Core.quadratic_and_cubic_poly_p3_certs_core
+
+/-- info: 'Sun24Core.iwaniec_sl2_disc_and_s_ne_zero_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Core.iwaniec_sl2_disc_and_s_ne_zero_core
+
+/-- info: 'Sun24Core.cross_branch_collision_parity_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Core.cross_branch_collision_parity_core
+
+/-- info: 'Sun24Core.descent_2k_mod8_invariance_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Sun24Core.descent_2k_mod8_invariance_core
+
+/-- info: 'Sun24Core.lem_9_27_mod360_cert_core' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Core.lem_9_27_mod360_cert_core
+
+/-- info: 'Sun24Core.pk3_pairwise_counterexample_params_core' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Sun24Core.pk3_pairwise_counterexample_params_core
 
 end Sun24Core

@@ -14,4 +14,6 @@ public import Sun24Conjecture.HyperKloostermanAndMellin
 public import Sun24Conjecture.PaperBlueprint
 public import Sun24Conjecture.NewBreakthroughsH123
 public import Sun24Conjecture.NewBreakthroughsJ123
+public import Sun24Conjecture.AnalyticSieveAndSalieUpgrade
+public import Sun24Conjecture.NewBreakthroughsK123
 public import Sun24Conjecture.AxiomAudit
