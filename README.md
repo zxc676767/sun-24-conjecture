@@ -5,7 +5,7 @@
 [![C99 Verification Suite](https://img.shields.io/badge/C%20Verifiers-44%20programs%20(-Werror)-success)](code/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-This repository contains the complete `amsart` LaTeX manuscript ([`main.tex`](main.tex), **9,835 lines**), a **zero-`sorry`, zero-custom-axiom, zero-`native_decide` Lean 4 + Mathlib4 (`v4.37.1`)** end-to-end paper formalization (**28,157 lines** across **17 library modules**, root aggregator [`lean/Sun24Conjecture.lean`](lean/Sun24Conjecture.lean), and standalone zero-import core-Lean file [`FormalProofs.lean`](FormalProofs.lean), **723 proved theorems & lemmas**, **401 compile-time `#guard_msgs in #print axioms` kernel checks**, **0 warnings** — see [`lean/README.md`](lean/README.md) for the complete section-by-section formal verification matrix), and the complete **44-program standard C verification suite** ([`code/`](code/), compiling with zero warnings under `gcc -O2 -Wall -Wextra -Werror -lm`) for the paper:
+This repository contains the complete `amsart` LaTeX manuscript ([`main.tex`](main.tex), **9,844 lines**), a **zero-`sorry`, zero-custom-axiom, zero-`native_decide` Lean 4 + Mathlib4 (`v4.37.1`)** end-to-end paper formalization (**28,157 lines** across **17 library modules**, root aggregator [`lean/Sun24Conjecture.lean`](lean/Sun24Conjecture.lean), and standalone zero-import core-Lean file [`FormalProofs.lean`](FormalProofs.lean), **723 proved theorems & lemmas**, **401 compile-time `#guard_msgs in #print axioms` kernel checks**, **0 warnings** — see [`lean/README.md`](lean/README.md) for the complete section-by-section formal verification matrix), and the complete **44-program standard C verification suite** ([`code/`](code/), compiling with zero warnings under `gcc -O2 -Wall -Wextra -Werror -lm`) for the paper:
 
 > **On Sun's $24$-conjecture for restricted sums of four squares: local solvability, almost all integers, a Chen-type theorem, and the critical divisor problem**
 
@@ -50,7 +50,7 @@ Every theorem in [`lean/`](lean/) and [`FormalProofs.lean`](FormalProofs.lean) i
 
 | File / Module | Lines | Theorems / Lemmas | Formalized Mathematical Content |
 | :--- | ---: | ---: | :--- |
-| [`main.tex`](main.tex) | 9,835 | 153 labeled items | Complete `amsart` LaTeX manuscript (Sections 1–12 & 69-item bibliography) |
+| [`main.tex`](main.tex) | 9,844 | 153 labeled items | Complete `amsart` LaTeX manuscript (Sections 1–12 & 69-item bibliography) |
 | [`lean/Sun24Conjecture.lean`](lean/Sun24Conjecture.lean) | 19 | — | Root library import aggregating all 17 formalization and audit modules |
 | [`lean/Sun24Conjecture/BasicAndScaling.lean`](lean/Sun24Conjecture/BasicAndScaling.lean) | 719 | 37 | Quartic norm form $Q(a,b)$ over `GaussianInt` ($N(1+24i)=577$ prime), admissible bijections, two-way $16$-scaling (`Lemma 2.1`), $16 \mid s(a,b)$, $t^4$-scaling, and quaternionic reformulation (`Prop. 3.9(iv)`) |
 | [`lean/Sun24Conjecture/LegendreThreeSquares.lean`](lean/Sun24Conjecture/LegendreThreeSquares.lean) | 812 | 22 | Complete unconditional proof of **Legendre's Three-Square Theorem** (`isSumThreeSquares_iff_not_obstruction`) via Dirichlet's primes in AP, Jacobi reciprocity, 3D box pigeonhole, and Davenport–Cassels descent |
